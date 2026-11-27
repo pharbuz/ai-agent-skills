@@ -16,6 +16,7 @@ place via the [`skills`](https://github.com/vercel-labs/skills) CLI / skills.sh.
 | [`automatedlab`](skills/automatedlab/) | Build & manage Hyper-V/Azure VM labs with the AutomatedLab PowerShell framework |
 | [`click`](skills/click/) | Build, test, document, package, and extend Python command-line interfaces with Click |
 | [`dt-async`](skills/dt-async/) | Call the Dynatrace REST API asynchronously in Python with the `dt-async` client (`import dynatrace`) — auth, services, pagination, DQL/Grail, integration |
+| [`dynatrace-api-client-dotnet`](skills/dynatrace-api-client-dotnet/) | Call Dynatrace REST APIs from C#/.NET 10 with `Dynatrace.Api.Client` (NuGet `HRBN.Dynatrace.Api.Client`) — environment/platform/account clients, API token vs OAuth, paging, Grail/DQL, errors & retries, DI, testing, AOT |
 | [`dt-extensions`](skills/dt-extensions/) | Build, test, package, and ship Dynatrace Extensions 2.0 with `dt-extensions-sdk` and the `dt-sdk` CLI |
 | [`dynatrace-dql`](skills/dynatrace-dql/) | Write and optimize Dynatrace Query Language (DQL) queries against Grail — commands, functions, operators, best practices, domain examples |
 | [`dynatrace-dpl`](skills/dynatrace-dpl/) | Write Dynatrace Pattern Language (DPL) patterns for parsing logs and Grail data — matchers, modifiers, grouping, DPL Architect |
