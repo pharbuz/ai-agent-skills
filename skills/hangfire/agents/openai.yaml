@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hangfire"
+  short_description: "Background jobs in .NET with Hangfire"
+  default_prompt: "Use $hangfire to add SQL Server-backed Hangfire to this ASP.NET Core app with a secured Dashboard, idempotent jobs, and recurring jobs."
