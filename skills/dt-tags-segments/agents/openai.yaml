@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dynatrace Tags & Segments"
+  short_description: "Primary Grail fields, primary tags, and segments in Dynatrace"
+  default_prompt: "Use $dt-tags-segments to promote our Kubernetes team labels to primary_tags.team, set dt.security_context per namespace, and build a team segment that also covers services."
