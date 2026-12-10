@@ -1,210 +1,210 @@
-> Source: [https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/dql-best-practices](https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/dql-best-practices)
-
 # DQL best practices
 
-This page describes actions you can take to improve query performance.
+Use this file when writing, reviewing, or optimizing a DQL query for speed and scanned-data volume (and therefore cost). Every practice below is documented by Dynatrace; the reasoning explains why it helps.
 
-### Narrow the query time range
+## Contents
 
-A shorter analysis window provides better performance based on identical data sets. Use available timeframe selectors provided by the user interface or directly specify the query time range within the [fetch command](/platform/grail/dynatrace-query-language/commands).
+- [Quick checklist](#quick-checklist)
+- [Narrow the query time range](#narrow-the-query-time-range)
+- [Use sampling](#use-sampling)
+- [Limit the scanned data volume](#limit-the-scanned-data-volume)
+- [Filter on buckets](#filter-on-buckets)
+- [Recommended order of commands](#recommended-order-of-commands)
+- [Place sort at the end](#place-sort-at-the-end)
+- [Use string comparisons with care](#use-string-comparisons-with-care)
+- [Field names to avoid or use in backticks](#field-names-to-avoid-or-use-in-backticks)
+- [Common mistakes](#common-mistakes)
 
-```
+## Quick checklist
+
+| # | Practice | Why |
+|---|---|---|
+| 1 | Shortest timeframe that answers the question (`from:`, `to:`, `timeframe:`) | Less data to read on the same data set |
+| 2 | `bucket:` filter on `fetch` | Skips irrelevant buckets entirely |
+| 3 | `samplingRatio:` for approximate answers on high-volume data | Reads only `1/samplingRatio` of records |
+| 4 | `scanLimitGBytes:` to cap reads | Stops the scan after a set volume |
+| 5 | Filter first (`filter`, `search`), directly on fields, inclusive, no transformations | Fewer records reach later stages |
+| 6 | Select fields early (`fields`, `fieldsKeep`, `fieldsRemove`) | Less data per record |
+| 7 | Then process (`fieldsAdd`, `parse`, `append`), then aggregate (`summarize`, `makeTimeseries`) | Expensive work runs on the reduced set |
+| 8 | `sort` (and a final `limit`) at the end | Sorting early slows the rest of the pipeline |
+| 9 | `==`/`!=` for known values, `~` only for partial/unknown values | Exact comparisons are the precise choice when the value is known |
+| 10 | Backtick reserved words used as field names | Avoids silently wrong semantics |
+
+## Narrow the query time range
+
+On identical data sets, a shorter analysis window performs better. Set the timeframe with the UI selector or directly in `fetch`. Without any timeframe, the UI/API timeframe applies (default 2 hours, see [dql-reference.md](dql-reference.md#timeframes)).
+
+```dql
 fetch bizevents, from:-10m
-
 ```
 
-### Utilize available sampling options
+Aligned windows are also possible, for example `from:-1d@d` (start of yesterday).
 
-Grail samples incoming data on write and allows the selection of these partitions within the DQL [fetch command](/platform/grail/dynatrace-query-language/commands). Depending on the specified value, a fraction (`1/<samplingRatio>`) of all available raw records is returned.
+## Use sampling
 
-The applicable value ranges for sampling are:
+Grail samples data on write, and `fetch` can select one of these sample partitions with `samplingRatio`. The query returns roughly `1/<samplingRatio>` of the raw records.
 
-- 1: Default value, resulting in no applied sampling.
+Allowed `samplingRatio` values:
 
-- 10
+| Data object | Allowed values | Default |
+|---|---|---|
+| `logs`, `spans` | `1`, `10`, `100`, `1000`, `10000`, `100000` | `1` (no sampling) |
+| `user.sessions`, `user.events` | `1`, `10`, `100`, `1000`, `10000` | `1` (no sampling) |
 
-- 100
+**Note:** the best-practices page lists only `1`, `10`, `100`, `1000`, `10000` without distinguishing data objects; the `fetch` command reference adds `100000` for `logs` and `spans`. The command reference is the more specific source. Sampling is documented for `logs`, `spans`, `user.sessions`, and `user.events`; support for other data objects is not documented.
 
-- 1000
+How sampling behaves:
 
-- 10000
+- The ratio applied is reported per record in the hidden field `dt.system.sampling_ratio`; select it explicitly to see it.
+- Because sampling happens at ingest, the same ratio returns the same records on repeated queries.
+- All later commands run on the sample, so aggregates are approximations. Scale counts back up by the ratio.
+- Higher ratios are more likely to miss rare records. A single `ERROR` among millions of `INFO` logs will very likely vanish from a sampled result, so do not sample when hunting for rare events.
 
-The following query uses sampling to improve query performance to observe an approximation of the number of spans per function invocation.
+Approximate span counts per function (manual scale factor):
 
-```
+```dql
 fetch spans, samplingRatio:100
 | summarize c=count(), by: { span.kind, code.namespace, code.function }
 | fieldsAdd c = c*100
-
 ```
 
-### Further options to limit the scanned amount of data
+Scale with the reported ratio instead of a hard-coded factor:
 
-The DQL [fetch command](/platform/grail/dynatrace-query-language/commands) provides further options to limit data processing by
-
-- stopping processing after a specified amount of data
-
+```dql
+fetch logs, from: -7d, samplingRatio: 100
+| summarize c = countIf(loglevel == "ERROR") * takeAny(dt.system.sampling_ratio)
 ```
+
+## Limit the scanned data volume
+
+`scanLimitGBytes` caps the amount of uncompressed data the `fetch` stage reads. Processing stops once the limit is reached.
+
+- Default: `500` GB unless specified otherwise.
+- `-1`: no limit; all data in the query timeframe is analyzed.
+
+```dql
 fetch logs, scanLimitGBytes:100
-
 ```
 
-- filtering on specific Grail Buckets
+**Warning:** a capped scan can return a partial result; treat counts from a capped query accordingly.
 
-```
+## Filter on buckets
+
+Restricting `fetch` to the relevant Grail buckets avoids reading unrelated data. Dynatrace recommends always limiting the query to the relevant buckets. `bucket:` takes one or more string literals and supports `*` wildcards.
+
+```dql
 fetch logs, bucket:{"default_logs", "logs_365_*"}
-
 ```
 
-### Recommended order of commands
+Use `fieldsSnapshot logs, by:{dt.system.bucket}` or `summarize count(), by:{dt.system.bucket}` to find out which buckets hold the data you need.
 
-Recommended order of commands
+## Recommended order of commands
 
-1.
+1. **Reduce records first** with `filter` or `search`.
+   - Filter directly on the field instead of transforming it first. Prefer `| filter k8s.namespace.name ~ "astro*"` over `| filter matchesValue(lower(k8s.namespace.name), "astro*")`.
+   - For text search, match words or phrases: `| filter content ~ "refused"`.
+   - Prefer inclusive filters; avoid negations such as `| filter not k8s.namespace.name ~ "astro*"`.
+   - Do not use `join` or `lookup` just to filter; filter on fields that were enriched at ingest instead.
+2. **Reduce fields early** with `fields`, `fieldsKeep`, or `fieldsRemove`.
+3. **Process** the reduced data set, typically with non-transformative commands such as `fieldsAdd`, `parse`, `append`.
+4. **Aggregate** with `summarize` for a table or `makeTimeseries` for a time chart. Do not put `limit` before the aggregation unless intended — it truncates the input and produces wrong aggregates.
 
-2.
-- Reduce the number of processed records by filtering the data using, for example, the `filter` or `search` commands.
+Blueprint applying all of the above:
 
-- Try avoiding transformations like `| filter matchesValue(lower(k8s.namespace.name), "astro*")` and filter directly on the field such as: `| filter k8s.namespace.name ~ "astro*"`.
-
-- Try matching against words or phrases for text searches using `| filter content ~ "refused"`
-
-- Try to use inclusive filters and avoid negations such as `| filter not k8s.namespace.name ~ "astro*"`
-
-- Avoid `join` and `lookup` for filtering unless necessary. Filtering on enriched fields is suggested.
-
-3.
-
-4.
-- Select the amount of processed data by selecting fields early using the `fields`, `fieldsKeep`, or `fieldsRemove` commands.
-5.
-
-6.
-- Process the resulting dataset to achieve the required result set. Typically, non-transformative commands are used, such as `fieldsAdd`, `parse`, `append`.
-7.
-
-8.
-- Aggregate your data set using the `summarize` command to create a tabular result and `maketimeseries` if a time chart is required. Don't use `limit` before aggregating the data to prevent wrong aggregates unless intended.
-9.
-
-**Example**
-
-Applying the mentioned practices above leads to the following blueprint:
-
-```
+```dql
 fetch logs, bucket:{"astroshop_log_*"}, from:-1d@d, samplingRatio:10
 | filter loglevel=="ERROR" and k8s.namespace.name ~ "astroshop"
 | filter content ~ "error"
 | summarize c=count(), by:pod.name
 | sort c desc
 | limit 5
-
 ```
 
-It is recommended to place `sort` at the end of the query. Sorting right after `fetch`, and continuing the query will reduce the query performance.
+A command can appear more than once while keeping the order. Here a second `filter` runs on fields produced by `parse`, and `summarize` and `sort` stay at the end:
 
-**Examples**
-
-This example shows a query, where we put `sort` right after `fetch`.
-
-It is recommended to place `sort` at the end of the query. Sorting right after `fetch` and then continuing the query will reduce the query performance. Example:
-
-```
-fetch logs
-| sort timestamp desc
-| filter content ~ "error"
-
-```
-
-This example shows the recommended order of putting `sort` at the end of the query.
-
-```
-fetch logs
-| filter content ~ "error"
-| sort timestamp desc
-
-```
-
-You can repeat the same command within one query and still stick to the recommended order. In the below example, you first filter the fetched content, then again you filter the parsed content, but the `sort` command and `summarize` function retain their positions:
-
-```
+```dql
 fetch logs, bucket:{"astroshop_log_*"}, from:-1d@d, samplingRatio:10
 | filter loglevel == "ERROR" and k8s.namespace.name ~ "astroshop"
 | parse content, "ipaddr:ip ld ' POST ' ld:action ' HTTP/1.1 ' long:status ld"
 | filter action == "/cart" or action == "/cart/checkout"
 | summarize count = count(), by:{ ip, log.source }
 | sort count desc
-
 ```
 
-### Use string comparisons with care
+## Place sort at the end
 
--
+Sorting immediately after `fetch` and then continuing the pipeline reduces performance. Sort as the last step (followed only by `limit` if needed).
 
-Use `==` or `!=` whenever the value of a field is known.
+Avoid:
 
+```dql
+fetch logs
+| sort timestamp desc
+| filter content ~ "error"
 ```
+
+Prefer:
+
+```dql
+fetch logs
+| filter content ~ "error"
+| sort timestamp desc
+```
+
+## Use string comparisons with care
+
+- Use `==` or `!=` when the exact field value is known.
+- Use `~` only when the value is partly known or unknown. `~` is a case-insensitive token search with optional `*` wildcards (details in [operators.md](operators.md)).
+
+```dql
 fetch logs
 | filter k8s.container.name == "coredns"
-
 ```
 
--
-
-Use `~` whenever the value of a field is only partly known or unknown.
-
-```
+```dql
 fetch logs
 | filter k8s.container.name ~ "core*"
-
 ```
 
-### Fields names to be avoided or used in backticks
+**Note:** `==`/`!=` return `null` when either side is `null`, so `filter x != "value"` drops records where `x` is missing. Use `isTrueOrNull(x != "value")` if those records must be kept.
 
-It is not recommended to use the below eight reserved keywords as field identifiers (field names) or dimensions:
+## Field names to avoid or use in backticks
 
-- true
+Do not use these eight reserved keywords as field names or dimensions: `true`, `false`, `null`, `mod`, `and`, `or`, `xor`, `not`. If the data already has such a field, wrap the name in backticks.
 
-- false
-
-- null
-
-- mod
-
-- and
-
-- or
-
-- xor
-
-- not
-
-However, you can still use these words as field names, identifiers and dimensions if you put them in backticks ('`')
-
-For example, if you have a dimension named 'true':
-
-```
+```dql
 ...
 | fields x = true // creates a boolean field that is always true
-
 ```
 
-```
+```dql
 ...
-| fields x = `true` // allows to access the custom dimension named 'true'
-
+| fields x = `true` // accesses the custom dimension named 'true'
 ```
 
-Similarly, if you need to sort by a field named 'not':
-
-```
+```dql
 ...
-| sort not desc // sorts by a boolean value of dimension `desc`
-
+| sort not desc // sorts by the negated boolean value of a field named desc
 ```
 
-```
+```dql
 ...
-| sort `not` desc // sorts descending by a field named `not`
-
+| sort `not` desc // sorts descending by the field named not
 ```
+
+General backtick rules (special characters, leading digits, escaping) are in [dql-reference.md](dql-reference.md#field-naming-rules).
+
+## Common mistakes
+
+- `samplingRatio:5` or `samplingRatio:50` → only `1`, `10`, `100`, `1000`, `10000` (plus `100000` for `logs`/`spans`) are valid.
+- Sampling when searching for rare errors → sample only for approximate aggregates; rare records can disappear.
+- Forgetting to scale a sampled count → multiply by the ratio, e.g. `count() * takeAny(dt.system.sampling_ratio)`.
+- Assuming the scan is unlimited → default `scanLimitGBytes` is 500 GB; use `-1` to remove the limit deliberately.
+- `fetch logs | sort timestamp desc | filter ...` → filter first, sort last.
+- `... | limit 100 | summarize count()` → `limit` before aggregation gives wrong totals; aggregate first, limit after.
+- `filter matchesValue(lower(field), "x*")` → `filter field ~ "x*"` (no transformation on the filtered field).
+- `filter not field ~ "x*"` as the main filter → prefer an inclusive condition.
+- `join`/`lookup` used only to restrict records → filter on an enriched field instead.
+- `filter field ~ "exactvalue"` when the value is known → `filter field == "exactvalue"`.
+- A field named `true`/`not`/... referenced without backticks → `` `true` ``, `` `not` ``.
+- Querying without a `bucket:` filter when the data lives in known buckets → add `bucket:{...}`.

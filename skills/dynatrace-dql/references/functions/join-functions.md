@@ -1,40 +1,44 @@
-> Source: [https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/functions/join-functions](https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/functions/join-functions)
-
 # Join functions
 
-Functions that join records from subqueries.
+Use this file when you need to enrich records inside an expression: the `lookup` function (subquery match returned as a nested record) and the Smartscape node functions `getNodeName` / `getNodeField`. For pipeline-level joins see [correlation and join commands](../commands/correlation-and-join-commands.md).
+
+## Choosing between lookup function, lookup command, and node functions
+
+| Need | Use | Result shape |
+|---|---|---|
+| Add selected lookup-table fields as top-level fields (prefixed, default `lookup.`) | [`lookup` command](../commands/correlation-and-join-commands.md#lookup) | Flat fields; supports `prefix` and `fields: {...}` |
+| Get the whole matching lookup row as one value, usable inside `fieldsAdd`/expressions | `lookup` function | One `record` field (or `null`) |
+| All matches, inner/outer semantics | [`join`](../commands/correlation-and-join-commands.md#join) | One row per match |
+| Name of a Smartscape node from its ID | `getNodeName` | string |
+| Any field of a Smartscape node (e.g. `tags`) | `getNodeField` | type of that field |
+| Same for classic `dt.entity.*` IDs | [`entityName`](general-functions.md#entityname) / [`entityAttr`](general-functions.md#entityattr) | Docs recommend the node functions instead |
 
 ## lookup
+Matches a source-table field against a field of a subquery result (the lookup table) and returns the first matching lookup row as a record.
 
-Returns a record from a subquery (the lookup table) producing a match between a field in the source table (`sourceField`) and a field in the lookup table (`lookupField`).
-
-In contrast to the `lookup` command, the `lookup` function nests all included fields in the form of a DQL record.
-
-In a case, where more than one match is produced in the lookup table, only the first matching record of the lookup table is returned. When the key values in the source and lookup table are both `null`, corresponding records aren't matched.
-
-#### Syntax
-
-`lookup(lookupTable, lookupField [, sourceField] [, executionOrder])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| lookupTable |  | execution block |  | Subquery producing the lookup table. |  |  |
-| sourceField |  | expression |  | The matching field in the source table (left side). |  |  |
-| lookupField |  | expression |  | The matching field in the lookup table (right side). |  |  |
-| executionOrder |  |  |  |  |  |  |
-| Defines which side of the join will be executed first. The allowed values are `auto`, `leftFirst`, `rightFirst`. The default value is `auto`. |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `record`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+lookup(lookupTable, lookupField [, sourceField] [, executionOrder])
+```
+Documented examples pass the fields by name: `lookup([subquery], sourceField: f, lookupField: g)`.
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| lookupTable | execution block | yes | - | Subquery in `[ ... ]` producing the lookup table. |
+| lookupField | expression | yes | - | Matching field in the lookup table (right side). |
+| sourceField | expression | no | not documented | Matching field in the source table (left side). |
+| executionOrder | - | no | `auto` | Which side runs first: `auto`, `leftFirst`, `rightFirst`. |
+
+**Returns:** record containing all fields of the first matching lookup row; `null` when nothing matches.
+
+**Notes:**
+- Unlike the `lookup` command, the function nests every lookup-table field into a single record (no `prefix`/`fields` parameters). Access parts with record syntax, e.g. `result[country]`.
+- Multiple matches: only the first matching lookup record is returned.
+- Keys that are `null` on both sides do not match.
+- The same limits as the [`join`](../commands/correlation-and-join-commands.md#join) command apply (right-side result size limit; use `executionOrder: leftFirst` when the left side is smaller).
+- Behavior when `sourceField` is omitted is not documented; always pass it.
+
+```dql
 data record(location = "Vienna", bookings = 1337),
      record(location = "London", bookings = 2431)
 | fieldsAdd result = lookup([
@@ -43,94 +47,78 @@ data record(location = "Vienna", bookings = 1337),
     ],
     sourceField:location,
     lookupField:city)
-
+// Vienna -> result = {city: "Vienna", country: "Austria"}; London -> result = null
 ```
 
-Query result:
-
-| location |  | bookings |  | result |  | `Vienna` |  | `1,337` |  | **city**: `Vienna`**country**: `Austria` |  | `London` |  | `2,431` |  | *null* |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-##### Example 2
-
-In a case, where more than one match is produced in the lookup table, only the first matching record of the lookup table is returned.
-
-```
-data record(location = "Barcelona"),
-     record(location = "London")
+```dql
+// multiple matches: only the first lookup row is returned
+data record(location = "London")
 | fieldsAdd result = lookup([
-    data record(team = "FC Barcelona", city = "Barcelona"),
-         record(team = "Chelsea", city = "London"),
-         record(team = "FC Arsenal", city = "London"),
-         record(team = "Tottenham Hotspur", city = "London")
+    data record(team = "Chelsea", city = "London"),
+         record(team = "FC Arsenal", city = "London")
     ],
     sourceField:location,
     lookupField:city)
-
+// -> {team: "Chelsea", city: "London"}
 ```
-
-Query result:
-
-| location |  | result |  | `Barcelona` |  | **team**: `FC Barcelona`**city**: `Barcelona` |  | `London` |  | **team**: `Chelsea`**city**: `London` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-#### Limits
-
-The same [limits](/platform/grail/dynatrace-query-language/commands/correlation-and-join-commands#join-limits) as described for the `join` command apply.
 
 ## getNodeName
+Returns the name of a Smartscape node.
 
-Returns the Smartscape node name.
-
-#### Syntax
-
-`getNodeName(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The expression to determine the Smartscape node ID. |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+getNodeName(expression)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string, smartscapeId | yes | - | Expression yielding the Smartscape node ID (e.g. `dt.smartscape.host`). |
+
+**Returns:** string.
+
+**Notes:**
+- Works on Smartscape node IDs (`dt.smartscape.*` fields, or ID fields such as `source_id`/`target_id` from [`smartscapeEdges`](../commands/smartscape-commands.md#smartscapeedges)); usable in any pipeline, not only after Smartscape commands.
+- Recommended replacement for [`entityName`](general-functions.md#entityname).
+
+```dql
 fetch bizevents
 | fieldsAdd getNodeName(dt.smartscape.host)
-
 ```
 
 ## getNodeField
+Returns the value of a named field of a Smartscape node.
 
-Returns the field value for a Smartscape node.
-
-#### Syntax
-
-`getNodeField(expression, name)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The expression to determine the Smartscape node ID. |  |  |
-| name |  | string |  | The Smartscape field name to be queried. |  |  |
-
-#### Returns
-
-The data type of the returned value can be `boolean`, `long`, `double`, `timestamp`, `timeframe`, `duration`, `string`, `ip`, `uid`, `binary`, `array`, or `record`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+getNodeField(expression, name)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string, smartscapeId | yes | - | Expression yielding the Smartscape node ID. |
+| name | string | yes | - | Smartscape field name to read (e.g. `"tags"`). |
+
+**Returns:** `boolean`, `long`, `double`, `timestamp`, `timeframe`, `duration`, `string`, `ip`, `uid`, `binary`, `smartscapeId`, `array`, or `record`, depending on the field.
+
+**Notes:**
+- Recommended replacement for [`entityAttr`](general-functions.md#entityattr).
+
+```dql
 timeseries avg(dt.host.cpu.idle), by:{ dt.smartscape.host }
 | fieldsAdd getNodeField(dt.smartscape.host, "tags")
-
 ```
+
+```dql
+smartscapeEdges belongs_to
+| filter source_type == "K8S_DEPLOYMENT" and target_type == "K8S_NAMESPACE"
+| fieldsAdd namespace_tags = getNodeField(target_id, "tags")
+| filter namespace_tags[owner] == "john.doe@example.com"
+| fields source_id
+```
+
+## Common mistakes
+- Expecting flat `lookup.*` fields from the `lookup` function -> the function returns one record; use the `lookup` command for flat, prefixed fields.
+- Expecting all matches from `lookup` (function or command) -> only the first match is returned; use `join` for all matches.
+- Matching on `null` keys -> `null` never matches `null`; fill keys with `coalesce` first if needed.
+- Large lookup subquery causing a failure -> filter/aggregate the subquery, or set `executionOrder: leftFirst` when the source side is smaller.
+- Feeding classic `dt.entity.*` IDs to `getNodeName`/`getNodeField` -> the docs only show Smartscape node IDs (`dt.smartscape.*`, `source_id`/`target_id`); for classic IDs use `entityName`/`entityAttr`.

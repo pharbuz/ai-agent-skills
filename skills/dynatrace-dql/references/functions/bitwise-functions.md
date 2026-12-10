@@ -1,272 +1,56 @@
-> Source: [https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/functions/bitwise-functions](https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/functions/bitwise-functions)
-
 # Bitwise functions
 
-Bitwise operations performing on long expressions.
+Use this file when doing bit-level operations on `long` values in DQL: AND, OR, XOR, NOT, population count, and left/right shifts (e.g. decoding flag fields).
 
-## bitwiseAnd
+All functions operate on 64-bit `long` values and return `long`. Results wrap in two's complement (see shift examples). Null-input behavior is not documented.
 
-Calculates the bitwise `and` between two long expressions.
-
-#### Syntax
-
-`bitwiseAnd(long expression, long expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| firstExpression |  | long |  | The first long expression for the binary operation. |  |  |
-| secondExpression |  | long |  | The second long expression for the binary operation. |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
-```
-data record(a = 0, b = 0),
-     record(a = 0, b = 1),
-     record(a = 1, b = 0),
-     record(a = 1, b = 1),
-     record(a = 12, b = 10)
-| fieldsAdd bitwiseAnd(a, b)
-
-```
-
-Query result:
-
-| a |  | b |  | bitwiseAnd(a, b) |  | `0` |  | `0` |  | `0` |  | `0` |  | `1` |  | `0` |  | `1` |  | `0` |  | `0` |  | `1` |  | `1` |  | `1` |  | `12` |  | `10` |  | `8` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-## bitwiseCountOnes
-
-Counts the bits assigned to one of the long expressions.
-
-#### Syntax
-
-`bitwiseCountOnes(long expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | expression |  | long |  | The long expression whose bits will be inverted. |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
-```
-data record(a = 0),
-     record(a = 1),
-     record(a = -1),
-     record(a = 9223372036854775807),
-     record(a = -9223372036854775807),
-     record(a = 12)
-| fieldsAdd bitwiseCountOnes(a)
-
-```
-
-Query result:
-
-| a |  | bitwiseCountOnes(a) |  | `0` |  | `0` |  | `1` |  | `1` |  | `-1` |  | `64` |  | `9,223,372,036,854,776,000` |  | `63` |  | `-9,223,372,036,854,776,000` |  | `2` |  | `12` |  | `2` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-## bitwiseNot
-
-Inverts the bits included in the long expression.
-
-#### Syntax
-
-`bitwiseNot(long expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | expression |  | long |  | The long expression whose bits will be inverted. |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
-```
-data record(a = 0),
-     record(a = 1),
-     record(a = -1),
-     record(a = 9223372036854775807),
-     record(a = -9223372036854775808),
-     record(a = 12)
-| fieldsAdd bitwiseNot(a)
-
-```
-
-Query result:
-
-| a |  | bitwiseNot(a) |  | `0` |  | `-1` |  | `1` |  | `-2` |  | `-1` |  | `0` |  | `9,223,372,036,854,776,000` |  | `-9,223,372,036,854,776,000` |  | `-9,223,372,036,854,776,000` |  | `9,223,372,036,854,776,000` |  | `12` |  | `-13` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-## bitwiseShiftLeft
-
-Shifts the long expressions by the number of given bits to the left.
-
-#### Syntax
-
-`bitwiseShiftLeft(long expression, long expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | long |  | The long expression that will be bitwise shifted to the left. |  |  |
-| numberOfBits |  | long |  | The number of bits by which the expression will be shifted left. |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
-```
-data record(a = 0, bits = 1),
-     record(a = 1, bits = 1),
-     record(a = 1, bits = 2),
-     record(a = 9223372036854775807, bits = 1),
-     record(a = -9223372036854775808, bits = 1)
-| fieldsAdd bitwiseShiftLeft(a, bits)
-
-```
-
-Query result:
-
-| a |  | bits |  | bitwiseShiftLeft(a, bits) |  | `0` |  | `1` |  | `0` |  | `1` |  | `1` |  | `2` |  | `1` |  | `2` |  | `4` |  | `9,223,372,036,854,776,000` |  | `1` |  | `-2` |  | `-9,223,372,036,854,776,000` |  | `1` |  | `0` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Function | Syntax | Returns | Notes |
+|---|---|---|---|
+| bitwiseAnd | `bitwiseAnd(long expression, long expression)` | `long` | Parameters `firstExpression`, `secondExpression`. `bitwiseAnd(12, 10)` -> `8`. |
+| bitwiseCountOnes | `bitwiseCountOnes(long expression)` | `long` | Number of bits set to 1. `12` -> `2`, `-1` -> `64`, `9223372036854775807` -> `63`. |
+| bitwiseNot | `bitwiseNot(long expression)` | `long` | Inverts all bits. `0` -> `-1`, `12` -> `-13`. |
+| bitwiseShiftLeft | `bitwiseShiftLeft(long expression, long expression)` | `long` | Parameters `expression`, `numberOfBits`. `bitwiseShiftLeft(1, 2)` -> `4`; `9223372036854775807` shifted by 1 -> `-2` (overflow). |
+| bitwiseShiftRight | `bitwiseShiftRight(long expression, long expression, ignoreSign: boolean)` | `long` | Parameters `expression`, `numberOfBits`, optional `ignoreSign`. See below. |
+| bitwiseOr | `bitwiseOr(long expression, long expression)` | `long` | Parameters `firstExpression`, `secondExpression`. `bitwiseOr(12, 10)` -> `14`. |
+| bitwiseXor | `bitwiseXor(long expression, long expression)` | `long` | Parameters `firstExpression`, `secondExpression`. `bitwiseXor(12, 10)` -> `6`. |
 
 ## bitwiseShiftRight
+Shifts a `long` right by a number of bits.
 
-Shifts the long expression by number of given bits to the right. It has an optional parameter `ignoreSign`, that defines, if the sign bit should be ignored. If the parameter is false, it can be compared to `>>` in Java, otherwise to `>>>`.
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | long | yes | | Value to shift. |
+| numberOfBits | long | yes | | Number of bits to shift. |
+| ignoreSign | boolean expression | no | not documented | `false`: sign bit is preserved (arithmetic shift, like Java `>>`). `true`: sign bit is treated like any other bit (logical shift, like Java `>>>`). |
 
-#### Syntax
+| a | bits | `ignoreSign: false` | `ignoreSign: true` |
+|---|---|---|---|
+| `1` | `1` | `0` | `0` |
+| `-9223372036854775808` | `1` | `-4611686018427387904` | `4611686018427387904` |
+| `-1` | `2` | `-1` | `4611686018427387903` |
 
-`bitwiseShiftRight(long expression, long expression, ignoreSign: boolean)`
+(The docs render large values rounded, e.g. `4,611,686,018,427,388,000`; the exact values follow from 64-bit arithmetic.)
 
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | long |  | The long expression that will be bitwise shifted right. |  |  |
-| numberOfBits |  | long |  | The number of bits by which the expression will be shifted right. |  |  |
-| ignoreSign |  | boolean expression |  | The boolean expression that indicates if the sign bit should be ignored (treated like any bit) while shifting, If false, the sign bit is preserved and just the other bits are shifted. |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
-```
-data record(a = 0, bits = 1),
-     record(a = 1, bits = 1),
-     record(a = 1, bits = 2),
-     record(a = 9223372036854775807, bits = 1),
-     record(a = -9223372036854775808, bits = 1),
-     record(a = -1, bits = 2)
-| fieldsAdd bitwiseShiftRight(a, bits, ignoreSign: false),
-            bitwiseShiftRight(a, bits, ignoreSign: true)
-
+```dql
+data record(a = 0, b = 0), record(a = 1, b = 1), record(a = 12, b = 10)
+| fieldsAdd band = bitwiseAnd(a, b),        // -> 0, 1, 8
+            bor = bitwiseOr(a, b),          // -> 0, 1, 14
+            bxor = bitwiseXor(a, b),        // -> 0, 0, 6
+            ones = bitwiseCountOnes(a),    // -> 0, 1, 2
+            shifted = bitwiseShiftRight(a, 1, ignoreSign: true)
 ```
 
-Query result:
+Test a single flag bit:
 
-| a |  | bits |  | bitwiseShiftRight(a, bits, ignoreSign:FALSE) |  | bitwiseShiftRight(a, bits, ignoreSign:TRUE) |  | `0` |  | `1` |  | `0` |  | `0` |  | `1` |  | `1` |  | `0` |  | `0` |  | `1` |  | `2` |  | `0` |  | `0` |  | `9,223,372,036,854,776,000` |  | `1` |  | `4,611,686,018,427,388,000` |  | `4,611,686,018,427,388,000` |  | `-9,223,372,036,854,776,000` |  | `1` |  | `-4,611,686,018,427,388,000` |  | `4,611,686,018,427,388,000` |  | `-1` |  | `2` |  | `-1` |  | `4,611,686,018,427,388,000` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-## bitwiseOr
-
-Calculates the bitwise `or` between two long expressions.
-
-#### Syntax
-
-`bitwiseOr(long expression, long expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| firstExpression |  | long |  | The first long expression for the binary operation. |  |  |
-| secondExpression |  | long |  | The second long expression for the binary operation. |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
-```
-data record(a = 0, b = 0),
-     record(a = 0, b = 1),
-     record(a = 1, b = 0),
-     record(a = 1, b = 1),
-     record(a = 12, b = 10)
-| fieldsAdd bitwiseOr(a, b)
-
+```dql
+data record(flags = 12)
+| fieldsAdd bit2_set = bitwiseAnd(flags, bitwiseShiftLeft(1, 2)) != 0   // -> true
 ```
 
-Query result:
+## Common mistakes
 
-| a |  | b |  | bitwiseOr(a, b) |  | `0` |  | `0` |  | `0` |  | `0` |  | `1` |  | `1` |  | `1` |  | `0` |  | `1` |  | `1` |  | `1` |  | `1` |  | `12` |  | `10` |  | `14` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-## bitwiseXor
-
-Calculates the bitwise `xor` between two long expressions.
-
-#### Syntax
-
-`bitwiseXor(long expression, long expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| firstExpression |  | long |  | The first long expression for the binary operation. |  |  |
-| secondExpression |  | long |  | The second long expression for the binary operation. |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
-```
-data record(a = 0, b = 0),
-     record(a = 0, b = 1),
-     record(a = 1, b = 0),
-     record(a = 1, b = 1),
-     record(a = 12, b = 10)
-| fieldsAdd bitwiseXor(a, b)
-
-```
-
-Query result:
-
-| a |  | b |  | bitwiseXor(a, b) |  | `0` |  | `0` |  | `0` |  | `0` |  | `1` |  | `1` |  | `1` |  | `0` |  | `1` |  | `1` |  | `1` |  | `0` |  | `12` |  | `10` |  | `6` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+- Expecting `bitwiseShiftRight` on a negative value to fill with zeros -> pass `ignoreSign: true`; with `ignoreSign: false` the sign is kept (`-1` stays `-1`).
+- Relying on a default for `ignoreSign` -> the default is not documented; set it explicitly.
+- Assuming shifts saturate -> `bitwiseShiftLeft` overflows and wraps (`Long.MAX` << 1 -> `-2`, `Long.MIN` << 1 -> `0`).
+- Passing hash strings (e.g. from `hashXxHash64`) or doubles -> the parameters are `long`; convert first.
+- Looking for operators like `&`, `|`, `<<` -> no bitwise operators are listed in [operators.md](../operators.md); use the functions above (`xor` is a logical operator for booleans).

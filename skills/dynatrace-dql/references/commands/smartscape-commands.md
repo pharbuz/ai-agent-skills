@@ -1,226 +1,174 @@
-> Source: [https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/smartscape-commands](https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/smartscape-commands)
-
 # DQL Smartscape commands
 
-This page describes Smartscape commands in DQL.
-For more information about the new Smartscape model and model definitions for entities, see the [Semantic Dictionary](/semantic-dictionary/model/smartscape).
+Use this file when you query topology in Smartscape on Grail: load nodes (`smartscapeNodes`), load relationships (`smartscapeEdges`), or navigate from nodes to related nodes (`traverse`).
+
+## Contents
+
+- [Smartscape on Grail basics](#smartscape-on-grail-basics)
+- [smartscapeNodes](#smartscapenodes)
+- [smartscapeEdges](#smartscapeedges)
+- [traverse](#traverse)
+- [Type patterns](#type-patterns)
+- [Common mistakes](#common-mistakes)
+
+## Smartscape on Grail basics
+
+- **Permission:** `storage:smartscape:read`. Smartscape query results are included in the DPS license (no extra query cost).
+- **Nodes** are entities; **edges** are relationships between two nodes. Nodes and edges are mutable (updated through upsert events), unlike logs/spans/metrics.
+- **IDs:** node `id` has the dedicated data type `smartscapeId` (entity type + 16-character number, e.g. `HOST-000000000000007B`). It is not a string: compare with `id == toSmartscapeId("HOST-000000000000007B")` or `id ~ "HOST-000000000000007B"`. See [`toSmartscapeId`](../functions/conversion-and-casting-functions.md#tosmartscapeid).
+- **Type:** every node has `type`, uppercase by convention (`HOST`, `K8S_NAMESPACE`, `AWS_EC2_INSTANCE`). The type determines the node's schema (defined in the Semantic Dictionary).
+- **Lifetime:** nodes have no single timestamp; they have `lifetime.start` (first discovered) and `lifetime.end` (last observed). A query returns nodes whose lifetime overlaps the query timeframe.
+- **Warning:** query timeframes starting less than 15 minutes in the past are automatically extended to 15 minutes.
+- **Edges** store an edge type and two node IDs. Static edges (configuration-based, e.g. disk attached to host) inherit the node's lifetime; dynamic edges (signal-based, e.g. service `calls` service) are included based on when they were recorded.
+- **`references`:** hidden node field holding all static edges; show it with `fieldsAdd references`, e.g. `smartscapeNodes CONTAINER | summarize by:references[runs_on.host], count()`.
+- **Retention:** fixed 35 days (nodes with `lifetime.end` older than 35 days are deleted with their static edges; dynamic edges also after 35 days).
+- **Tags:** field `tags` with nested contexts. Cloud/K8s tags use a different notation than on signals:
+
+| Signal field | Smartscape notation |
+|---|---|
+| `aws.tags.*` | `tags:aws[*]` |
+| `gcp.labels.*` / `gcp.tags.*` | `tags:gcp_labels[*]` / `tags:gcp_tags[*]` |
+| `azure.tags.*` | `tags:azure[*]` |
+| `k8s.namespace\|workload\|pod.label.*` | `tags:k8s.labels[*]` |
+| `k8s.namespace\|workload\|pod.annotation.*` | `tags:k8s.annotations[*]` |
+
+- **Signals -> nodes:** signal fields starting with `dt.smartscape.` hold the Smartscape IDs of the nodes the signal originated in; optional `dt.smartscape_source.id` / `dt.smartscape_source.type` point to the exact producing entity.
+- **Segments** filter Smartscape nodes only, not edges. Fieldsets on the `smartscape` table apply to both `smartscapeNodes` and `smartscapeEdges`.
+- Nodes can have a multi-valued `dt.security_context` (empty by default).
+- **Edge types** (Semantic Dictionary): `belongs_to`, `calls`, `is_attached_to`, `is_part_of`, `runs_on`, `routes_to`, `contains` (opposite of `belongs_to`), `instance_of` (opposite: `instantiates`), `balanced_by`, `balances`, `uses`; experimental: `updates`, `is_assigned_to`, `monitors`, `sees`, `same_as`.
+- Functions for resolving nodes by ID in other queries: [`getNodeName`](../functions/join-functions.md#getnodename), [`getNodeField`](../functions/join-functions.md#getnodefield).
 
 ## smartscapeNodes
 
-Loads Smartscape nodes using a type pattern (use `*` for all types).
+Starting command that loads Smartscape nodes of one or more types.
 
-#### Syntax
-
-`smartscapeNodes type [, from] [, to] [, timeframe], ...`
-
-##### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| type |  | string, identifier, string pattern |  |  |  |  |  |  |
-|  |  | timeframe |  | timeframe, string |  | The desired timeframe (if not specified, global timeframe is used). |  |  |
-| from |  | timestamp, duration, string |  | The start of the timeframe (if no explicit timeframe is specified). A duration is interpreted as an offset from [`now()`](/platform/grail/dynatrace-query-language/functions/time-functions#now). |  |  |  |  |
-| to |  | timestamp, duration, string |  | The end of the timeframe (if no explicit timeframe is specified). A duration is interpreted as an offset from [`now()`](/platform/grail/dynatrace-query-language/functions/time-functions#now). |  |  |  |  |
-
-#### Basic examples
-
-##### Example 1
-
-Get a list of all unique smartscapeNodes.
-
+**Syntax**
 ```
+smartscapeNodes type [, from] [, to] [, timeframe], ...
+```
+Multiple types: `smartscapeNodes { HOST, PROCESS }`.
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| type | string, identifier, string pattern | yes | — | Node type. `"*"` = all types; specific types unquoted (`HOST`); patterns in double quotes (`"K8S_*"`). |
+| timeframe | timeframe, string | no | global timeframe | Query timeframe. |
+| from | timestamp, duration, string | no | — | Start, if no `timeframe`. A duration is an offset from `now()`. |
+| to | timestamp, duration, string | no | — | End, if no `timeframe`. A duration is an offset from `now()`. |
+
+**Returns:** node records with fields such as `id`, `type`, `name`, `tags`, `lifetime.start`, `lifetime.end` and type-specific fields.
+
+```dql
 smartscapeNodes "*"
-| fields type
-| dedup type
-
+| summarize count(), by: type
 ```
 
-##### Example 2
-
-Get a list of the first 10 `HOST` nodes.
-
-```
-smartscapeNodes HOST
-| fields id, type
-| limit 10
-
-```
-
-##### Example 3
-
-Get a list of the first 10 `HOST` and `PROCESS` nodes.
-
-```
+```dql
 smartscapeNodes { HOST, PROCESS }
 | fields id, type
 | limit 10
-
 ```
 
-#### Working with node type patterns
-
-The `smartscapeNodes` command supports node type patterns using wildcards. To match any sequence of zero or more characters in the node type, you can use a `*` character anywhere in the pattern. A pattern supports a maximum of 64 wildcard characters. Consecutive wildcards (for example, `**`) aren't supported.
-
-##### Example 4
-
-Get a list of the first 10 nodes fitting the pattern `*EC2*`.
-
-```
-smartscapeNodes "*EC2*"
-| fields id, type
-| limit 10
-
+```dql
+// large object fields can be dropped
+smartscapeNodes "K8S_*"
+| fieldsRemove k8s.object
 ```
 
 ## smartscapeEdges
 
-Loads Smartscape edges using an edge type pattern (use `*` for all types).
+Starting command that loads Smartscape edges of one or more edge types.
 
-#### Syntax
-
-`smartscapeEdges type [, from] [, to] [, timeframe ,] ...`
-
-##### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | timeframe |  | timeframe, string |  | The desired timeframe (if not specified, global timeframe is used). |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| from |  | timestamp, duration, string |  | The start of the timeframe (if no explicit timeframe is specified). A duration is interpreted as an offset from [`now()`](/platform/grail/dynatrace-query-language/functions/time-functions#now). |  |  |  |  |  |  |  |  |  |  |
-| to |  | timestamp, duration, string |  | The end of the timeframe (if no explicit timeframe is specified). A duration is interpreted as an offset from [`now()`](/platform/grail/dynatrace-query-language/functions/time-functions#now). |  |  |  |  |  |  |  |  |  |  |
-| type |  | string, identifier, string pattern |  |  |  |  |  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-
-#### Basic examples
-
-##### Example 1
-
-Get a list of all `runs_on` edges.
-
+**Syntax**
 ```
-smartscapeEdges runs_on
-
+smartscapeEdges type [, from] [, to] [, timeframe ,] ...
 ```
+Multiple types: `smartscapeEdges {runs_on, belongs_to}`.
 
-##### Example 2
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| type | string, identifier, string pattern | yes | — | Edge type. `"*"` = all; specific types unquoted (`runs_on`); patterns in double quotes (`"*to"`). |
+| timeframe | timeframe, string | no | global timeframe | Query timeframe. |
+| from | timestamp, duration, string | no | — | Start, if no `timeframe`. Duration = offset from `now()`. |
+| to | timestamp, duration, string | no | — | End, if no `timeframe`. Duration = offset from `now()`. |
 
-Get a list of all edges starting at Kubernetes Pods.
+**Returns:** edge records with `type`, `source_id`, `source_type`, `target_id`, `target_type` (fields as used in the documented examples).
 
-```
+```dql
 smartscapeEdges "*"
-| filter source_type == "K8S_POD"
-| summarize by:{type, target_type}, edges = count()
-
+| summarize count(), by:{ source_type, type, target_type }
 ```
 
-##### Example 3
-
-Get a list of all entity types that have a `belongs_to` edge leading to a Kubernetes Namespace.
-
-```
-smartscapeEdges belongs_to
-| filter target_type == "K8S_NAMESPACE"
-| dedup source_type
-| fields source_type
-
-```
-
-##### Example 4
-
-Get a list of all Kubernetes Deployment IDs that belong to a Kubernetes Namespace with a specific owner tag.
-
-```
+```dql
 smartscapeEdges belongs_to
 | filter source_type == "K8S_DEPLOYMENT" and target_type == "K8S_NAMESPACE"
 | fieldsAdd namespace_tags = getNodeField(target_id, "tags")
 | filter namespace_tags[owner] == "john.doe@example.com"
 | fields source_id
-
 ```
 
-#### Working with edge type patterns
-
-The `smartscapeEdges` command supports edge type patterns using wildcards. To match any sequence of zero or more characters in the edge type, you can use a `*` character anywhere in the pattern. A pattern supports a maximum of 64 wildcard characters. Consecutive wildcards (for example, `**`) aren't supported.
-
-##### Example 5
-
-Get a list of all entity types that have `*to` edges (for example, `is_attached_to` and `belongs_to`) leading to a Kubernetes Namespace.
-
-```
-smartscapeEdges "*to"
-| filter target_type == "K8S_NAMESPACE"
-| dedup source_type
-| fields source_type
-
+```dql
+smartscapeEdges {runs_on, belongs_to}
+| filter target_type == "HOST"
+| dedup type, source_type
+| fields type, source_type
 ```
 
 ## traverse
 
-Traverses source nodes to target nodes in the specified direction, following edge types defined by edgeTypes.
+Follows edges of the given types from source nodes to target nodes of the given types, in the given direction. Used after `smartscapeNodes` (or a previous `traverse`).
 
-The `traverse` command follows the `smartscapeNodes` command. As an input for the source node, it takes records containing `nodeId`.
-
-The command returns the target node with an additional field - `dt.traverse.history`, which is an array of records containing information about the source node. Every traverse operation adds a single record to `dt.traverse.history`. By default, the record contains the following fields: `id`, `edge_type`, and `direction`. More fields can be added to the record using the command's `fieldsKeep` parameter.
-
-#### Syntax
-
-`traverse edgeType, …, targetType, … [, direction] [, fieldsKeep: field, …] [, nodeId]`
-
-##### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | edgeType |  | string, identifier, string pattern |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |  |  |  |
-| targetType |  | string, identifier, string pattern |  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |  |  |  |
-| direction |  | enumeration |  | The traversal direction. The possible values are: `forward`, `backward`. The default value is: `forward`. |  |  |  |  |  |  |
-| fieldsKeep |  | string, field identifier, string pattern |  | A list of fields from the source node that should be preserved in `dt.traverse.history` column. |  |  |  |  |  |  |
-| nodeId |  | field identifier |  | The field that contains the id of the source node that should be traversed. The default value is: `id`. |  |  |  |  |  |  |
-
-#### Basic examples
-
-##### Example 1
-
-Traverse from all `PROCESS` nodes to the `HOST` they run on, keeping each process name in the traverse history.
-
+**Syntax**
 ```
-smartscapeNodes PROCESS
- | traverse runs_on, HOST, direction: forward, fieldsKeep: name
-
+traverse edgeType, …, targetType, … [, direction] [, fieldsKeep: field, …] [, nodeId]
 ```
+Several edge or target types: `traverse {runs_on, belongs_to}, {HOST, K8S_CLUSTER}`.
 
-##### Example 2
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| edgeType | string, identifier, string pattern | yes | — | Edge type(s) to follow; `"*"` = any; patterns in double quotes. |
+| targetType | string, identifier, string pattern | yes | — | Target node type(s); `"*"` = any; patterns in double quotes. |
+| direction | enumeration `forward`, `backward` | no | `forward` | `forward` follows edges from source to target (e.g. `PROCESS runs_on HOST`); `backward` follows them in reverse (e.g. from namespace to entities that `belongs_to` it). |
+| fieldsKeep | string, field identifier, string pattern | no | — | Source-node fields to keep in `dt.traverse.history`. |
+| nodeId | field identifier | no | `id` | Field containing the source node ID. |
 
-Get a list of all Kubernetes Services that belong to Kubernetes Namespaces with a specific annotation.
+**Returns:** the target nodes, plus `dt.traverse.history`: an array with one record per traverse step, each with `id`, `edge_type`, `direction` and any `fieldsKeep` fields of the source node. Access the first step with `dt.traverse.history[0][name]`.
 
-```
-smartscapeNodes K8S_NAMESPACE
-| filter tags[`example.com/annotation`] == "my-annotation"
-| traverse belongs_to, K8S_SERVICE, direction: backward
-
-```
-
-##### Example 3
-
-Get a list of process names and host names for all processes with a specific exe name by using the `fieldsKeep` parameter and accessing the `dt.traverse.history` field.
-
-```
+```dql
 smartscapeNodes PROCESS
 | filter process.metadata[EXE_NAME] == "envoy"
 | traverse runs_on, HOST, fieldsKeep:name
 | fields process_name = dt.traverse.history[0][name], host_name = name
-
 ```
 
-##### Example 4
-
-Find all EC2 volumes owned by a certain team that are attached to EC2 Instances.
-
-```
-smartscapeNodes AWS_EC2_INSTANCE
-| filter tags[dt_owner_team] == "team-piranhas"
-| traverse is_attached_to, AWS_EC2_VOLUME, direction: backward
-
+```dql
+smartscapeNodes K8S_NAMESPACE
+| filter tags[`example.com/annotation`] == "my-annotation"
+| traverse belongs_to, K8S_SERVICE, direction: backward
 ```
 
-#### Working with type patterns
+```dql
+smartscapeNodes CONTAINER
+| filter k8s.workload.kind == "daemonset"
+| traverse {runs_on, belongs_to}, {HOST, K8S_CLUSTER}, fieldsKeep:name
+| fields container_name = dt.traverse.history[0][name], node_name = name, node_type = type
+```
 
-The `traverse` command supports node type and edge type patterns using wildcards. To match any sequence of zero or more characters in the type, you can use a `*` character anywhere in the pattern. A pattern supports a maximum of 64 wildcard characters. Consecutive wildcards (for example, `**`) aren't supported.
+## Type patterns
+
+Applies to node types in `smartscapeNodes`, edge types in `smartscapeEdges`, and both in `traverse`:
+- `*` matches any sequence of zero or more characters and may appear anywhere (`"*EC2*"`, `"*to"`, `"AWS_*"`).
+- Patterns must be in double quotes; exact type names may be unquoted.
+- Maximum 64 wildcard characters per pattern; consecutive wildcards (`**`) are not supported.
+
+## Common mistakes
+
+- `filter id == "HOST-000000000000007B"` -> `id` is a `smartscapeId`: use `id == toSmartscapeId("HOST-000000000000007B")` or `id ~ "HOST-000000000000007B"`.
+- `smartscapeNodes K8S_*` -> wildcard patterns need double quotes: `smartscapeNodes "K8S_*"`.
+- `"K8S_**"` -> consecutive wildcards are not supported.
+- `smartscapeNodes host` -> node type names are uppercase by convention: `HOST`.
+- Filtering nodes by `aws.tags.team` -> on nodes use `tags:aws[team]` notation (see table).
+- Traversing from a namespace to its services with default direction -> `K8S_SERVICE belongs_to K8S_NAMESPACE`, so use `direction: backward`.
+- Expecting the source node's name after `traverse` -> add `fieldsKeep: name` and read `dt.traverse.history[0][name]`.
+- Expecting nodes last seen yesterday in a "last 2 hours" query -> only nodes whose lifetime overlaps the timeframe are returned.
+- Expecting data older than 35 days -> Smartscape retention is fixed at 35 days.
+- Using segments to filter edges -> segments filter Smartscape nodes only.

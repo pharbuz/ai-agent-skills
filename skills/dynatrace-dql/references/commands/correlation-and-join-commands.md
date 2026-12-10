@@ -1,48 +1,52 @@
-> Source: [https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/correlation-and-join-commands](https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/correlation-and-join-commands)
-
 # DQL correlation and join commands
+
+Use this file when you combine the current pipeline with the result of a subquery: union (`append`), relational joins (`join`), nested joins (`joinNested`), or enrichment with the first match (`lookup`).
+
+## Contents
+
+- [Choosing between append, join, joinNested and lookup](#choosing-between-append-join-joinnested-and-lookup)
+- [append](#append)
+- [join](#join)
+- [joinNested](#joinnested)
+- [lookup](#lookup)
+- [Common mistakes](#common-mistakes)
+
+## Choosing between append, join, joinNested and lookup
+
+| Need | Use | Output shape | Duplicates on right side |
+|---|---|---|---|
+| Stack two result sets (SQL `UNION ALL`), e.g. metrics + log counts | [`append`](#append) | Left records followed by subquery records; fields unchanged | Kept; no deduplication |
+| Relational join, inner / left outer / full outer | [`join`](#join) | One row per matching pair; right fields prefixed `right.` | Left row is repeated per match |
+| Keep one row per left record, attach all matches as an array | [`joinNested`](#joinnested) | New array-of-records field; `null` when no match | All matches nested in the array |
+| Enrich records with attributes of the first match (e.g. entity name) | [`lookup`](#lookup) | Left rows unchanged in count; right fields prefixed `lookup.` | Only the first match is used |
+| Same as `lookup`, but as an expression returning one record field | [`lookup()` function](../functions/join-functions.md#lookup) | `record` (or `null`) | First match |
+| Correlate two record types from the same data source | [`summarize`](../commands/aggregation-commands.md#summarize) by key with `takeAny`/`collectArray` | One row per key | Handled via `collectArray` + `expand` |
+| Resolve a Smartscape node name/field by ID | [`getNodeName`/`getNodeField`](../functions/join-functions.md#getnodefield) | Scalar | — |
+
+All of `join`, `joinNested` and `lookup` share the right-side size limit (128 MB, see [join](#join)) and the `executionOrder` parameter. Best practice: don't use `join`/`lookup` just to filter, when filtering on already-enriched fields is possible.
 
 ## append
 
-Appends a given list of records by the records returned by a sub-query. It doesn't change the fields of the original records and does not remove duplicate records. The behavior of the `append` command is similar to the SQL **UNION ALL** operation.
+Appends the records produced by a subquery to the current records, like SQL `UNION ALL`. Existing records and their fields are not changed and duplicates are not removed.
 
-#### Syntax
-
-`append executionBlock`
-
-#### Basic example
-
-##### Example: Append records
-
-The following example appends a set of records to an existing set of records.
-
+**Syntax**
 ```
-data record(a = 2),
-     record(a = 7)
-| append [
-      data record(a = 3),
-           record(a = 7)
-    ]
-
+append executionBlock
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| executionBlock | subquery `[ ... ]` | yes | — | Subquery whose records are appended. |
 
-| a |
-| --- |
-| `2` |
-| `7` |
-| `3` |
-| `7` |
+**Returns:** all input records, then all subquery records (record order as shown in the docs' example).
 
-#### Practical example
-
-##### Example: Garbage collection and warning logs
-
-In this example, the `append` command is used to combine metric and log data.
-The query shows the garbage collection and the number of warning logs for a given host.
-
+```dql
+data record(a = 2), record(a = 7)
+| append [ data record(a = 3), record(a = 7) ]
+// -> a: 2, 7, 3, 7
 ```
+
+```dql
 timeseries gctime = sum(dt.runtime.jvm.pgi.cpu_time_suspension),
   filter: dt.entity.host == "HOST-84D65AF93A3C185A"
 | fields total_gc = arraySum(gctime)
@@ -51,230 +55,71 @@ timeseries gctime = sum(dt.runtime.jvm.pgi.cpu_time_suspension),
       | filter dt.entity.host == "HOST-84D65AF93A3C185A" and loglevel == "WARN"
       | summarize warnings = count()
     ]
-
 ```
 
 ## join
 
-The join command merges the records of two tables and forms a new table by matching records from each table.
+Merges the current records (left) with the records of a subquery (right) by matching on equality conditions.
 
-DQL offers three kinds of joins that each affect the rows in the resultant table in different ways:
+Join kinds:
+- `inner` (default): one output record for every left/right pair that matches.
+- `leftOuter`: all left records; matching right records where available, otherwise right fields are `null`.
+- `outer`: matched pairs plus unmatched records from both sides.
 
-- The **inner join**, which represents the default behavior of the DQL join, produces an output record whenever a record on the left side matches a record on the right side based on the join condition.
-
-- The **leftOuter join** returns all the records from the left side and only matching records from the right side. In case of no match, the left side's record will remain.
-
-- The **outer join** returns matched and unmatched records from either or both sides.
-
-#### Syntax
-
-`join joinTable [, kind] , on: condition, … [, prefix] [, fields: { [field, …] }] [, executionOrder]`
-
-The join condition is formed from one or more criteria, where each criterion is an equality condition that links two fields, one from each side.
-
-If the join field name is identical on the left and right sides, the join criterion is defined as follows:
-
-`.. | join [...] on:id`
-
-If the join field name differs between the left side and right side:
-
-`.. | join [...] on:left[dt.entity.host] == right[id]`
-
-The join command supports more complex join conditions by chaining multiple criteria in a comma-separated list.
-
-`.. | join [...] on:{left[service.id] == right[id], left[cloudType] == right[cloud]  , dt.entity.host}`
-
-Each criterion is combined using AND boolean logic. This requires all criteria to be met in order to match records from both sides.
-
-When key values on the right and left side of the query are both `null`, corresponding records aren't matched.
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | joinTable |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| The sub-query producing the right side. |  |  |  |  |  |  |  |  |
-| kind |  |  |  |  |  |  |  |  |
-| Specifies the join kind. The default is `inner`. Possible options are `inner`, `outer` and `leftOuter`. |  |  |  |  |  |  |  |  |
-| on |  |  |  |  |  |  |  |  |
-| The join condition. |  |  |  |  |  |  |  |  |
-| prefix |  |  |  |  |  |  |  |  |
-| The prefix to add to the joined fields. If not specified, the default prefix is `right`. |  |  |  |  |  |  |  |  |
-| fields |  |  |  |  |  |  |  |  |
-| A field from the subquery to add to the input. |  |  |  |  |  |  |  |  |
-| executionOrder |  |  |  |  |  |  |  |  |
-| Defines which side of the join will be executed first. The allowed values are `auto`, `leftFirst`, `rightFirst`. The default value is `auto`. |  |  |  |  |  |  |  |  |
-
-#### Basic examples
-
-##### Example 1: Inner join
-
-Returns all known fields from both tables, including the fields mentioned in the join condition. Only the matching records from both tables are returned.
-
+**Syntax**
 ```
-data record(key = "a", value = 1),
-     record(key = "b", value = 2),
-     record(key = "c", value = 4)
-| join [
-      data record(key = "b", amount = 10),
-           record(key = "c", amount = 20),
-           record(key = "c", amount = 40),
-           record(key = "d", amount = 50)
-    ],
-    on: { key }
-
+join joinTable [, kind] , on: condition, … [, prefix] [, fields: { [field, …] }] [, executionOrder]
 ```
 
-Query result:
-
-| key |
-| --- |
-| value |
-| right.key |
-| right.amount |
-| `b` |
-| `2` |
-| `b` |
-| `10` |
-| `c` |
-| `4` |
-| `c` |
-| `20` |
-| `c` |
-| `4` |
-| `c` |
-| `40` |
-
-##### Example 2: Left outer join
-
-Returns all known fields from both tables, including the fields mentioned in the join condition. All records from the left side plus matching records from the right side are returned.
-
+Join condition forms (all criteria are equality checks combined with AND):
 ```
-data record(key = "a", value = 1),
-     record(key = "b", value = 2),
-     record(key = "c", value = 4)
-| join [
-      data record(key = "b", amount = 10),
-           record(key = "c", amount = 20),
-           record(key = "c", amount = 40),
-           record(key = "d", amount = 50)
-
-    ],
-    kind: leftOuter,
-    on: { key }
-
+.. | join [...] on:id
+.. | join [...] on:left[dt.entity.host] == right[id]
+.. | join [...] on:{left[service.id] == right[id], left[cloudType] == right[cloud]  , dt.entity.host}
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| joinTable | subquery `[ ... ]` | yes | — | Produces the right side. |
+| kind | `inner`, `leftOuter`, `outer` | no | `inner` | Join kind. |
+| on | join condition(s) | yes | — | Field name present on both sides, or `left[x] == right[y]`; multiple criteria in `{ }` are ANDed. |
+| prefix | string | no | `right` | Prefix for right-side fields. |
+| fields | field list | no | all right fields | Right-side fields to add (aliases allowed: `host.name = entity.name`). |
+| executionOrder | `auto`, `leftFirst`, `rightFirst` | no | `auto` | Which side executes first. |
 
-| key |
-| --- |
-| value |
-| right.key |
-| right.amount |
-| `a` |
-| `1` |
-| *null* |
-| *null* |
-| `b` |
-| `2` |
-| `b` |
-| `10` |
-| `c` |
-| `4` |
-| `c` |
-| `20` |
-| `c` |
-| `4` |
-| `c` |
-| `40` |
+(The docs leave the Type column empty for these parameters; types above are descriptive.)
 
-##### Example 3: Outer join
+**Returns:** left fields plus right fields named `right.<field>` (including the join key, e.g. `right.key`). The docs' examples reference fields picked via `fields:` by their alias directly (e.g. `host.name`, `log.timestamp`).
 
-Returns the matching records from the left and right side as combined records and also the non matching records from both sides.
+**Null/edge behavior:** records whose key is `null` on both sides do not match.
 
-```
-data record(key = "a", value = 1),
-     record(key = "b", value = 2),
-     record(key = "c", value = 4)
-| join [
-      data record(key = "b", amount = 10),
-           record(key = "c", amount = 20),
-           record(key = "c", amount = 40),
-           record(key = "d", amount = 50)
-    ],
-    on: { key },
-    kind: outer
+| key | value | right.key | right.amount |
+|---|---|---|---|
+| `a` | `1` | *null* | *null* |
+| `b` | `2` | `b` | `10` |
+| `c` | `4` | `c` | `20` |
+| `c` | `4` | `c` | `40` |
+| *null* | *null* | `d` | `50` |
 
-```
+(Result of `kind: outer` for left keys a,b,c and right keys b,c,c,d; `leftOuter` drops the last row, `inner` also drops the `a` row.)
 
-Query result:
+**Notes:**
+- Limit: the right side's result is limited to 128 MB; exceeding it fails the query. Reduce it by filtering/aggregating inside the subquery.
+- If the left side is smaller, set `executionOrder: leftFirst`; for `inner` and `outer` joins the size limit then applies to the left side. For `leftOuter`, a left side executed first can additionally be used to filter the right side.
+- Best practices: smallest data set on the right, prefer `inner` where applicable, select only needed fields and filter inside the subquery.
 
-| key |
-| --- |
-| value |
-| right.key |
-| right.amount |
-| `a` |
-| `1` |
-| *null* |
-| *null* |
-| `b` |
-| `2` |
-| `b` |
-| `10` |
-| `c` |
-| `4` |
-| `c` |
-| `20` |
-| `c` |
-| `4` |
-| `c` |
-| `40` |
-| *null* |
-| *null* |
-| `d` |
-| `50` |
-
-#### Practical example
-
-##### Example: Ingested business events by host name
-
-The following example shows the number of ingested business events by host name.
-The host name is retrieved with the help of the `join` command.
-
-```
+```dql
 fetch bizevents
 | filter event.provider == "www.easytrade.com"
-| summarize count = count(),
-    by: { dt.entity.host }
+| summarize count = count(), by: { dt.entity.host }
 | join [ fetch dt.entity.host ],
     on: { left[dt.entity.host] == right[id] },
     fields: { host.name = entity.name }
 | fields host.name, count
-
 ```
 
-#### Usage and best practices
-
-- Use the smallest dataset on the right side.
-
-- Use the inner join if applicable.
-
-- Select fields in the join subquery.
-
-- Filter the right side's dataset in the join subquery.
-
-#### Limits
-
-In general, the right side's result size limit is 128 MB. If the limit is exceeded, the DQL query fails. To resolve this issue, reduce the right side's result set by filtering or aggregating the result set on the right side.
-
-If the left side is expected to produce a smaller result size than the right side, set the `executionOrder` parameter to `leftFirst`. For inner and outer join, the size limit applies then to the left side. In case of an outerLeft join the result set from the left side, if executed first, can be used for additional filtering of the right side's result set to further reduce it.
-
-##### Example: Changing join execution order
-
-In this query, the left side produces only 100 rows from `bizevents`. However, the `logs` queried on the right side can potentially generate a large number of rows, which might exceed the size limit of a join table and cause the query to fail. By utilizing the `leftFirst` approach, we execute the smaller part first and then use it for the join operation.
-
-```
+```dql
+// small left side, potentially huge right side
 fetch bizevents
 | filter event.provider == "www.easytrade.com"
 | limit 100
@@ -284,108 +129,36 @@ fetch bizevents
     executionOrder: leftFirst,
     fields: { log.timestamp = timestamp, content }
 | fieldsAdd timestamp.diff = timestamp - log.timestamp
-
 ```
 
 ## joinNested
 
-Adds matching results from the sub-query as an array of nested records.
-The `joinNested` command functions as a variant of the `join` command, specifically utilizing the `leftOuter` type. Instead of replicating matching records, it incorporates the list of matching records into a newly added field on the left side.
+Variant of a `leftOuter` join that keeps one row per left record and stores all matching right records as an array of records in a new field.
 
-#### Syntax
-
-`joinNested alias = joinTable [, on: condition, …] [, fields: { [field, …] }]  [, executionOrder:]`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | joinTable |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| The sub-query producing the right side. |  |  |  |  |  |  |  |  |
-| on |  |  |  |  |  |  |  |  |
-| Records must match this condition in order to be joined. |  |  |  |  |  |  |  |  |
-| fields |  |  |  |  |  |  |  |  |
-| The fields from the sub-query to add to the source. |  |  |  |  |  |  |  |  |
-| executionOrder |  |  |  |  |  |  |  |  |
-| Defines which side of the join will be executed first. The allowed values are `auto`, `leftFirst`, `rightFirst`. The default value is `auto`. |  |  |  |  |  |  |  |  |
-
-#### Basic examples
-
-##### Example 1: Simple nested join
-
-The `joinNested` command adds a new `nestedRecords` field to every record of the left side of the join. A `nestedRecords` field is an array of matching records of the left side of the join.
-
+**Syntax**
 ```
-data record(key = "a", value = 1),
-     record(key = "b", value = 2),
-     record(key = "c", value = 4)
-| joinNested nestedRecords = [
-      data record(key = "b", amount = 10),
-           record(key = "c", amount = 20),
-           record(key = "c", amount = 40),
-           record(key = "d", amount = 50)
-    ],
-    on: { key }
-
+joinNested alias = joinTable [, on: condition, …] [, fields: { [field, …] }]  [, executionOrder:]
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| alias | field name | yes | — | Name of the new array field. |
+| joinTable | subquery `[ ... ]` | yes | — | Produces the right side. |
+| on | join condition(s) | yes (per parameter table; syntax shows brackets) | — | Same condition forms as `join`. |
+| fields | field list | no | all right fields | Right-side fields to include in each nested record. |
+| executionOrder | `auto`, `leftFirst`, `rightFirst` | no | `auto` | Which side executes first. |
 
-| key |
-| --- |
-| value |
-| nestedRecords |
-| `a` |
-| `1` |
-| *null* |
-| `b` |
-| `2` |
-| [**key:** `b` **amount:** `10`] |
-| `c` |
-| `4` |
-| [**key:** `c` **amount:** `20`, **key:** `c` **amount:** `40`] |
+**Returns:** the left records plus the alias field: an array of matching right records, or `null` when there is no match. No `prefix` and no `kind` parameter.
 
-##### Example 2: Nested join with custom fields
+| key | value | nestedRecords |
+|---|---|---|
+| `a` | `1` | *null* |
+| `b` | `2` | `[{key: b, amount: 10}]` |
+| `c` | `4` | `[{key: c, amount: 20}, {key: c, amount: 40}]` |
 
-The `joinNested` command adds only those fields, that are specified in the `fields` parameter, into the `nestedRecords` field.
+**Notes:** same limits as [join](#join) (128 MB, `executionOrder`).
 
-```
-data record(key = "a", value = 1),
-     record(key = "b", value = 2),
-     record(key = "c", value = 4)
-| joinNested nestedRecords = [
-      data record(key = "b", amount = 10),
-           record(key = "c", amount = 20),
-           record(key = "c", amount = 40),
-           record(key = "d", amount = 50)
-    ],
-    on: { key },
-    fields: { amount }
-
-```
-
-Query result:
-
-| key |
-| --- |
-| value |
-| nestedRecords |
-| `a` |
-| `1` |
-| *null* |
-| `b` |
-| `2` |
-| [**amount:** `10`] |
-| `c` |
-| `4` |
-| [**amount:** `20`, **amount:** `40`] |
-
-#### Practical example
-
-##### Example: Process groups and their services
-
-In the following example, the `joinNested` command adds the field `services` to every record. That new field contains a list of all service IDs and service names running on that process group.
-
-```
+```dql
 fetch dt.entity.process_group
 | joinNested services = [
       fetch dt.entity.service
@@ -393,111 +166,75 @@ fetch dt.entity.process_group
     ],
     on: { left[id] == right[dt.entity.process_group] },
     fields: { id, name = entity.name }
-
 ```
-
-#### Limits
-
-The same [limits](/platform/grail/dynatrace-query-language/commands/correlation-and-join-commands#join-limits) as described for the `join` command apply.
 
 ## lookup
 
-Adds (joins) fields from a subquery (the lookup table) to the source table by finding a match between a field in the source table (`sourceField`) and the lookup table (`lookupField`). In case the lookup command finds more than one match in the lookup table, only the top result is retrieved (the first matching record). When key values in the source and lookup table are both `null`, corresponding records aren't matched.
+Adds fields from a lookup table (subquery) to each source record by matching `sourceField` with `lookupField`. Only the first matching lookup record is used.
 
-#### Syntax
-
-`lookup lookupTable [, sourceField] [, lookupField] [, prefix] [, fields: { [field, …] }] [, executionOrder]`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | sourceField |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| The matching field on the source table (left side). |  |  |  |  |  |  |  |  |
-| lookupField |  |  |  |  |  |  |  |  |
-| The matching field on the lookup table (right side). |  |  |  |  |  |  |  |  |
-| prefix |  |  |  |  |  |  |  |  |
-| The prefix to add to the joined fields. If not specified, the default prefix is `lookup.` |  |  |  |  |  |  |  |  |
-| fields |  |  |  |  |  |  |  |  |
-| A field from the subquery to add to the input. |  |  |  |  |  |  |  |  |
-| executionOrder |  |  |  |  |  |  |  |  |
-| Defines which side of the join will be executed first. The allowed values are `auto`, `leftFirst`, `rightFirst`. The default value is `auto`. |  |  |  |  |  |  |  |  |
-
-#### Basic example
-
-##### Example: Lookup names to records
-
-The following example uses the `lookup` command to join names from the subquery to the source table.
-
+**Syntax**
 ```
-data record(key = "a", value = 1),
-     record(key = "b", value = 2),
-     record(key = "c", value = 4)
+lookup lookupTable [, sourceField] [, lookupField] [, prefix] [, fields: { [field, …] }] [, executionOrder]
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| lookupTable | subquery `[ ... ]` | yes | — | Produces the lookup table. |
+| sourceField | field | yes | — | Matching field on the source (left) side. May be a nested record field, e.g. `runs_on[dt.entity.host]`. |
+| lookupField | field | yes | — | Matching field in the lookup table (right side). |
+| prefix | string | no | `lookup.` | Prefix for added fields. |
+| fields | field list | no | all lookup fields | Lookup fields to add (aliases allowed). |
+| executionOrder | `auto`, `leftFirst`, `rightFirst` | no | `auto` | Which side executes first. |
+
+**Returns:** every source record (count unchanged) plus `lookup.<field>` columns (or `<prefix><field>`); `null` when nothing matches.
+
+**Null/edge behavior:**
+- Several matches -> only the first matching record is taken (no row multiplication, unlike `join`).
+- `null` keys on both sides do not match.
+- Nested fields used as `sourceField`/`lookupField` must come from a record, not from an array.
+
+```dql
+data record(key = "a", value = 1), record(key = "b", value = 2), record(key = "c", value = 4)
 | lookup [
-      data record(key = "b", amount = 10),
-           record(key = "c", amount = 20),
-           record(key = "c", amount = 40),
-           record(key = "d", amount = 50)
+      data record(key = "b", amount = 10), record(key = "c", amount = 20),
+           record(key = "c", amount = 40), record(key = "d", amount = 50)
     ],
     sourceField: key,
     lookupField: key,
     prefix: "lookuptable."
-
+// -> a: lookuptable.* null; b: amount 10; c: amount 20 (first match only)
 ```
 
-Query result:
-
-| key |
-| --- |
-| value |
-| lookuptable.key |
-| lookuptable.amount |
-| `a` |
-| `1` |
-| *null* |
-| *null* |
-| `b` |
-| `2` |
-| `b` |
-| `10` |
-| `c` |
-| `4` |
-| `c` |
-| `20` |
-
-#### Practical examples
-
-##### Example 1: Lookup cluster name to log
-
-The following example uses the `lookup` command to query the Kubernetes cluster name and add it to logs.
-
-```
+```dql
 fetch logs
 | filter isNotNull(dt.entity.kubernetes_cluster)
 | lookup [ fetch dt.entity.kubernetes_cluster ],
     sourceField: dt.entity.kubernetes_cluster,
     lookupField: id,
     fields: { cluster.name = entity.name }
-
 ```
 
-##### Example 2: Nested field as join condition
-
-You can include nested fields in your queries as `sourceField` or `lookupField`. Nested fields can only come from inside a record and not from an array.
-
-```
+```dql
 fetch dt.entity.service_instance
 | lookup [ fetch dt.entity.host ],
     sourceField: runs_on[dt.entity.host],
     lookupField: id,
     fields: { host.name = entity.name }
-
 ```
 
-#### Lookup as a function
+**Notes:**
+- Same limits as [join](#join) (128 MB right side, `executionOrder`).
+- The [`lookup()` function](../functions/join-functions.md#lookup) does the same matching but returns all included fields nested in one `record`.
 
-You can also use `lookup` as a function to perform a lookup. In contrast to the `lookup` command, the `lookup` function nests all included fields as a record.
-For further details, go to the [lookup](/platform/grail/dynatrace-query-language/functions/join-functions#lookup) function documentation.
+## Common mistakes
 
-#### Limits
-
-The same [limits](/platform/grail/dynatrace-query-language/commands/correlation-and-join-commands#join-limits) as described for the `join` command apply.
+- Using `join` to enrich with entity names and getting duplicated rows -> use `lookup` (first match only) or reduce the right side to unique keys.
+- `on: left.id == right.id` -> use bracket syntax: `on: left[id] == right[id]`, or `on: id` when the name is identical.
+- Non-equality join conditions (`<`, `>`) -> only equality criteria are supported; filter afterwards.
+- Expecting `null == null` keys to match -> they never match in `join`/`lookup`.
+- Looking for `amount` after a join -> right-side fields are `right.amount` (or `lookup.amount` after `lookup`) unless picked/aliased via `fields:` or a custom `prefix`.
+- Query fails on a large right side (>128 MB) -> filter/aggregate/select fields in the subquery, or put the smaller side first with `executionOrder: leftFirst`.
+- Expecting an empty array from `joinNested` when nothing matches -> the field is `null`.
+- `lookup` on a field inside an array (`arr[0][id]`-style nesting) -> nested keys must come from records, not arrays; `expand` first.
+- Self-join of one data source (`fetch logs | join [fetch logs]`) -> consider `summarize ... by: {key}` with `takeAny`/`collectArray` to read the data once.
+- Expecting `append` to deduplicate -> it behaves like `UNION ALL`; use `dedup` afterwards if needed.

@@ -1,1847 +1,509 @@
-> Source: [https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/operators](https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/operators)
-
 # DQL operators
 
-The following table shows a list of all the DQL operators.
+Use this file when you need operator precedence, the result type of an arithmetic expression, how comparisons and logic behave with `null` or mixed types, element-wise array iteration (`[]`, `iAny`, `iCollectArray`, `iIndex`), the `in` subquery operator, time alignment (`@`), or the `~` search operator.
 
-| Operator |  | Description |
-| --- | --- | --- |
-| `+` |  | Addition |
-| `-` |  | Subtraction or arithmetic negation |
-| `*` |  | Multiplication |
-| `/` |  | Division |
-| `%` |  | Modulo |
-| `<` |  | Less than |
-| `<=` |  | Less than or equal to |
-| `>` |  | Greater than |
-| `>=` |  | Greater than or equal to |
-| `==` |  | Equals |
-| `!=` |  | Does not equal |
-| `not` |  | Logical NOT (negation) |
-| `and` |  | Logical AND |
-| `or` |  | Logical OR |
-| `xor` |  | Logical XOR (exclusive or) |
-| `in` |  | Subquery comparison |
-| `@` |  | Time alignment |
-| `~` |  | Search |
+## Contents
 
-The precedence for the operators is as follows (from strongest to weakest):
+- [Operator overview and precedence](#operator-overview-and-precedence)
+- [Choosing between ~, contains and matchesPhrase](#choosing-between--contains-and-matchesphrase)
+- [Arithmetic operators](#arithmetic-operators)
+- [Comparison operators](#comparison-operators)
+- [Equality operators](#equality-operators)
+- [Logical operators](#logical-operators)
+- [Iterative expressions](#iterative-expressions)
+  - [iAny](#iany)
+  - [iCollectArray](#icollectarray)
+  - [iIndex](#iindex)
+- [in](#in)
+- [Time alignment (@)](#time-alignment-)
+- [Search (~)](#search-)
+- [Common mistakes](#common-mistakes)
 
-- `-` (arithmetic negation)
+## Operator overview and precedence
 
-- `*`, `/`, `%`
+| Operator | Meaning |
+|---|---|
+| `+` | Addition |
+| `-` | Subtraction or arithmetic negation |
+| `*` | Multiplication |
+| `/` | Division |
+| `%` | Modulo |
+| `<`, `<=`, `>`, `>=` | Less than, less or equal, greater than, greater or equal |
+| `==`, `!=` | Equals, does not equal |
+| `not` | Logical NOT |
+| `and` | Logical AND |
+| `or` | Logical OR |
+| `xor` | Logical XOR |
+| `in` | Subquery comparison |
+| `@` | Time alignment |
+| `~` | Search |
 
-- `@`
+Precedence, strongest (binds first) to weakest:
 
-- `+`, `-` (subtraction)
+1. `-` (arithmetic negation)
+2. `*`, `/`, `%`
+3. `@`
+4. `+`, `-` (subtraction)
+5. `~`
+6. `==`, `!=`, `>`, `>=`, `<`, `<=`
+7. `in`
+8. `not`
+9. `and`
+10. `xor`
+11. `or`
 
-- `~`
+Consequences worth remembering:
 
-- `==`, `!=`, `>`, `>=`, `<`, `<=`
+- `@` binds tighter than `+`/`-`, so in `now() - 1d@d` the alignment applies to `1d` only, not to `now() - 1d`. Use parentheses — `(now() - 1d)@d` — when in doubt.
+- `not` binds weaker than comparisons: `not 2==1` means `not (2==1)`.
+- `and` binds tighter than `or`: `a or b and c` is `a or (b and c)`.
 
-- `in`
+## Choosing between ~, contains and matchesPhrase
 
-- `not`
-
-- `and`
-
-- `xor`
-
-- `or`
+| Need | Use |
+|---|---|
+| Case-insensitive token search in a string, array or record (incl. field names), optional `*` wildcards | `~` operator ([Search (~)](#search-)) |
+| Substring match anywhere in a string (no tokenization) | [`contains`](functions/string-functions.md#contains) |
+| Phrase/token-sequence match in a string | [`matchesPhrase`](functions/string-functions.md#matchesphrase) |
+| Exact equality of a typed value | `==` ([Equality operators](#equality-operators)) |
 
 ## Arithmetic operators
 
-You can use arithmetic operators with numbers, represented by both the types `long` or `double`. In addition, some operators support the types `timestamp`, `timeframe`, `duration` or `ip`.
+Arithmetic works on `long` and `double`; some operators also accept `timestamp`, `timeframe`, `duration` or `ip`.
 
-| Operator |  | Description |  | Example |
-| --- | --- | --- | --- | --- |
-| `+` |  | Addition |  | `2 + 2.5` |
-| `-` |  | Subtraction |  | `0.2 - 0.11` |
-| `*` |  | Multiplication |  | `4 * 5`, `60 * 1s` |
-| `/` |  | Division |  | `10 / 2`, `1h / 60` |
-| `%` |  | Modulo |  | `4 % 2` |
-| `-` |  | Arithmetic negation |  | `-1` |
+| Operator | Example |
+|---|---|
+| `+` | `2 + 2.5` |
+| `-` | `0.2 - 0.11` |
+| `*` | `4 * 5`, `60 * 1s` |
+| `/` | `10 / 2`, `1h / 60` |
+| `%` | `4 % 2` |
+| `-` (negation) | `-1` |
 
-### ADDITION
+The documented type matrices are compressed below as **left operand · right operand → result**. Every combination not listed is unsupported. In particular `string`, `boolean`, `binary`, `uid`, `smartscapeId`, `array` and `record` support no arithmetic operator at all.
 
-| ADDITION |
-| --- |
-| Long |
-| Double |
-| String |
-| Boolean |
-| Timestamp |
-| Duration |
-| Timeframe |
-| Binary |
-| IP |
-| UID |
-| Array |
-| Record |
-| Long |
-| (long) |
-| (double) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| (IP) |
-|  |
-|  |
-|  |
-| Double |
-| (double) |
-| (double) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| (IP) |
-|  |
-|  |
-|  |
-| String |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Boolean |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Timestamp |
-|  |
-|  |
-|  |
-|  |
-|  |
-| (timestamp) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Duration |
-|  |
-|  |
-|  |
-|  |
-| (timestamp) |
-| (duration) |
-| (timeframe) |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Timeframe |
-|  |
-|  |
-|  |
-|  |
-|  |
-| (timeframe) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Binary |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| IP |
-| (IP) |
-| (IP) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| (IP) |
-|  |
-|  |
-|  |
-| UID |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Array |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Record |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
+**Addition `+`**
 
-### SUBTRACTION
+| Left | Right | Result |
+|---|---|---|
+| long | long | long |
+| long | double | double |
+| double | long / double | double |
+| long / double | ip | ip |
+| ip | long / double / ip | ip |
+| timestamp | duration | timestamp |
+| duration | timestamp | timestamp |
+| duration | duration | duration |
+| duration | timeframe | timeframe |
+| timeframe | duration | timeframe |
 
-| SUBTRACTION |
-| --- |
-| Long |
-| Double |
-| String |
-| Boolean |
-| Timestamp |
-| Duration |
-| Timeframe |
-| Binary |
-| IP |
-| UID |
-| Array |
-| Record |
-| Long |
-| (long) |
-| (double) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Double |
-| (double) |
-| (double) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| String |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Boolean |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Timestamp |
-|  |
-|  |
-|  |
-|  |
-| (duration) |
-| (timestamp) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Duration |
-|  |
-|  |
-|  |
-|  |
-|  |
-| (duration) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Timeframe |
-|  |
-|  |
-|  |
-|  |
-|  |
-| (timeframe) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Binary |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| IP |
-| (IP) |
-| (IP) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| (IP) |
-|  |
-|  |
-|  |
-| UID |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Array |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Record |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
+**Subtraction `-`**
 
-### MULTIPLICATION
+| Left | Right | Result |
+|---|---|---|
+| long | long | long |
+| long | double | double |
+| double | long / double | double |
+| timestamp | timestamp | duration |
+| timestamp | duration | timestamp |
+| duration | duration | duration |
+| timeframe | duration | timeframe |
+| ip | long / double / ip | ip |
 
-| MULTIPLICATION |
-| --- |
-| Long |
-| Double |
-| String |
-| Boolean |
-| Timestamp |
-| Duration |
-| Timeframe |
-| Binary |
-| IP |
-| UID |
-| Array |
-| Record |
-| Long |
-| (long) |
-| (double) |
-|  |
-|  |
-|  |
-| (duration) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Double |
-| (double) |
-| (double) |
-|  |
-|  |
-|  |
-| (duration, rounded to full nanos) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| String |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Boolean |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Timestamp |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Duration |
-| (duration) |
-| (duration, rounded to full nanos) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Timeframe |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Binary |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| IP |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| UID |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Array |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Record |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
+Note: `duration - timestamp` and `long/double - ip` are not supported (unlike addition, subtraction is not symmetric).
 
-### DIVISION
+**Multiplication `*`**
 
-When you divide a `long` value by another `long` value using the `/` operator, the result is also a `long` value, and any fractional part is discarded. To get a result with the fractional part (a `double` value), you need to convert or cast at least one of the operands to `double` (e.g., by using the [toDouble](/platform/grail/dynatrace-query-language/functions/conversion-and-casting-functions#toDouble) function).
+| Left | Right | Result |
+|---|---|---|
+| long | long | long |
+| long | double | double |
+| double | long / double | double |
+| long | duration | duration |
+| double | duration | duration, rounded to full nanoseconds |
+| duration | long | duration |
+| duration | double | duration, rounded to full nanoseconds |
 
-| DIVISION |
-| --- |
-| Long |
-| Double |
-| String |
-| Boolean |
-| Timestamp |
-| Duration |
-| Timeframe |
-| Binary |
-| IP |
-| UID |
-| Array |
-| Record |
-| Long |
-| (long) |
-| (double) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Double |
-| (double) |
-| (double) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| String |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Boolean |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Timestamp |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Duration |
-| (duration rounded to full nanos) |
-| (duration rounded to full nanos) |
-|  |
-|  |
-|  |
-| (double) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Timeframe |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Binary |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| IP |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| UID |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Array |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Record |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
+**Division `/`**
 
-The data type resulting from the operation is indicated in parentheses in the table above.
+| Left | Right | Result |
+|---|---|---|
+| long | long | long (integer division, fractional part discarded) |
+| long | double | double |
+| double | long / double | double |
+| duration | long / double | duration, rounded to full nanoseconds |
+| duration | duration | double |
 
-### MODULO
+**Note:** `long / long` truncates: `10 / 4` gives `2`. Cast at least one operand with [`toDouble`](functions/conversion-and-casting-functions.md#todouble) (or use a double literal) to keep the fraction: `toDouble(10) / 4` or `10 / 4.0`.
 
-| MODULO |
-| --- |
-| Long |
-| Double |
-| String |
-| Boolean |
-| Timestamp |
-| Duration |
-| Timeframe |
-| Binary |
-| IP |
-| UID |
-| Array |
-| Record |
-| Long |
-| (long) |
-| (double) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Double |
-| (double) |
-| (double) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| String |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Boolean |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Timestamp |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Duration |
-|  |
-|  |
-|  |
-|  |
-|  |
-| (duration) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Timeframe |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Binary |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| IP |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| UID |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Array |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Record |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
+**Modulo `%`**
 
-### ARITHMETIC NEGATION
+| Left | Right | Result |
+|---|---|---|
+| long | long | long |
+| long | double | double |
+| double | long / double | double |
+| duration | duration | duration |
 
-| NEGATION |
-| --- |
-| Long |
-| Double |
-| String |
-| Boolean |
-| Timestamp |
-| Duration |
-| Timeframe |
-| Binary |
-| IP |
-| UID |
-| Array |
-| Record |
-| SELF |
-| (long) |
-| (double) |
-|  |
-|  |
-|  |
-| (duration) |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
+**Arithmetic negation (unary `-`)**: supported for `long` (→ long), `double` (→ double) and `duration` (→ duration).
+
+**Not documented:** behavior on long overflow and on division/modulo by zero. Do not assume a result; guard explicitly (for example with `if(divisor != 0, ...)`) if it matters.
+
+```dql
+data record(start = toTimestamp("2024-09-04T12:00:00Z"), stop = toTimestamp("2024-09-04T12:30:00Z"))
+| fieldsAdd elapsed = stop - start          // duration (30 min)
+| fieldsAdd later = start + 2h              // timestamp
+| fieldsAdd ratio = elapsed / 1h            // double -> 0.5
+| fieldsAdd half = elapsed / 2              // duration (15 min)
+| fieldsAdd intDiv = 7 / 2, dblDiv = 7 / 2.0 // 3, 3.5
+```
 
 ## Comparison operators
 
-| Operator |  | Description |  | Example |
-| --- | --- | --- | --- | --- |
-| `<` |  | Less than |  | `8 < 9`, `now()-1m < now()` |
-| `<=` |  | Less than or equal to |  | `4 <= 5` |
-| `>` |  | Greater than |  | `5 > 4`, `"a" > "A"` |
-| `>=` |  | Greater than or equal to |  | `4 >=4` |
+| Operator | Example |
+|---|---|
+| `<` | `8 < 9`, `now()-1m < now()` |
+| `<=` | `4 <= 5` |
+| `>` | `5 > 4`, `"a" > "A"` |
+| `>=` | `4 >=4` |
 
-### Comparison operators (<, <=, >, >=)
+`<`, `<=`, `>`, `>=` return `true`/`false` for supported type pairs and **`null` for every unsupported pair** (no error).
 
-- (  ) - `true` or `false` based on the result of the operator
+| Supported pairs (either order) | Notes |
+|---|---|
+| long / double with long / double | Numeric comparison across both numeric types |
+| string with string | Example `"a" > "A"` is `true` |
+| timestamp with timestamp | |
+| duration with duration | |
+| ip with ip | |
+| smartscapeId with smartscapeId | See ambiguity note below |
 
-- (  ) - `null`
+Not orderable (always `null`): `boolean`, `timeframe`, `binary`, `uid`, `array`, `record`, and any mixed-type pair other than long/double.
 
-| <, <=, >, >= |
-| --- |
-| Long |
-| Double |
-| String |
-| Boolean |
-| Timestamp |
-| Duration |
-| Timeframe |
-| Binary |
-| IP |
-| UID |
-| Array |
-| Record |
-| Long |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Double |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| String |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Boolean |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Timestamp |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Duration |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Timeframe |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Binary |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| IP |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| UID |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Array |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Record |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
+**Note (doc ambiguity):** in the official matrix the SmartscapeId row's checkmark sits in the Record column. This is most likely a column misalignment meaning smartscapeId-to-smartscapeId; comparing a smartscapeId with a record is not a meaningful operation.
 
 ## Equality operators
 
-| Operator |  | Description |  | Example |
-| --- | --- | --- | --- | --- |
-| `==` |  | Equals |  | `2 == 2` |
-| `!=` |  | Does not equal |  | `1 != 2` |
+| Operator | Example |
+|---|---|
+| `==` | `2 == 2` |
+| `!=` | `1 != 2` |
 
-Equality comparisons (`==`, `!=`) use a tri-state boolean algebra (`true`, `false`, `null`). This means that if any side of the equality comparison is `null`, the overall result of the comparison is `null`.
-There are four DQL functions that cover scenarios where missing or `null` records need to be retrieved:
+Rules:
 
-- The [`isTrueOrNull` function](/platform/grail/dynatrace-query-language/functions/boolean-functions#isTrueOrNull)
+- If either operand is `null`, the result is `null` — including `null == null` → `null`. Use [`isNull`](functions/boolean-functions.md#isnull) / [`isNotNull`](functions/boolean-functions.md#isnotnull) to test for null.
+- For comparable type pairs, the result is `true`/`false`.
+- For non-comparable type pairs, `==` returns `false` and `!=` returns `true` (not `null`, not an error).
 
-- The [`isFalseOrNull` function](/platform/grail/dynatrace-query-language/functions/boolean-functions#isFalseOrNull)
+Comparable pairs: long/double with long/double, and each of `string`, `boolean`, `timestamp`, `duration`, `timeframe`, `binary`, `ip`, `uid`, `smartscapeId`, `array`, `record` with the same type. Arrays are compared by value (only `==`/`!=` work on arrays).
 
-- The [`isNull` function](/platform/grail/dynatrace-query-language/functions/boolean-functions#isNull)
+**Note (doc ambiguity):** in the official matrix the checkmarks for SmartscapeId, Array and Record are shifted one column (SmartscapeId→Record, Array→SmartscapeId, Record→Array). Read as same-type equality; this is an interpretation.
 
-- The [`isNotNull` function](/platform/grail/dynatrace-query-language/functions/boolean-functions#isNotNull)
+Because `filter` drops records whose condition is `null`, a negative filter silently excludes records where the field is missing:
 
-For example, the below query that uses basic filtering does not provide records with `null` or missing values:
-
-```
+```dql
 fetch logs
-| filter log.source != "logsourcename"  // does not provide the records where `log.source` is null or missing
-
+| filter log.source != "logsourcename"                 // drops records where log.source is null/missing
 ```
 
-However, using the `isTrueOrNull` function includes those records with `null` and missing values:
-
-```
+```dql
 fetch logs
-| filter isTrueOrNull(log.source != "logsourcename") // also provides the records where `log.source` is null or missing
-
+| filter isTrueOrNull(log.source != "logsourcename")   // keeps null/missing records too
 ```
 
-### Equality operators (==, !=)
-
-- (  ) - `false` for non-comparable types in case of `==` operator, `true` for non-compatible types in case of `!=` operator
-
-- (  ) - `true` or `false` based on the result of the operator
-
-- `null` - if one of the operands is `null`
-
-- `null == null` - `null`
-
-| ==, != |
-| --- |
-| Long |
-| Double |
-| String |
-| Boolean |
-| Timestamp |
-| Duration |
-| Timeframe |
-| Binary |
-| IP |
-| UID |
-| Array |
-| Record |
-| Long |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Double |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| String |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Boolean |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Timestamp |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Duration |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Timeframe |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Binary |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| IP |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| UID |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Array |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| Record |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
+Related null-aware helpers: [`isTrueOrNull`](functions/boolean-functions.md#istrueornull), [`isFalseOrNull`](functions/boolean-functions.md#isfalseornull), [`isNull`](functions/boolean-functions.md#isnull), [`isNotNull`](functions/boolean-functions.md#isnotnull).
 
 ## Logical operators
 
-| Operator |  | Description |  | Example (yields true) |
-| --- | --- | --- | --- | --- |
-| `not` |  | Logical NOT (negation) - Negates a logical state |  | `not 2==1` |
-| `and` |  | Logical AND (multiplication) - Yields `true` if both operands are `true`. |  | `not 2==1 and 1<2` |
-| `or` |  | Logical OR (addition) - Yields `true` if one of the operands is `true`, regardless of the other operand. |  | `1 < 2 or 1 > 2` |
-| `xor` |  | Logical XOR (exclusive OR) - Yields `true` if one of the operands is `true`, but `false` in case both are `true`. |  | `1 < 2 xor 1 > 2` |
+| Operator | Meaning | Example (`true`) |
+|---|---|---|
+| `not` | Negation | `not 2==1` |
+| `and` | `true` only if both operands are `true` | `not 2==1 and 1<2` |
+| `or` | `true` if at least one operand is `true` | `1 < 2 or 1 > 2` |
+| `xor` | `true` if exactly one operand is `true` | `1 < 2 xor 1 > 2` |
 
-The behavior of logical operators follows the tri-state boolean logic.
+Three-valued logic (`true`, `false`, `null`):
 
--
+| A | B | A `and` B | A `or` B | A `xor` B |
+|---|---|---|---|---|
+| true | null | null | true | null |
+| false | null | false | null | null |
+| null | true | null | true | null |
+| null | false | false | null | null |
+| null | null | null | null | null |
 
-**AND**
-
-- `true` AND `null` = `null`
-
-- `null` AND `true` = `null`
-
-- `false` AND `null` = `false`
-
-- `null` AND `false` = `false`
-
-- `null` AND `null` = `null`
-
--
-
-**OR**
-
-- `true` OR `null` = `true`
-
-- `null` OR `true` = `true`
-
-- `false` OR `null` = `null`
-
-- `null` OR `false` = `null`
-
-- `null` OR `null` = `null`
-
--
-
-**XOR**
-
-- `true` XOR `null` = `null`
-
-- `null` XOR `true` = `null`
-
-- `false` XOR `null` = `null`
-
-- `null` XOR `false` = `null`
-
-- `null` XOR `null` = `null`
-
--
-
-**NOT**
-
-- NOT `null` = `null`
+`not null` → `null`. Non-null combinations follow standard Boolean logic. Note that `xor` with any `null` operand is always `null`.
 
 ## Iterative expressions
 
-Iterative expressions allow you to perform element-wise operations on arrays without expanding them into separate records.
+Iterative expressions apply an expression to every element of an array without `expand`ing it into separate records.
 
-The core mechanism behind iterative expressions is the `[]` operator appended to an array, which can be referenced by a field name or any array expression in general. Writing `myArray[]` tells DQL to iterate over each element of `myArray`. You can also access nested fields within arrays of records using the syntax `myArray[][fieldName]`, which iterates over each record in the array and extracts the specified field. Similarly, you can also use nested arrays and iterate along one dimension such as with `myArray[][0]`.
+- Append `[]` to an array (field or any array expression) to iterate: `myArray[]`.
+- For arrays of records, `myArray[][fieldName]` iterates and extracts the field; for nested arrays, `myArray[][0]` iterates along one dimension.
 
-DQL provides iterative functions such as `iAny()` and `iCollectArray()`, that consume the per-element results. `iIndex()` is a companion function available in any iterative expression that returns the 0-based integer index of the current element.
+Evaluation steps:
 
-When DQL encounters an iterative expression, it follows these steps:
+1. All `[]` references determine which arrays drive the iteration.
+2. Iteration length = size of the referenced array(s). If several arrays are referenced they must have equal length, otherwise the result is `null`.
+3. The expression is evaluated per index `i`, substituting the `i`-th element of each referenced array.
+4. Per-index results go to the enclosing iterative function — or to `iCollectArray()` if there is none.
 
-1.
+**Implicit wrapping:** an iterative expression outside an explicit iterative function is wrapped in `iCollectArray()`. These are equivalent:
 
-2.
-- Identify all `[]` references to determine which arrays drive the iteration.
-3.
-
-4.
-- Determine the iteration length by the size of the array(s) referenced by `[]`. If multiple arrays are referenced, they must all have the same length, otherwise the result is `null`.
-5.
-
-6.
-- Evaluate the expression for each index by substituting the `i`-th element of each `[]` referenced array.
-7.
-
-8.
-- Process results: pass the per-index results to the enclosing iterative function, or `iCollectArray()` if no iterative function is present.
-9.
-
-##### Implicit wrapping
-
-When an iterative expression appears outside of an explicit iterative function, such as `iAny()` or `iCollectArray()`, DQL implicitly wraps it in `iCollectArray()`. This means the per-element results are automatically collected into a new array.
-
-In other words, these two statements are equivalent:
-
-```
+```dql
 | fieldsAdd a[] * b[]
-
 ```
 
-```
+```dql
 | fieldsAdd iCollectArray(a[] * b[])
-
 ```
 
-Both evaluate `a[i] * b[i]` for each index `i` and collect the results into an array. This implicit wrapping allows you to write concise element-wise expressions directly in DQL without always spelling out `iCollectArray(...)`.
-
-##### Element-wise evaluation
-
-When arrays are referenced with `[]`, DQL performs element-wise operations. The implicit `iCollectArray()` wrapping applies in the following example as well:
-
-```
+```dql
 data record(a = array(1, 2, 3), b = array(10, 20, 30)),
      record(a = array(1, 2, 3), b = array(10, 20)),
      record(a = array(1, 2, 3), b = null)
 | fieldsAdd a[] * b[]
-
 ```
 
-Query result:
-
-| a |  | b |  | a[] * b[] |  | `[1, 2, 3]` |  | `[10, 20, 30]` |  | `[10, 40, 90]` |  | `[1, 2, 3]` |  | `[10, 20]` |  | `null` |  | `[1, 2, 3]` |  | `null` |  | `null` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-The iterative expression evaluates to `null` for records where `a` and `b` are not both arrays of equal size.
+| a | b | a[] * b[] |
+|---|---|---|
+| `[1, 2, 3]` | `[10, 20, 30]` | `[10, 40, 90]` |
+| `[1, 2, 3]` | `[10, 20]` | `null` (length mismatch) |
+| `[1, 2, 3]` | `null` | `null` |
 
 ### iAny
+Evaluates an iterative Boolean expression across elements.
 
-Checks an iterative boolean expression. Returns `true` if the expression evaluated to `true` for at least one element, `false` if it was never `true` (non-boolean values are treated as `false`), or `null` if all elements are `null`.
-
-##### Example 1: Check for any array element to match a condition
-
+**Syntax**
 ```
-data record(a = array(1, 2, 3)),
-     record(a = array(4, 5, 6))
-| fieldsAdd iAny(a[] >= 4)
-
+iAny(iterativeBooleanExpression)
 ```
 
-Query result:
+**Returns:** `true` if the expression is `true` for at least one element; `false` if never `true` (non-boolean per-element values count as `false`); `null` if all elements are `null`.
 
-| a |  | iAny(a[] >= 4) |  | `[1, 2, 3]` |  | `false` |  | `[4, 5, 6]` |  | `true` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Notes:**
+- Records whose array is entirely `null` never pass `filter iAny(...)`, regardless of where `not` is placed.
+- "None match": `not iAny(x[] == v)`. "Some element does not match": `iAny(not x[] == v)`.
+- "All elements of `needle` are in `haystack`": `not iAny(not in(needle[], haystack))` (uses the [`in`](functions/general-functions.md#in) function, not the subquery operator).
 
-##### Example 2: Evaluate an array of records
-
+```dql
+data record(a = array(1, 2, 3)), record(a = array(4, 5, 6))
+| fieldsAdd iAny(a[] >= 4)          // -> false, true
 ```
+
+```dql
 data record(a = array(record(b = 1), record(b = 2), record(b = 3))),
      record(a = array(record(b = 4), record(b = 5), record(b = 6)))
-| fieldsAdd iAny(a[][b] >= 4)
-
+| fieldsAdd iAny(a[][b] >= 4)       // -> false, true
 ```
 
-Query result:
-
-| a |  | iAny(a[][b] >= 4) |  | [**b:** `1`, **b:** `2`, **b:** `3`] |  | `false` |  | [**b:** `4`, **b:** `5`, **b:** `6`] |  | `true` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-##### Example 3: Find out if any or all elements do not match a condition
-
-```
+```dql
 data record(technologies = array("Java", "Python")),
      record(technologies = array("Go", "Rust")),
      record(technologies = array(null, null))
 | fieldsAdd no_java      = not iAny(technologies[] == "Java"),
             any_but_java = iAny(not technologies[] == "Java")
-
 ```
 
-Query result:
+| technologies | no_java | any_but_java |
+|---|---|---|
+| `[Java, Python]` | `false` | `true` |
+| `[Go, Rust]` | `true` | `true` |
+| `[null, null]` | `null` | `null` |
 
-| technologies |  | no_java |  | any_but_java |  | `[Java, Python]` |  | `false` |  | `true` |  | `[Go, Rust]` |  | `true` |  | `true` |  | `[null, null]` |  | `null` |  | `null` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-When all array elements are `null`, both expressions return `null`. `iAny` cannot resolve to `true` or `false` without at least one definitive value. Consequently, records with fully `null` arrays will never pass a `filter iAny(...)` regardless of where `not` is placed.
-
-##### Example 4: Check if all elements of an array are inside another array
-
-This pattern uses double negation: `not in(needle[], haystack)` is `true` for each element of `needle` that is absent from `haystack`. `iAny(...)` returns `true` if at least one element is missing. Negating the whole result with `not` means the expression is `true` only when no element is missing — that is, all elements of `needle` are contained in `haystack`.
-
-```
+```dql
 data record(needle = array(1, 2), haystack = array(1, 2, 3)),
      record(needle = array(3, 4), haystack = array(1, 2, 3))
-| fieldsAdd not iAny(not in(needle[], haystack))
-
+| fieldsAdd not iAny(not in(needle[], haystack))   // -> true, false
 ```
-
-Query result:
-
-| needle |  | haystack |  | not iAny(not in(needle[], haystack)) |  | `[1, 2]` |  | `[1, 2, 3]` |  | `true` |  | `[3, 4]` |  | `[1, 2, 3]` |  | `false` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ### iCollectArray
+Collects the per-element results of an iterative expression into a new array.
 
-Collects the results of an iterative expression into a new array. Returns `null` if the expression can't be evaluated (for example, when referenced arrays differ in length or any referenced array is `null`).
-
-##### Example 1: Collect per-element results into a new array
-
+**Syntax**
 ```
+iCollectArray(iterativeExpression)
+```
+
+**Returns:** array. `null` if the expression cannot be evaluated (referenced arrays differ in length, or a referenced array is `null`).
+
+**Notes:**
+- Place `iCollectArray()` explicitly *inside* a consuming function such as `arraySum(...)`; otherwise the implicit wrapper encloses the outer function instead.
+- Inside `if(...)`, wrap the iterative part explicitly; otherwise the whole `if()` is evaluated per element and yields `null` when the arrays are missing or of unequal size.
+
+```dql
 data record(a = array(1, 2, 3), b = array(10, 20, 30))
-| fieldsAdd iCollectArray(a[] + b[])
-
+| fieldsAdd iCollectArray(a[] + b[])               // -> [11, 22, 33]
 ```
 
-Query result:
-
-| a |  | b |  | iCollectArray(a[] + b[]) |  | `[1, 2, 3]` |  | `[10, 20, 30]` |  | `[11, 22, 33]` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-##### Example 2: Process fields from an array of records
-
-```
+```dql
 data record(services = array(record(name = "auth",    latency = 12),
                              record(name = "gateway", latency = 8),
                              record(name = "cache",   latency = 5)))
-| fieldsAdd total_latency = arraySum(iCollectArray(services[][latency]))
-| fieldsAdd service_names = iCollectArray(services[][name])
-
+| fieldsAdd total_latency = arraySum(iCollectArray(services[][latency]))   // -> 25
+| fieldsAdd service_names = iCollectArray(services[][name])               // -> [auth, gateway, cache]
 ```
 
-Query result:
-
-| services |  | total_latency |  | service_names |  | [**name:** `auth` **latency:** `12`, **name:** `gateway` **latency:** `8`, **name:** `cache`, **latency:** `5`] |  | `25` |  | `[auth, gateway, cache]` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-For `total_latency` it is important to place `iCollectArray()` inside `arraySum(...)`. Otherwise `iCollectArray()` would be implicitly added enclosing `arraySum()`. For `service_names`, explicitly adding `iCollectArray(...)` is optional.
-
-##### Example 3: Element-wise operation on two arrays with `null` fallback
-
-```
+```dql
 data record(a = array(1, 2, 3), b = array(10, 20, 30)),
      record(a = array(1, 2, 3), b = null)
 | fieldsAdd c = if(isNotNull(b), iCollectArray(a[] * b[]), else: a)
-
+// -> [10, 40, 90] ; [1, 2, 3]
 ```
-
-Query result:
-
-| a |  | b |  | c |  | `[1, 2, 3]` |  | `[10, 20, 30]` |  | `[10, 40, 90]` |  | `[1, 2, 3]` |  | `null` |  | `[1, 2, 3]` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-It is important to add `iCollectArray()` explicitly within the `if(...)` function. Otherwise, the whole `if()` function gets evaluated repeatedly, and the iterative expression evaluates to `null` when `a` or `b` are not arrays or are not the same size.
-
 
 ### iIndex
+Returns the 0-based integer index of the current element inside an iterative expression.
 
-Returns the 0-based integer index of the current element in the enclosing iterative expression. Use it to pair each array element with its position or to compute index-dependent transformations.
-
-`iIndex()` only works in expressions where at least one iterative expression (`[]`) is present.
-
-##### Example 1: Pair each element with its index
-
+**Syntax**
 ```
+iIndex()
+```
+
+**Returns:** integer index (0-based).
+
+**Notes:** only valid in an expression that contains at least one `[]` iteration.
+
+```dql
 data record(a = array(2, 3, 7, 7, 1))
 | fieldsAdd a_indexed = record(value = a[], index = iIndex())
-
+// -> [{value:2,index:0}, {value:3,index:1}, ...]
 ```
 
-Query result:
-
-| a |  | a_indexed |  | `[2, 3, 7, 7, 1]` |  | [**index:** `0` **value:** `2`, **index:** `1` **value:** `3`, **index:** `2` **value:** `7`, **index:** `3` **value:** `7`, **index:** `4` **value:** `1`] |
-| --- | --- | --- | --- | --- | --- | --- |
-
-##### Example 2: Expand an array with its indices
-
-```
+```dql
 data record(a = array(2, 3, 7, 7, 1))
 | fields a = record(value = a[], index = iIndex())
 | expand a
 | fields index = a[index], value = a[value]
-
+// -> one row per element: (0,2), (1,3), (2,7), (3,7), (4,1)
 ```
 
-Query result:
+**Note:** older docs also listed `iSum`, `iMin`, `iMax`, `iAvg`; the current operators page documents only `iAny`, `iCollectArray` and `iIndex`.
 
-| index |  | value |  | `0` |  | `2` |  | `1` |  | `3` |  | `2` |  | `7` |  | `3` |  | `7` |  | `4` |  | `1` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-## Operators for subqueries
-
-### in
-
-The `in` comparison operator evaluates the occurrence of a value returned by the left side's expression within a list of values returned by the right side's DQL subquery.
+## in
+Subquery comparison operator: checks whether the value of the left-side expression occurs in the list of values returned by a DQL subquery on the right side.
 
 **Syntax**
-
-`expression in [execution block]`
-
-**Usage and constraints**
-
-| Name |  | Type |  | Mandatory |  | Constraints |  | Description |  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| left side |  | expression |  | yes |  | Either a field identifier or an expression. |  | The element to be found in the list returned by the right side's subquery. |  | right side |  | execution block |  | yes |  | It has to return a single field providing a list of values. |  | The DQL Subquery which returns the list of values to compare against. |
-
-**Example**
-
-This example shows how to use the `in` keyword for filtering a host metric for the host's attribute:
-
 ```
+expression in [execution block]
+```
+
+| Side | Type | Req. | Constraints |
+|---|---|---|---|
+| left | expression | yes | A field identifier or an expression. |
+| right | execution block (subquery in `[ ]`) | yes | Must return a single field providing the list of values. |
+
+**Notes:**
+- Subquery limits (row count, timeout) are not documented on this page.
+- Not to be confused with the [`in`](functions/general-functions.md#in) *function* (`in(value, array)`), which tests membership in an array.
+
+```dql
 timeseries avg(dt.host.cpu.usage), filter:dt.entity.host in [fetch dt.entity.host
  | fieldsAdd tags
  | expand tags
  | filter tags == "ServiceNow" | fields id]
-
 ```
 
-## Time alignment
+## Time alignment (@)
+Rounds a timestamp down to the start of the given time unit.
 
-The `@` operator aligns a timestamp to the provided time unit. It rounds down the timestamp to the beginning of the time unit.
-
-#### Syntax
-
-`[timestamp|duration|calendarDuration] @ unit`
-
-#### Left side
-
-On the left side of the `@` operator, you can use a `timestamp` expression, a `duration` expression, or a calendar duration.
-
-If you use the `@` operator without an expression on the left side, the operator will use the timestamp expression `now()` and will align the current time to the time unit. For example, `@h` is the beginning of the current hour, and equivalent to `now()@h`. Expressions of type `duration` and calendar durations are considered as an offset to `now()`.
-
-For example, `-2M@..`. is equivalent to `(now() - 2M)@...`.
-
-#### Right side
-
-The time unit can be any DQL supported [duration unit](/platform/grail/dynatrace-query-language/data-types#duration) including `s` (second), `m` (minute), `h` (hour), or a calendar duration unit like `d` (day), `w` (week), `M` (month), `q` (quarter), and `y` (year).
-
-Duration units (`h`, `m`, `s`, `ms`, `us`, and `ns`) allow to add a factor, for example, `@3h`.
-
-Leaving the factor out is equivalent to setting it to `1`. Note the following constraints when adding such factor:
-
-- `h` supports all divisors of `24`: `1h`, `2h`, `3h`, `4h`, `6h`, `8h`, `12h`, `24h`. `@24h` is similar to `@1d` but might differ in the case of daylight-saving times.
-
-- `m` and `s` support all divisors of `60`: `1m`, `2m`, `3m`, `4m`, `5m`, `6m`, `10m`, `12m`, `15m`, `20m`, `30m`, `60m`, and equivalently for `s`.
-
-- `ms`, `us`, and `ns` support all divisors of `1000`.
-
-By default, the week unit `w` uses the first day of the week as defined by your configured locale.
-To explicitly specify the first day of the week, you can use the following time units:
-
-- `w0` (Sunday)
-
-- `w1` (Monday)
-
-- `w2` (Tuesday)
-
-- `w3` (Wednesday)
-
-- `w4` (Thursday)
-
-- `w5` (Friday)
-
-- `w6` (Saturday)
-
-- `w7` (Sunday)
-
-For example, `@w1` means midnight of Monday of the current week.
-
-##### Examples
-
-For the following examples, the current time is Wednesday, 04 September 2024, 14:47:05+0200.
-
-| Time modifier |  | Description |  | Resulting time |
-| --- | --- | --- | --- | --- |
-| `-2h@h` |  | 2 hours ago, aligned to the hour |  | Wednesday, 04 September 2024, 12:00:00+0200 |
-| `-1d@d` |  | Yesterday, aligned to the day |  | Tuesday, 03 September 2024, 00:00:00+0200 |
-| `-7d@d` |  | 7 days ago, aligned to the day |  | Wednesday, 28 August 2024, 00:00:00+0200 |
-| `@w0` |  | Start of this week, from Sunday |  | Sunday, 01 September 2024, 00:00:00+0200 |
-| `@w1` |  | Start of this week, from Monday |  | Monday, 02 September 2024, 00:00:00+0200 |
-| `@M` |  | Start of this month |  | Sunday, 01 September 2024, 00:00:00+0200 |
-| `-1M@M` |  | Start of last month |  | Thursday, 01 August 2024, 00:00:00+0200 |
-| `@q` |  | Start of this quarter |  | Monday, 01 July 2024, 00:00:00+0200 |
-| `@y` |  | Start of this year |  | Monday, 01 January 2024, 00:00:00+0100 |
-
-## Search
-
-You can use the `~` operator in expressions to match the value of an expression against a given search string. The performed comparison is case-insensitive and supports pattern matching using wildcards. The `~` operator returns a `boolean` value: `true` in case of a match, and `false` otherwise.
-
-#### Syntax
-
-`expression ~ "string literal"`
-
-#### Left side
-
-You can use any expression on the left side of the `~` operator. For details on how different data types work with this operator, see the [Returns](#search-returns) section.
-
-#### Right side
-
-The string literal to search for. It can be one of the following:
-
--
-
-A search string without a wildcard (`*`). For example:
-
+**Syntax**
 ```
-content ~ "error"
-
+[timestamp|duration|calendarDuration] @ unit
 ```
 
--
+**Left side**
+- A `timestamp` expression, a `duration` expression, or a calendar duration.
+- Omitted: `now()` is used — `@h` equals `now()@h` (start of the current hour).
+- A duration or calendar duration is an offset to `now()`: `-2M@M` equals `(now() - 2M)@M`.
 
-A search string with wildcard (`*`) characters. For example:
+**Right side (unit)**
+- Any DQL duration unit, e.g. `s`, `m`, `h`, or a calendar unit `d`, `w`, `M`, `q`, `y` (see [Duration](data-types.md#duration)).
+- Duration units `h`, `m`, `s`, `ms`, `us`, `ns` accept a factor, e.g. `@3h` (no factor = `1`). Allowed factors:
+  - `h`: divisors of 24 — `1h`, `2h`, `3h`, `4h`, `6h`, `8h`, `12h`, `24h`. `@24h` is similar to `@1d` but can differ across daylight-saving changes.
+  - `m`, `s`: divisors of 60 — `1`, `2`, `3`, `4`, `5`, `6`, `10`, `12`, `15`, `20`, `30`, `60`.
+  - `ms`, `us`, `ns`: divisors of 1000.
+- Week: `w` uses the first day of the week from the configured locale. Explicit start day: `w0` (Sunday), `w1` (Monday), `w2` (Tuesday), `w3` (Wednesday), `w4` (Thursday), `w5` (Friday), `w6` (Saturday), `w7` (Sunday).
 
+Examples, assuming now = Wednesday 2024-09-04 14:47:05+02:00:
+
+| Modifier | Meaning | Result |
+|---|---|---|
+| `-2h@h` | 2 hours ago, aligned to the hour | 2024-09-04 12:00:00+02:00 |
+| `-1d@d` | Yesterday, aligned to the day | 2024-09-03 00:00:00+02:00 |
+| `-7d@d` | 7 days ago, aligned to the day | 2024-08-28 00:00:00+02:00 |
+| `@w0` | Start of week (Sunday) | 2024-09-01 00:00:00+02:00 |
+| `@w1` | Start of week (Monday) | 2024-09-02 00:00:00+02:00 |
+| `@M` | Start of this month | 2024-09-01 00:00:00+02:00 |
+| `-1M@M` | Start of last month | 2024-08-01 00:00:00+02:00 |
+| `@q` | Start of this quarter | 2024-07-01 00:00:00+02:00 |
+| `@y` | Start of this year | 2024-01-01 00:00:00+01:00 |
+
+```dql
+fetch logs, from: -1d@d, to: @d    // all of yesterday
 ```
-user ~ "*dynatrace.com"
 
+## Search (~)
+Matches the value of an expression against a search string. Case-insensitive (except for smartscapeId), token-based, supports `*` wildcards.
+
+**Syntax**
+```
+expression ~ "string literal"
 ```
 
-A search string supports a maximum of 64 wildcard characters. Consecutive wildcards (for example, `**`) aren't supported.
+- **Left side:** any expression; behavior depends on its type (below).
+- **Right side:** a string literal, with or without `*` wildcards, e.g. `content ~ "error"`, `user ~ "*dynatrace.com"`. At most 64 wildcards; consecutive wildcards (`**`) are not supported.
 
-#### Returns
+**Returns:** `boolean` — `true` on match, otherwise `false`.
 
-##### Search strings without wildcards
+**Without wildcards**, by left-side type:
 
-The `~` operator searches the value as a string token inside a string. Its behavior depends on the data type of the expression on the left side:
+| Left type | Behavior |
+|---|---|
+| string | Matches if the search string equals a whole token of the string (case-insensitive). `"Hello World" ~ "world"` → `true`; `"HelloWorld" ~ "world"` → `false`. |
+| long, double, smartscapeId, ip, uid | Matches only if the value's string representation equals the search string exactly (no tokenization). smartscapeId match is case-sensitive. |
+| array | `true` if at least one element matches. |
+| record | `true` if any (nested) field name or value matches. |
+| boolean, timestamp, duration, binary | Always `false`. |
 
--
+**With wildcards**, by left-side type:
 
-If the expression is of type `string`, the operator searches the value as a token inside the string. It's case-insensitive. For example, `"Hello World"` matches `~"world"`, but `"HelloWorld"` doesn't.
+| Left type | Behavior |
+|---|---|
+| string | `true` if at least one token matches the pattern. |
+| array | `true` if an element matches. |
+| record | `true` if a nested field name or value matches. |
+| any other type (long, double, smartscapeId, ip, uid, boolean, timestamp, duration, binary) | Always `false` — patterns work only on strings. |
 
--
+Edge cases:
 
-If the expression is of type `long`, `double`, `smartscape ID`, `IP address`, or `UID`, the operator only matches if the string representation of its value is equal to the search string. For example, the IP address `192.0.0.1` matches `~"192.0.0.1"`, but not `~"192"`.
+| Value (type) | Search | Result | Why |
+|---|---|---|---|
+| `"helloWorld"` (string) | `~"World"` | `false` | No separator, so one token |
+| `"192.168.0.7"` (string) | `~"192"` | `true` | String is tokenized into four tokens |
+| `192.168.0.7` (ip) | `~"192"` / `~"192.168.0.7"` | `false` / `true` | Non-strings need an exact match |
+| `SmartscapeId("HOST", 1)` | `~"host-0000000000000001"` | `false` | Case-sensitive for smartscapeId |
+| `record(firstName="John",lastName="Doe")` | `~"lastName"` / `~"name"` | `true` / `false` | Field names searched as whole tokens |
+| `"There was an NoAuthenticationError"` | `~"authentication*"` | `false` | Wildcard pattern applies per token, prefix must start the token |
+| `"hello world"` | `~"*ow*"` | `false` | Tokens `hello`, `world` contain no `ow` |
+| `array(1,2,3,5,8,13)` | `~"3"` | `true` | Element `3` auto-converted |
+| `true` (boolean), `1h` (duration) | `~"true"`, `~"1h"` | `false` | Unsupported types |
 
--
+```dql
+fetch logs
+| filter content ~ "timeout" or content ~ "*exception"
+```
 
-If the expression is of type `array`, each element is checked. The operator matches if at least one of the elements in the array does.
+## Common mistakes
 
--
-
-If the expression is of type `record`, the operator matches if any field name or value matches.
-
--
-
-If the expression is of type `boolean`, `timestamp`, `duration`, or `binary`, the result is always false.
-
-| Expression type |  | Expression value |  | Operation |  | Result |  | Note |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| String |  | `"Hello WORLD!"` |  | `~"world"` |  | `true` |  |  |
-| String |  | `"helloWorld"` |  | `~"World"` |  | `false` |  | `helloWorld` is one token since there are no separators. |
-| String |  | `"192.168.0.7"` |  | `~"192"` |  | `true` |  | As it’s a string, the field has four tokens. |
-| IP |  | `192.168.0.7` |  | `~"192"` |  | `false` |  | Only strings are tokenized. |
-| IP |  | `192.168.0.7` |  | `~"192.168.0.7"` |  | `true` |  | The value is auto-converted, so there's an exact match. |
-| Long |  | `12` |  | `~"12"` |  | `true` |  | The value is auto-converted, so there's an exact match. |
-| UID |  | `uuid(1,2)` |  | `~"00000000-0000-0001-0000-000000000002"` |  | `true` |  | The value is not tokenized, but can be auto-converted. |
-| Smartscape ID |  | `smartscapeId("HOST", 1)` |  | `~"HOST-0000000000000001"` |  | `true` |  | The value is auto-converted. |
-| Smartscape ID |  | `smartscapeId("HOST", 1)` |  | `~"host-0000000000000001"` |  | `false` |  | For a Smartscape ID, the check is case-sensitive. |
-| Smartscape ID |  | `smartscapeId("HOST", 1)` |  | `~"HOST"` |  | `false` |  | The value isn't tokenized. |
-| Record |  | `record(firstName="John",lastName="Doe")` |  | `~"john"` |  | `true` |  | Search also works in nested fields. |
-| Record |  | `record(firstName="John",lastName="Doe")` |  | `~"lastName"` |  | `true` |  | Search also works in the names of nested fields. |
-| Record |  | `record(firstName="John",lastName="Doe")` |  | `~"name"` |  | `false` |  | `firstName` and `lastName` are one token since they don't contain separators. |
-| Record |  | `record(first name="John",last name="Doe")` |  | `~"name"` |  | `true` |  | Search also works in the names of nested fields. |
-| Array |  | `array(1,2,3,5,8,13)` |  | `~"3"` |  | `true` |  | One element of the array is 3, which can be auto-converted to match `~"3"`. |
-| Boolean |  | `true` |  | `~"true"` |  | `false` |  | Booleans aren't supported. |
-| Duration |  | `1h` |  | `~"1h"` |  | `false` |  | Durations aren't supported. |
-
-##### Search strings with wildcards
-
-The `~` operator searches the pattern in the tokens of a string. Its behavior depends on the data type of the expression on the left side:
-
-- If the expression is of type `string`, the result is true if at least one of the tokens matches the pattern.
-
-- If the expression is of type `array`, the result is true if one of the elements of the array matches the pattern.
-
-- If the expression is of type `record`, the result is true if the name or value of a nested field matches the pattern.
-
-- If the expression is of any other type (`long`, `double`, `smartscapeId`, `IP address`, `UID`, `boolean`, `timestamp`, `duration`, or `binary`) patterns aren't supported and the result is always `false`.
-
-| Expression type |  | Expression value |  | Operation |  | Result |  | Note |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| String |  | `"AuthenticationError"` |  | `~"*error"` |  | `true` |  |  |
-| String |  | `"There was an AuthenticationError"` |  | `~"authentication*"` |  | `true` |  |  |
-| String |  | `"There was an NoAuthenticationError"` |  | `~"authentication*"` |  | `false` |  |  |
-| String |  | `"helloWorld"` |  | `~"*ow*"` |  | `true` |  |  |
-| String |  | `"hello world"` |  | `~"*ow*"` |  | `false` |  |  |
-| String |  | `"192.168.0.7"` |  | `~"192.168.*"` |  | `true` |  | It matches as it's a string and not an IP address. |
-| Record |  |  |  |  |  |  |  |  |
-| `record(firstName="John",lastName="Doe")` |  |  |  |  |  |  |  |  |
-| `~"*name"` |  | `true` |  | The string matches the name of the nested field in the record. |  |  |  |  |
-| Record |  | `record(firstName="John",lastName="Doe")` |  | `~"*do*"` |  | `true` |  | The string matches the record. |
-| Array |  | `array("hello", "world", "myCustomName")` |  | `~"my*"` |  | `true` |  | The string matches within the array. |
-| IP |  | `192.168.0.7` |  | `~"192*"` |  | `false` |  | Only strings allow patterns. |
-| Long |  | `192` |  | `~"1*"` |  | `false` |  | Only strings allow patterns. |
-| Smartscape ID |  | `smartscapeId("HOST", 1)` |  | `~"HOST*"` |  | `false` |  | Only strings allow patterns. |
-| Boolean |  | `true` |  | `~"t*"` |  | `false` |  | Only strings allow patterns. |
-| Duration |  | `1h` |  | `~"*h"` |  | `false` |  | Only strings allow patterns. |
+- `filter field != "x"` expecting null/missing records to be kept → `filter isTrueOrNull(field != "x")`.
+- `filter field == null` → `filter isNull(field)` (`== null` always yields `null`).
+- `count / total` with two longs expecting a fraction → `toDouble(count) / total`.
+- `duration - timestamp` → `timestamp - duration` (result timestamp) or `timestamp - timestamp` (result duration).
+- Comparing mixed types such as `"5" > 3` (yields `null`) → convert first, e.g. `toLong("5") > 3`.
+- `myArray == "x"` to test membership (non-comparable → `false`) → `in("x", myArray)` or `iAny(myArray[] == "x")`.
+- `now() - 1d@d` expecting "yesterday at midnight" of the full expression → `-1d@d` or `(now() - 1d)@d` (`@` binds tighter than `-`).
+- `@7m` or `@5h` → only divisors of 60 (minutes/seconds) or 24 (hours) are allowed.
+- `ip ~ "192.168.*"` on an ip-typed field (always `false`) → `toString(ip) ~ "192.168.*"`, or use [network functions](functions/network-functions.md).
+- `content ~ "**err"` → single `*` only; consecutive wildcards are unsupported.
+- `arraySum(a[] * 2)` (implicit `iCollectArray` wraps the outer call) → `arraySum(iCollectArray(a[] * 2))`.
+- `iAny(...)` on an all-null array expecting `false` → it returns `null`; handle with `isFalseOrNull(iAny(...))` if needed.

@@ -1,1488 +1,787 @@
-> Source: [https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/functions/string-functions](https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/functions/string-functions)
-
 # String functions
 
-String functions allow you to create expressions that manipulate text strings in a variety of ways.
+Use this file when building, testing, searching, splitting, parsing, encoding, or measuring strings in DQL, and when choosing between the string-matching options (`==`, `~`, `contains`, `matchesPhrase`, `matchesValue`, `like`, `matchesPattern`).
 
-All string matching functions are case-sensitive per default. If otherwise required, the `caseSensitive` parameter provides the ability to change the behavior.
+## Contents
 
-```
-...
-| fieldsAdd str_found = contains(content, "FlushCommand", caseSensitive:false)
+- [Choosing a matching function](#choosing-a-matching-function)
+- [Choosing a parsing or extraction approach](#choosing-a-parsing-or-extraction-approach)
+- [Case sensitivity and null handling](#case-sensitivity-and-null-handling)
+- [concat](#concat) | [contains](#contains) | [decodeUrl](#decodeurl) | [encodeUrl](#encodeurl) | [endsWith](#endswith) | [escape](#escape)
+- [getCharacter](#getcharacter) | [indexOf](#indexof) | [jsonField](#jsonfield) | [jsonPath](#jsonpath) | [lastIndexOf](#lastindexof)
+- [levenshteinDistance](#levenshteindistance) | [like](#like) | [lower](#lower) | [matchesPattern](#matchespattern) | [matchesPhrase](#matchesphrase) | [matchesValue](#matchesvalue)
+- [parse](#parse) | [parseAll](#parseall) | [punctuation](#punctuation) | [replacePattern](#replacepattern) | [replaceString](#replacestring)
+- [splitByPattern](#splitbypattern) | [splitString](#splitstring) | [startsWith](#startswith) | [stringLength](#stringlength) | [substring](#substring)
+- [trim](#trim) | [unescape](#unescape) | [unescapeHtml](#unescapehtml) | [upper](#upper)
+- [Common mistakes](#common-mistakes)
 
-```
+## Choosing a matching function
+
+| Need | Use | Match unit | Wildcards | Case default | Notes |
+|---|---|---|---|---|---|
+| Exact equality | `field == "value"` | whole value | none | exact comparison | Tri-state: `null` on either side gives `null`. See [equality operators](../operators.md#equality-operators). |
+| Word/token search in one field | `field ~ "term"` | token (string split at separators) | `*` inside a token, max 64, no `**` | case-insensitive | Right side must be a string literal. Non-string types (long, IP, UID, Smartscape ID) match only on their full string form; patterns never match them. See [search operator](../operators.md#search-). |
+| Token search across all fields | [`search`](../commands/filtering-commands.md#search) command | token | `*` | case-insensitive | Described as similar to `matchesPhrase`. |
+| Token/phrase match as a function | `matchesPhrase` | token(s) | configurable `wildcard`, default `*` | `caseSensitive: false` | Works on strings and string arrays (any element). |
+| Whole-value pattern match (anchored) | `matchesValue` | entire value | configurable `wildcard`, default `*` | `caseSensitive: false` (ASCII only) | Accepts several patterns; arrays are any-match; supports `smartscapeId`. |
+| Arbitrary substring | `contains` | substring | none | `caseSensitive: true` | Literal substring, not token-aware. |
+| Prefix / suffix | `startsWith` / `endsWith` | prefix / suffix | none | case-sensitive (see below) | Literal. |
+| SQL-style pattern | `like` | whole value | `%` (any sequence), `_` (one char) | not documented | Without `%` behaves like `==`. No `caseSensitive` parameter. |
+| Structural pattern | `matchesPattern` | whole value, DPL | DPL matchers | n/a | Uses Dynatrace Pattern Language (DPL), not regex. |
+
+**Efficiency (documented best practices only):**
+- Filter early with `filter` or `search` to reduce processed records.
+- Prefer filtering directly on the field over transforming it first: use `filter k8s.namespace.name ~ "astro*"` instead of `filter matchesValue(lower(k8s.namespace.name), "astro*")`.
+- For text searches, prefer matching words or phrases, e.g. `filter content ~ "refused"`.
+- Prefer inclusive filters; avoid negations such as `filter not k8s.namespace.name ~ "astro*"`.
+- The docs do not publish comparative performance figures for `contains`, `like`, `matchesValue`, or `matchesPattern`.
+
+See also [dql-best-practices.md](../dql-best-practices.md).
+
+## Choosing a parsing or extraction approach
+
+| Need | Use |
+|---|---|
+| Add one or more parsed fields directly to each record (with failure handling) | [`parse`](../commands/extraction-and-parsing-commands.md#parse) command: `parse expression, pattern [, preserveFieldsOnFailure] [, parsingPrerequisite]` |
+| Parse inside an expression (e.g. in `fieldsAdd`, `filter`, nested in other functions), first match only | `parse()` function: returns a primitive (one named matcher) or a record (several) |
+| All matches of a pattern | `parseAll()` function: always returns an array (possibly empty) |
+| Promote all root-level keys of a JSON string to fields | [`jsonExtract`](../commands/extraction-and-parsing-commands.md#jsonextract) command |
+| One JSON value by key name | `jsonField(expression, fieldName)` |
+| One JSON value by path (nested keys, array indexes) | `jsonPath(expression, "$.a.b[0]")` |
+| Replace or split by a structural pattern | `replacePattern` / `splitByPattern` (DPL) |
+| Replace or split by a literal string | `replaceString` / `splitString` |
+
+`parse`, `parseAll`, `matchesPattern`, `replacePattern`, and `splitByPattern` all take Dynatrace Pattern Language (DPL) patterns. They are not regular expressions.
+
+## Case sensitivity and null handling
+
+- The docs state that string matching functions are case-sensitive by default and that `caseSensitive` changes this. Exceptions documented per function: `matchesPhrase` and `matchesValue` default to `caseSensitive: false`.
+- `indexOf`, `lastIndexOf`, and `replaceString` are case-sensitive and have no `caseSensitive` parameter.
+- Null-input behavior is not documented for most string functions. Documented null results: `getCharacter` with an out-of-range position, `jsonField`/`jsonPath` when the input does not start with JSON and `seek` is `false`. Use [`isNull`](boolean-functions.md#isnull) / [`coalesce`](conditional-functions.md#coalesce) when nulls matter.
 
 ## concat
+Concatenates expressions into one string, optionally separated by a delimiter.
 
-Concatenates the expressions into a single string.
-
-#### Syntax
-
-`concat(expression, … [, delimiter: ])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | double, long, string |  | A numeric or string expressions that should be concatenated with others. |  |  |
-| delimiter |  | string |  | Constant string to be inserted between each concatenated value. Default: `""` (empty string). |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+concat(expression, … [, delimiter: ])
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | double, long, string | yes | | Values to concatenate (repeatable). |
+| delimiter | string | no | `""` | Constant string inserted between values. |
+
+**Returns:** `string`.
+
+```dql
 data record(a = "DQL", b = "is", c = "awesome!")
-| fieldsAdd concat(a, b, c, delimiter: " ")
-
+| fieldsAdd concat(a, b, c, delimiter: " ")   // -> "DQL is awesome!"
 ```
-
-Query result:
-
-| a |  | b |  | c |  | concat(a, b, c, delimiter: " ") |  | `DQL` |  | `is` |  | `awesome!` |  | `DQL is awesome!` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## contains
+Tests whether a string contains a substring.
 
-Searches the string expression for a substring. Returns `true` if the substring was found, `false` otherwise.
-
-#### Syntax
-
-`contains(expression, substring [, caseSensitive])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The field or expression to check. |  |  |
-| substring |  | string |  | The substring that should be contained. |  |  |
-| caseSensitive |  | boolean |  | Whether the search should be done in a case-sensitive way. The default value is `true`. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "DQL is awesome!"),
-     record(content = "Dynatrace Query Language")
-| fieldsAdd contains(content, "DQL"),
-            contains(content, "dql", caseSensitive: false),
-            contains(content, "Query")
-
+contains(expression, substring [, caseSensitive])
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | Field or expression to check. |
+| substring | string | yes | | Substring to look for. |
+| caseSensitive | boolean | no | `true` | Case-sensitive search. |
 
-| content |  | contains(content, "DQL") |  | contains(content, "dql", caseSensitive:FALSE) |  | contains(content, "Query") |  | `DQL is awesome!` |  | `true` |  | `true` |  | `false` |  | `Dynatrace Query Language` |  | `false` |  | `false` |  | `true` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `boolean`.
+
+```dql
+data record(content = "DQL is awesome!")
+| fieldsAdd contains(content, "DQL"),                       // -> true
+            contains(content, "dql", caseSensitive: false)  // -> true
+```
 
 ## decodeUrl
+Returns the URL-decoded form of a string. An already-decoded string is returned unchanged.
 
-Returns a URL-decoded string.
-
-#### Syntax
-
-`decodeUrl(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The string expression that will be decoded. |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "https%3A%2F%2Fwww.dynatrace.com%2Fplatform%2Fgrail"),
-     record(content = "https://www.dynatrace.com/platform/grail")
-| fieldsAdd decodeUrl(content)
-
+decodeUrl(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | String to decode. |
 
-| content |  | decodeUrl(content) |  | `https%3A%2F%2Fwww.dynatrace.com%2Fplatform%2Fgrail` |  | `https://www.dynatrace.com/platform/grail` |  | `https://www.dynatrace.com/platform/grail` |  | `https://www.dynatrace.com/platform/grail` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `string`.
+
+```dql
+data record(content = "dynatrace.com%2Fplatform%2Fgrail")
+| fieldsAdd decodeUrl(content)   // -> "dynatrace.com/platform/grail"
+```
 
 ## encodeUrl
+URL-encodes a string: characters that are not letters or digits become `%` plus hex code.
 
-Encodes a URL string by replacing characters that aren't numbers or letters with percentage symbols and hexadecimal numbers.
-
-#### Syntax
-
-`encodeUrl(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The string expression that will be encoded. |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "https://www.dynatrace.com/platform/grail")
-| fieldsAdd encodeUrl(content)
-
+encodeUrl(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | String to encode. |
 
-| content |  | encodeUrl(content) |  | `https://www.dynatrace.com/platform/grail` |  | `https%3A%2F%2Fwww.dynatrace.com%2Fplatform%2Fgrail` |
-| --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `string`.
+
+```dql
+data record(content = "dynatrace.com/platform/grail")
+| fieldsAdd encodeUrl(content)   // -> "dynatrace.com%2Fplatform%2Fgrail"
+```
 
 ## endsWith
+Tests whether a string ends with a suffix.
 
-Checks if a string expression ends with a suffix. Returns `true` if does, `false` otherwise.
-
-#### Syntax
-
-`endsWith(expression, suffix [, caseSensitive])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The string expression that will be checked. |  |  |
-| suffix |  | string |  | The suffix string with which the expression should end. |  |  |
-| caseSensitive |  | boolean |  | Whether the check should be done in a case-sensitive way. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "DQL is awesome!"),
-     record(content = "Dynatrace Query Language")
-| fieldsAdd endsWith(content, "awesome!"),
-            endsWith(content, "AWESOME!", caseSensitive: false),
-            endsWith(content, "Language")
-
+endsWith(expression, suffix [, caseSensitive])
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | String to check. |
+| suffix | string | yes | | Expected ending. |
+| caseSensitive | boolean | no | not stated in entry (page default: case-sensitive) | Case-sensitive check. |
 
-| content |  | endsWith(content, "awesome!") |  | endsWith(content, "AWESOME!", caseSensitive:FALSE) |  | endsWith(content, "Language") |  | `DQL is awesome!` |  | `true` |  | `true` |  | `false` |  | `Dynatrace Query Language` |  | `false` |  | `false` |  | `true` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `boolean`.
+
+```dql
+data record(content = "DQL is awesome!")
+| fieldsAdd endsWith(content, "AWESOME!", caseSensitive: false)   // -> true
+```
 
 ## escape
+Returns an escaped version of a string.
 
-Returns an escaped string.
-
-1.
-
-2.
-- Single and double quotes are escaped. Backticks are not escaped.
-3.
-
-| Input |  | Output |  | `"` |  | `\"` |  | `'` |  | `\'` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-1.
-
-2.
-- Backslashes are escaped.
-3.
-
-| Input |  | Output |  | `\` |  | `\\` |
-| --- | --- | --- | --- | --- | --- | --- |
-
-1.
-
-2.
-- ASCII characters backspace, form feed, new line, carriage return, horizontal tabs are escaped.
-3.
-
-| Input |  | Output |  | `<backspace>` |  | `\b` |  | `<form feed>` |  | `\f` |  | `<new line>` |  | `\n` |  | `<carriage return>` |  | `\r` |  | `<horizontal tab>` |  | `\t` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-1.
-
-2.
-- ASCII characters within the range 0x20 - 0x7e (printable ASCII characters), that are not covered by any of the above rules, stay as they are.
-3.
-
-| Input |  | Output |  | `a` |  | `a` |  | `1` |  | `1` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-1.
-
-2.
--
-
-All other ASCII characters are represented as `\xhh`. This applies to the following characters
-
-- characters within the range 0x00 - 0x07
-
-- character 0x0b (vertical tab)
-
-- characters within the range 0x0e - 0x1f
-
-- character 0x7f
-
-3.
-
-| Input |  | Output |  | `<vertical tab>` |  | `\x0b` |
-| --- | --- | --- | --- | --- | --- | --- |
-
-1.
-
-2.
-- All characters in extended ASCII space (0x80-0xff) and Unicode characters outside of the ASCII space are represented as `\uhhhh`.
-3.
-
-| Input |  | Output |  | `ö` |  | `\u00f6` |
-| --- | --- | --- | --- | --- | --- | --- |
-
-#### Syntax
-
-`escape(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string expression |  | The string expression that will be escaped. |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+escape(expression)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string expression | yes | | String to escape. |
+
+**Returns:** `string`.
+
+**Escaping rules:**
+
+| Input | Output |
+|---|---|
+| `"` / `'` | `\"` / `\'` (backticks are not escaped) |
+| `\` | `\\` |
+| backspace, form feed, new line, carriage return, horizontal tab | `\b`, `\f`, `\n`, `\r`, `\t` |
+| other printable ASCII (0x20-0x7e) | unchanged |
+| remaining ASCII control chars (0x00-0x07, 0x0b vertical tab, 0x0e-0x1f, 0x7f) | `\xhh` (e.g. vertical tab -> `\x0b`) |
+| extended ASCII (0x80-0xff) and any non-ASCII Unicode | `\uhhhh` (e.g. `ö` -> `ö`) |
+
+```dql
 data record(content = """"foo@bar.com""")
-| fieldsAdd escape(content)
-
+| fieldsAdd escape(content)   // -> \"foo@bar.com
 ```
-
-Query result:
-
-| content |
-| --- |
-| escape(content) |
-| `"foo@bar.com` |
-| `\"foo@bar.com` |
 
 ## getCharacter
+Returns the character at a position (0-based). Negative positions count from the end.
 
-Returns the character at a given position from a string expression. Negative values for the position parameter are counted from the end of the string. If a position refers to a position outside the string, the function returns NULL.
-
-#### Syntax
-
-`getCharacter(expression, position)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  |  |  |  |
-| position |  | long |  | The position at which to get the character. |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "DQL is awesome!"),
-     record(content = "Dynatrace Query Language")
-| fieldsAdd getCharacter(content, 1),
-            getCharacter(content, 17),
-            getCharacter(content, -1)
-
+getCharacter(expression, position)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | Source string. |
+| position | long | yes | | Position; negative counts from the end (`-1` = last). |
 
-| content |  | getCharacter(content, 1) |  | getCharacter(content, 17) |  | getCharacter(content, -1) |  | `DQL is awesome!` |  | `Q` |  | *null* |  | `!` |  | `Dynatrace Query Language` |  | `y` |  | `a` |  | `e` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `string`. `null` if the position is outside the string.
+
+```dql
+data record(content = "DQL is awesome!")
+| fieldsAdd getCharacter(content, 1),    // -> "Q"
+            getCharacter(content, 17),   // -> null
+            getCharacter(content, -1)    // -> "!"
+```
 
 ## indexOf
+Returns the index of the first occurrence of a substring, searching forward from `from`. Case-sensitive.
 
-Returns the index of the first occurrence of a substring in a string expression.
-Starts to search forward from a given index. Negative values for the `from` parameter are counted from the end of the string.
-The default value for `from` is `0` (the search from the start of the string).
-The search is case-sensitive.
-If the defined substring is not found, the function returns `-1`.
-
-#### Syntax
-
-`indexOf(expression, substring [, from])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The string expression in which the substring is searched for. |  |  |
-| substring |  | string |  | The substring expression to search for in the expression. |  |  |
-| from |  | long |  | The index from which to start the forward search for the first occurrence of the substring within the expression. Negative values are counted from the end of the string. |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "DQL is awesome!"),
-     record(content = "Dynatrace Query Language")
-| fieldsAdd indexOf(content, "a"),
-            indexOf(content, "a", from: 10),
-            indexOf(content, "Query")
-
+indexOf(expression, substring [, from])
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | String to search. |
+| substring | string | yes | | Substring to find. |
+| from | long | no | `0` | Start index for the forward search; negative counts from the end. |
 
-| content |  | indexOf(content, "a") |  | indexOf(content, "a", from:10) |  | indexOf(content, "Query") |  | `DQL is awesome!` |  | `7` |  | `-1` |  | `-1` |  | `Dynatrace Query Language` |  | `3` |  | `17` |  | `10` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `long`; `-1` if not found.
+
+```dql
+data record(content = "Dynatrace Query Language")
+| fieldsAdd indexOf(content, "a"),             // -> 3
+            indexOf(content, "a", from: 10),   // -> 17
+            indexOf(content, "Query")          // -> 10
+```
 
 ## jsonField
+Parses a JSON string and extracts one value by key name.
 
-Parses a JSON string and extracts one value selected by its name.
-
-#### Syntax
-
-`jsonField(expression, fieldName [, seek])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The JSON string that should be parsed. |  |  |
-| fieldName |  | string |  | The string literal with the key to be extracted. |  |  |
-| seek |  | boolean |  | Flag indicating if the function should search for the first valid JSON object in the expression. The default value is `false`. |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`, `double`, `boolean`, `string`, `array` or `record`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = """{
-    "name":"John",
-    "children":["Mallory", "Mary"],
-    "address":{"city":"Boston", "zip":"02210"}
-  }""")
-| fieldsAdd jsonField(content, "name")
-
+jsonField(expression, fieldName [, seek])
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | JSON string to parse. |
+| fieldName | string | yes | | String literal with the key to extract. |
+| seek | boolean | no | `false` | Search for the first valid JSON object inside the string (for JSON embedded in text). |
 
-| content |  | jsonField(content, "name") |  | `{"name":"John", "children":["Mallory", "Mary"], "address":{"city":"Boston", "zip":"02210"}}` |  | `John` |
-| --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `long`, `double`, `boolean`, `string`, `array`, or `record`. Returns `null` when the string does not start with JSON and `seek` is `false`.
 
-##### Example 2
+**Notes:**
+- The documented examples only show top-level keys; use `jsonPath` for nested values or array elements.
 
-```
+```dql
 data record(content = """JSON: {"name": "John"} ...""")
-| fieldsAdd jsonField(content, "name", seek:false)
-| fieldsAdd jsonField(content, "name", seek:true)
-
+| fieldsAdd jsonField(content, "name", seek: false)   // -> null
+| fieldsAdd jsonField(content, "name", seek: true)    // -> "John"
 ```
-
-Query result:
-
-| content |  | jsonField(content, "name", seek:FALSE) |  | jsonField(content, "name", seek:TRUE) |  | `JSON: {"name": "John"} ...` |  | `null` |  | `John` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## jsonPath
-
 Parses a JSON string and extracts one value selected by a JSONPath expression.
 
-#### Syntax
-
-`jsonPath(expression, jsonPath [, seek])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The JSON string that should be parsed. |  |  |
-| jsonPath |  | string |  | The string literal with the JSONPath expression of the value to be extracted. |  |  |
-| seek |  | boolean |  | Flag indicating if the function should search for the first valid JSON object in the expression. The default value is `false`. |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`, `double`, `boolean`, `string`, `array` or `record`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = """{
-    "name":"John",
-    "children":["Mallory", "Mary"],
-    "address":{"city":"Boston", "zip":"02210"}
-  }""")
-| fieldsAdd jsonPath(content, "$.children[0]")
-| fieldsAdd jsonPath(content, "$.address.city")
-| fieldsAdd jsonPath(content, "$['address']['zip']")
-
+jsonPath(expression, jsonPath [, seek])
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | JSON string to parse. |
+| jsonPath | string | yes | | String literal with the JSONPath expression. |
+| seek | boolean | no | `false` | Search for the first valid JSON object inside the string. |
 
-| content |  | jsonPath(content, "$.children[0]") |  | jsonPath(content, "$.address.city") |  | jsonPath(content, "$['address']['zip']") |  | `{"name":"John", "children":["Mallory", "Mary"], "address":{"city":"Boston", "zip":"02210"}}` |  | `Mallory` |  | `Boston` |  | `02210` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `long`, `double`, `boolean`, `string`, `array`, or `record`. `null` when no JSON is found at the start and `seek` is `false`.
 
-##### Example 2
-
+```dql
+data record(content = """{"name":"John","children":["Mallory","Mary"],"address":{"city":"Boston","zip":"02210"}}""")
+| fieldsAdd jsonPath(content, "$.children[0]")         // -> "Mallory"
+| fieldsAdd jsonPath(content, "$.address.city")        // -> "Boston"
+| fieldsAdd jsonPath(content, "$['address']['zip']")   // -> "02210"
 ```
-data record(content = """JSON: {"name": "John"} ...""")
-| fieldsAdd jsonPath(content, "$.name", seek:false)
-| fieldsAdd jsonPath(content, "$.name", seek:true)
-
-```
-
-Query result:
-
-| content |  | jsonPath(content, "$.name", seek:FALSE) |  | jsonPath(content, "$.name", seek:TRUE) |  | `JSON: {"name": "John"} ...` |  | `null` |  | `John` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## lastIndexOf
+Returns the index of the last occurrence of a substring, searching backward from `from`. Case-sensitive.
 
-Returns the index of the last occurrence of a substring in a string expression. Starts to search backward from a given index. Negative values for the from parameter are counted from the end of the string. The default value for from is -1 (search from the end of the string). The search is case-sensitive. If the substring is not found, the function returns `-1`.
-
-#### Syntax
-
-`lastIndexOf(expression, substring [, from])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The string expression in which the substring is searched for. |  |  |
-| substring |  | string |  | The substring expression to search for in the expression. |  |  |
-| from |  | long |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "DQL is awesome!"),
-     record(content = "Dynatrace Query Language")
-| fieldsAdd lastIndexOf(content, "a"),
-            lastIndexOf(content, "a", from: 10),
-            lastIndexOf(content, "Query")
-
+lastIndexOf(expression, substring [, from])
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | String to search. |
+| substring | string | yes | | Substring to find. |
+| from | long | no | `-1` (end of string) | Start index for the backward search; negative counts from the end. |
 
-| content |  | lastIndexOf(content, "a") |  | lastIndexOf(content, "a", from:10) |  | lastIndexOf(content, "Query") |  | `DQL is awesome!` |  | `7` |  | `7` |  | `-1` |  | `Dynatrace Query Language` |  | `21` |  | `6` |  | `10` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `long`; `-1` if not found.
+
+```dql
+data record(content = "Dynatrace Query Language")
+| fieldsAdd lastIndexOf(content, "a"),             // -> 21
+            lastIndexOf(content, "a", from: 10)    // -> 6
+```
 
 ## levenshteinDistance
+Computes the Levenshtein (edit) distance between two strings. Comparison is case-sensitive (per the examples).
 
-Computes the Levenshtein distance between two input strings.
-
-#### Syntax
-
-`levenshteinDistance(expression, expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| first expression |  | string |  | The first string expression to compute the Levenshtein distance from. |  |  |
-| second |  | string |  | The second string expression to compute the Levenshtein distance from. |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = "DQL is awesome!", b = "Grail is awesome!"),
-     record(a = "Dynatrace Query Language", b = "DQL"),
-     record(a = "Dynatrace Query Language", b = "dynatrace query language")
-| fieldsAdd levenshteinDistance(a, b)
-
+levenshteinDistance(expression, expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| first expression | string | yes | | First string. |
+| second | string | yes | | Second string. |
 
-| a |  | b |  | levenshteinDistance(a, b) |  | `DQL is awesome!` |  | `Grail is awesome!` |  | `5` |  | `Dynatrace Query Language` |  | `DQL` |  | `21` |  | `Dynatrace Query Language` |  | `dynatrace query language` |  | `3` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `long`.
+
+```dql
+data record(a = "Dynatrace Query Language", b = "dynatrace query language")
+| fieldsAdd levenshteinDistance(a, b)   // -> 3
+```
 
 ## like
+Tests whether a string matches a SQL-style pattern: `%` matches zero or more characters, `_` matches exactly one. A pattern without `%` acts as an equality check (`==`).
 
-Tests if a string expression matches a pattern. If the pattern does not contain percent signs, `like()` acts as the `==` operator (equality check). A percent character in the pattern `(%)` matches any sequence of zero or more characters. An underscore in the pattern `(\_)` matches a single character.
-
-#### Syntax
-
-`like(expression, pattern)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  |  |  |  |
-| pattern |  | string |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "DQL is awesome!"),
-     record(content = "Dynatrace Query Language")
-| fieldsAdd like(content, "%DQL%"),
-            like(content, "D%L%"),
-            like(content, "D_L%")
-
+like(expression, pattern)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | String to test. |
+| pattern | string | yes | | Pattern with `%` / `_`. |
 
-| content |  | like(content, "%DQL%") |  | like(content, "D%L%") |  | like(content, "D_L%") |  | `DQL is awesome!` |  | `true` |  | `true` |  | `true` |  | `Dynatrace Query Language` |  | `false` |  | `true` |  | `false` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `boolean`.
+
+**Notes:**
+- The match covers the whole value; use `%` at both ends for a substring match.
+- No `caseSensitive` parameter.
+
+```dql
+data record(content = "DQL is awesome!"), record(content = "Dynatrace Query Language")
+| fieldsAdd like(content, "%DQL%"),   // -> true, false
+            like(content, "D%L%"),    // -> true, true
+            like(content, "D_L%")     // -> true, false
+```
 
 ## lower
-
 Converts a string to lowercase.
 
-#### Syntax
-
-`lower(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The string expression to convert to lowercase. |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "DQL is awesome!"),
-     record(content = "Dynatrace Query Language")
-| fieldsAdd lower(content)
-
+lower(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | String to convert. |
 
-| content |  | lower(content) |  | `DQL is awesome!` |  | `dql is awesome!` |  | `Dynatrace Query Language` |  | `dynatrace query language` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `string`.
+
+```dql
+data record(content = "DQL is awesome!")
+| fieldsAdd lower(content)   // -> "dql is awesome!"
+```
 
 ## matchesPattern
+Tests whether a string matches a DPL (Dynatrace Pattern Language) pattern.
 
-Tests if a string expression matches the DPL pattern and returns `true` if it does, otherwise, returns `false`.
-
-#### Syntax
-
-`matchesPattern(expression, pattern)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | A field or string expression to test. |  |  |
-| pattern |  | string |  | The matching pattern. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+matchesPattern(expression, pattern)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | Field or string expression to test. |
+| pattern | string | yes | | DPL pattern. |
+
+**Returns:** `boolean`.
+
+**Notes:**
+- The pattern must match the whole input (the examples show `TIME ' : ' LONG` failing on `12:53:00:123` and on an IP tail).
+
+```dql
 data record(content = "2023-11-01 12:52:12 : 766"),
-     record(content = "2023-11-01 12:53:00:123"),
      record(content = "2023-11-01 12:55:59 : 192.168.0.1")
-| fieldsAdd matchesPattern(content, "TIME ' : ' LONG"),
-            matchesPattern(content, "TIME ' : ' IP")
-
+| fieldsAdd matchesPattern(content, "TIME ' : ' LONG"),   // -> true, false
+            matchesPattern(content, "TIME ' : ' IP")      // -> false, true
 ```
-
-Query result:
-
-| content |
-| --- |
-| matchesPattern(content, "TIME ' : ' LONG") |
-| matchesPattern(content, "TIME ' : ' IP") |
-| `2023-11-01 12:52:12 : 766` |
-| `true` |
-| `false` |
-| `2023-11-01 12:53:00:123` |
-| `false` |
-| `false` |
-| `2023-11-01 12:55:59 : 192.168.0.1` |
-| `false` |
-| `true` |
 
 ## matchesPhrase
+Matches a phrase against a string (or array of strings) using token matching.
 
-Matches a phrase against the input string expression using token matchers.
-
-#### Syntax
-
-`matchesPhrase(expression, phrase [, caseSensitive] [, wildcard])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string, array |  | The expression (string or array of strings) that should be checked. |  |  |
-| phrase |  | string |  | The phrase to search for. |  |  |
-| caseSensitive |  | boolean |  | Whether the match should be done case-sensitive. Default: `false`. |  |  |
-| wildcard |  | string |  | A single character to use as the wildcard symbol. Default: `*`. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "DQL is awesome!"),
-     record(content = "Dynatrace Query Language"),
-     record(content = array("DQL", "is", "awesome", "!", "Dynatrace Query Language"))
-| fieldsAdd matchesPhrase(content, "DQL"),
-            matchesPhrase(content, "Dyna"),
-            matchesPhrase(content, "query"),
-            matchesPhrase(content, "query", caseSensitive: true)
-
+matchesPhrase(expression, phrase [, caseSensitive] [, wildcard])
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string, array | yes | | String or array of strings to check. |
+| phrase | string | yes | | Phrase to search for. |
+| caseSensitive | boolean | no | `false` | Case-sensitive match. |
+| wildcard | string | no | `*` | Single character used as the wildcard. |
 
-| content |  | matchesPhrase(content, "DQL") |  | matchesPhrase(content, "Dyna") |  | matchesPhrase(content, "query") |  | matchesPhrase(content, "query", caseSensitive:TRUE) |  | `DQL is awesome!` |  | `true` |  | `false` |  | `false` |  | `false` |  | `Dynatrace Query Language` |  | `false` |  | `false` |  | `true` |  | `false` |  | `[DQL, is, awesome, !, Dynatrace Query Language]` |  | `true` |  | `false` |  | `true` |  | `false` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `boolean`.
 
-#### Pattern matching
+**Notes:**
+- Matches whole tokens: `"Dyna"` does not match `Dynatrace Query Language`; use `"Dyna*"`.
+- The wildcard matches zero or more characters within a token and can appear anywhere in the phrase. Max 64 wildcards per pattern; consecutive wildcards (`**`) are not supported.
+- `"D*L"` matches the token `DQL` but not `Dynatrace Query Language` (the wildcard does not span tokens).
+- To match a literal `*`, set another wildcard character, e.g. `wildcard: "%"`.
+- For arrays, `true` if any element matches.
 
-The `matchesPhrase` function supports token matching using wildcards. To match any sequence of zero or more characters in a token, you can use a wildcard character (default: `*`) anywhere in the search phrase. Use the wildcard parameter to match literal `*` characters. A pattern supports a maximum of 64 wildcard characters. Consecutive wildcards (for example, `**`) aren't supported.
-
-##### Example 2
-
+```dql
+data record(content = "Dynatrace Query Language"), record(content = "D*L")
+| fieldsAdd matchesPhrase(content, "query"),                        // -> true, false
+            matchesPhrase(content, "query", caseSensitive: true),   // -> false, false
+            matchesPhrase(content, "D*L", wildcard: "%")            // -> false, true
 ```
-data record(content = "Dynatrace Query Language"),
-     record(content = "DQL is awesome!"),
-     record(content = "D*L")
-| fieldsAdd matchesPhrase(content, "Dyna*"),
-            matchesPhrase(content, "D*L"),
-            matchesPhrase(content, "D*L", wildcard:"%")
-
-```
-
-Query result:
-
-| content |  | `matchesPhrase(content, "Dyna*")` |  | `matchesPhrase(content, "D*L")` |  | `matchesPhrase(content, "D*L", wildcard:"%")` |  | `Dynatrace Query Language` |  | `true` |  | `false` |  | `false` |  | `DQL is awesome!` |  | `false` |  | `true` |  | `false` |  | `D*L` |  | `false` |  | `true` |  | `true` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## matchesValue
+Tests whether the whole value matches one or more wildcard patterns.
 
-Searches records for a specific value in a given attribute. Returns `true` or `false`.
-
-#### Syntax
-
-`matchesValue(expression, value, … [, caseSensitive] [, wildcard])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string, smartscapeId, array |  | The expression (string or array of strings) that should be checked. |  |  |
-| value |  | string, array |  | The value to search for using patterns (supports an array of patterns or a list of patterns). |  |  |
-| caseSensitive |  | boolean |  | Whether the match should be done case-sensitive (default: `false`). |  |  |
-| wildcard |  | string |  | A single character to use as the wildcard symbol. Default: `*`. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
-Values are matched case-insensitive by default:
-
+**Syntax**
 ```
-data record(content = "User 'käärmanü' failed to login from 192.168.0.1")
-| fieldsAdd matchesValue(content, "User*"),
-            matchesValue(content, "user*"),
-            matchesValue(content, "user*", caseSensitive: true)
-
+matchesValue(expression, value, … [, caseSensitive] [, wildcard])
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string, smartscapeId, array | yes | | Value (or array of strings) to check. |
+| value | string, array | yes | | Pattern, array of patterns, or list of patterns (`{"a", "b"}`). |
+| caseSensitive | boolean | no | `false` | Case-sensitive match. |
+| wildcard | string | no | `*` | Single character used as the wildcard. |
 
-| content |  | matchesValue(content, "User*") |  | matchesValue(content, "user*") |  | matchesValue(content, "user*", caseSensitive:TRUE) |  | `User 'käärmanü' failed to login from 192.168.0.1` |  | `true` |  | `true` |  | `false` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `boolean`.
 
-##### Example 2
+**Notes:**
+- Anchored to the whole value: `matchesValue(content, "192.168.0.1")` is `false` for a longer log line; use `"*192.168.0.1"` or `"*failed to log*"`.
+- Case-insensitive matching applies to ASCII characters only (`"österreich"` does not match `Österreich`).
+- Arrays are any-match: `array("Java11", "java17")` matches `"java*"` but not `"java"`.
+- Multi-pattern: returns `true` if any pattern matches. Only string patterns are used; other types are ignored.
+- Wildcard limits: max 64 per pattern, no consecutive `**`; use the `wildcard` parameter to match a literal `*`.
 
-Only ASCII characters are matched case-insensitive:
-
-```
-data record(content = "Österreich")
-| fieldsAdd matchesValue(content, "österreich"),
-            matchesValue(content, "Österreich")
-
-```
-
-Query result:
-
-| content |  | matchesValue(content, "österreich") |  | matchesValue(content, "Österreich") |  | `Österreich` |  | `false` |  | `true` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-##### Example 3
-
-The function handles values of arrays in "any-match" manner.
-
-```
-data record(technologies = array("Java11", "java17"))
-| fieldsAdd matchesValue(technologies, "Java11"),
-            matchesValue(technologies, "java"),
-            matchesValue(technologies, "java*")
-
-```
-
-Query result:
-
-| technologies |  | matchesValue(technologies, "Java11") |  | matchesValue(technologies, "java") |  | matchesValue(technologies, "java*") |  | `[Java11, java17]` |  | `true` |  | `false` |  | `true` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-#### Pattern matching
-
-The `matchesValue` function supports pattern matching using wildcards. To match any sequence of zero or more characters in the expression, you can use a wildcard character (default: `*`) anywhere in the pattern. Use the wildcard parameter to match literal `*` characters. A pattern supports a maximum of 64 wildcard characters. Consecutive wildcards (for example, `**`) aren't supported.
-
-##### Example 4
-
-Values are matched from the beginning. To match parts of the value, use `*` as wildcard symbol:
-
-```
-data record(content = "User 'käärmanü' failed to login from 192.168.0.1")
-| fieldsAdd matchesValue(content, "192.168.0.1"),
-            matchesValue(content, "*192.168.0.1"),
-            matchesValue(content, "*failed to log*")
-
-```
-
-Query result:
-
-| content |  | matchesValue(content, "192.168.0.1") |  | matchesValue(content, "*192.168.0.1") |  | matchesValue(content, "*failed to log*") |  | `User 'käärmanü' failed to login from 192.168.0.1` |  | `false` |  | `true` |  | `true` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-#### Multi-pattern comparison
-
-The `matchesValue()` function supports matching against multiple patterns. You can use it by either providing an array or a list of patterns with the `value` parameter. Only strings are supported as patterns. Other datatypes don't produce a match and are ignored. The `matchesValue()` function returns true if any of the patterns matches. In case none of the patterns produce a match, `false` is returned.
-
-##### Example 5
-
-```
+```dql
 data record(content = array("DQL", "is", "awesome", "!"))
-| fieldsAdd matchesValue(content, array("Grail", "dql")),
-            matchesValue(content, {"Grail", "dql"}),
-            matchesValue(content, {"Grail", "dq*"}),
-            matchesValue(content, {"Grail", "dq*"}, caseSensitive: true)
-
+| fieldsAdd matchesValue(content, array("Grail", "dql")),                  // -> true
+            matchesValue(content, {"Grail", "dq*"}),                       // -> true
+            matchesValue(content, {"Grail", "dq*"}, caseSensitive: true)   // -> false
 ```
-
-Query result:
-
-| content |  | matchesValue(content, array("Grail", "dql")) |  | matchesValue(content, {"Grail", "dql"}) |  | matchesValue(content, {"Grail", "dq*"}) |  | matchesValue(caseSensitive:TRUE, content, {"Grail", "dq*"}) |  | `DQL, is, awesome, !` |  | `true` |  | `true` |  | `true` |  | `false` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## parse
+Extracts a value from a string with a DPL pattern; returns a record when the pattern has several named matchers.
 
-Extracts a single value from a string as specified in the pattern or a record if there are multiple named matchers.
-
-#### Syntax
-
-`parse(expression, pattern)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | A field or string expression to parse. |  |  |
-| pattern |  | string |  | The parse pattern. Must conform with patterns (see [DPL](/platform/grail/dynatrace-pattern-language)). |  |  |
-
-#### Returns
-
-The `parse` function returns a single value, which can be either of primitive type or a record. The result is of primitive type in case of a single named matcher in the DPL pattern. If there are multiple named matchers in the pattern, then the result is a record containing fields corresponding to the names of the matchers.
-Fields created from the output of the `parse` function by default get the name of the named matcher in the DPL pattern. In case of multiple named matchers in the pattern, the default field name is `parsed_record`. You can also define alternative field names using an alias expression.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(src = "1 2"),
-     record(src = "45 46 47 48")
-| fieldsAdd parse(src, "LONG:result"),
-            value = parse(src, "LONG:result"),
-            parse(src, "LONG:field1 ' ' LONG:field2")
-
+parse(expression, pattern)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | Field or string expression to parse. |
+| pattern | string | yes | | DPL pattern. |
 
-| src |
-| --- |
-| result |
-| value |
-| parsed_record |
-| `1 2` |
-| `1` |
-| `1` |
-| **field1**: `1`**field2**: `2` |
-| `45 46 47 48` |
-| `45` |
-| `45` |
-| **field1**: `45`**field2**: `46` |
+**Returns:** a primitive value for one named matcher, or a `record` with one field per named matcher.
+
+**Notes:**
+- Default output field name in `fieldsAdd`: the matcher name (single matcher) or `parsed_record` (several matchers). Use an alias (`value = parse(...)`) to rename.
+- Only the first match is returned; use `parseAll` for all matches.
+- For adding many fields to records with failure handling, use the [`parse`](../commands/extraction-and-parsing-commands.md#parse) command.
+
+```dql
+data record(src = "45 46 47 48")
+| fieldsAdd parse(src, "LONG:result"),                    // field result -> 45
+            value = parse(src, "LONG:result"),            // -> 45
+            parse(src, "LONG:field1 ' ' LONG:field2")     // parsed_record -> {field1: 45, field2: 46}
+```
 
 ## parseAll
+Extracts all matches of a DPL pattern from a string.
 
-Extracts several values from a string as specified in the pattern.
-Unlike the [`parse`](/platform/grail/dynatrace-query-language/functions/string-functions#parse) function, `parseAll` returns an array all the time. The array can be empty if no patterns matched. A single element can be primitive type or a record.
-
-#### Syntax
-
-`parseAll(expression, pattern)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | A field or string expression to parse. |  |  |
-| pattern |  | string |  | The parse pattern. Must conform with [DPL patterns](/platform/grail/dynatrace-pattern-language). |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(src = "1 2"),
-     record(src = "45 46 47 48")
-| fieldsAdd parseAll(src, "LONG:result"),
-            value = parseAll(src, "LONG:result"),
-            parseAll(src, "LONG:field1 ' ' LONG:field2")
-
+parseAll(expression, pattern)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | Field or string expression to parse. |
+| pattern | string | yes | | DPL pattern. |
 
-| src |
-| --- |
-| result |
-| value |
-| parsed_records |
-| `1 2` |
-| `[1, 2]` |
-| `[1, 2]` |
-| [**field1:** `1` **field2** `2`] |
-| `45 46 47 48` |
-| `[45, 46, 47, 48]` |
-| `[45, 46, 47, 48]` |
-| [**field1:** `45` **field2** `46`, **field1:** `47` **field2** `48`] |
+**Returns:** `array`, always; empty if nothing matched. Elements are primitives (one named matcher) or records (several). Default field name with several matchers in the example: `parsed_records`.
+
+```dql
+data record(src = "45 46 47 48")
+| fieldsAdd parseAll(src, "LONG:result"),                   // -> [45, 46, 47, 48]
+            parseAll(src, "LONG:field1 ' ' LONG:field2")    // -> [{field1:45, field2:46}, {field1:47, field2:48}]
+```
 
 ## punctuation
+Extracts the punctuation characters from a string.
 
-Extracts punctuation characters out of an input string.
-
-#### Syntax
-
-`punctuation(expression, [, count] [, withSpace])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The string expression from which the punctuation characters are extracted. |  |  |
-| count |  | positive integer |  | The maximum number of returned punctuation characters. Default: `32`. |  |  |
-| withSpace |  | boolean |  | Whether space characters should be included. Default: `false`. |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
-In this example, we extract the punctuation characters from each input string.
-
+**Syntax**
 ```
-data record(content = "DQL is awesome!"),
-     record(content = "Dynatrace Query Language"),
-     record(content = "${placeholder}")
-| fieldsAdd punctuation(content),
-            punctuation(content, count: 2),
-            punctuation(content, count: 2, withSpace: true)
-
+punctuation(expression, [, count] [, withSpace])
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | Source string. |
+| count | positive integer | no | `32` | Maximum number of characters returned. |
+| withSpace | boolean | no | `false` | Include space characters. |
 
-| content |  | punctuation(content) |  | punctuation(content, count:2) |  | punctuation(content, count:2, withSpace:TRUE) |  | `DQL is awesome!` |  | `!` |  | `!` |  | `__` |  | `Dynatrace Query Language` |  | *empty string* |  | *empty string* |  | `__` |  | `$${placeholder}` |  | `$${}` |  | `$${` |  | `$${` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `string`; empty string if there is no punctuation.
+
+**Notes:**
+- In the documented output, included spaces are shown as `_` (e.g. `"DQL is awesome!"` with `count: 2, withSpace: true` -> `__`).
+
+```dql
+data record(content = "${placeholder}")
+| fieldsAdd punctuation(content),             // -> "${}"
+            punctuation(content, count: 2)    // -> "${"
+```
 
 ## replacePattern
+Replaces every substring matching a DPL pattern with a replacement string.
 
-Replaces each substring of a string that matches the DPL pattern with the given string. The pattern must be defined as a constant string expression. For additional details about pattern syntax, see the [DPL documentation](/platform/grail/dynatrace-pattern-language).
-
-#### Syntax
-
-`replacePattern(expression, pattern, replacement)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | A field or string expression to replace. |  |  |
-| pattern |  | string |  | The replacing pattern. |  |  |
-| replacement |  | string |  | The string that should replace the found substrings. |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "DQL 2019-08-01 09:30:00"),
-     record(content = "Dynatrace Query L4nguage")
-| fieldsAdd replacePattern(content, "TIME", "is awesome!"),
-            replacePattern(content, "LONG", "a")
-
+replacePattern(expression, pattern, replacement)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | String to modify. |
+| pattern | string | yes | | DPL pattern; must be a constant string expression. |
+| replacement | string | yes | | Replacement for each match. |
 
-| content |
-| --- |
-| replacePattern(content, "TIME", "is awsome!") |
-| replacePattern(content, "LONG", "a") |
-| `DQL 2019-08-01 09:30:00` |
-| `DQL is awesome!` |
-| `DQL aaa a:a:a` |
-| `Dynatrace Query L4nguage` |
-| `Dynatrace Query L4nguage` |
-| `Dynatrace Query Language` |
+**Returns:** `string`. Unchanged if nothing matches.
+
+**Notes:**
+- DPL, not regex. Matchers such as `LONG` can consume more than digits: in the docs, `"DQL 2019-08-01 09:30:00"` with `LONG` -> `"a"` becomes `"DQL aaa a:a:a"` (hyphens are part of the matches).
+
+```dql
+data record(content = "DQL 2019-08-01 09:30:00"), record(content = "Dynatrace Query L4nguage")
+| fieldsAdd replacePattern(content, "TIME", "is awesome!"),   // -> "DQL is awesome!", unchanged
+            replacePattern(content, "LONG", "a")              // -> "DQL aaa a:a:a", "Dynatrace Query Language"
+```
 
 ## replaceString
+Replaces each literal occurrence of a substring. Case-sensitive, no wildcards.
 
-Replaces each substring of a string with a given string. This function replaces only exactly matched substrings from the original string to the replacement. Matching is case-sensitive and doesn't use any wildcards. All found patterns will be replaced if they do not intersect. For instance, replacing `abcabca` in a string with `abca` pattern produces only one replacement. Only the first occurrence at the beginning of the string will be replaced.
-
-#### Syntax
-
-`replaceString(expression, substring, replacement)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The field or expression where substrings should be replaced. |  |  |
-| substring |  | string |  | The substring that should be replaced. |  |  |
-| replacement |  | string |  | The string that should replace the found substrings. |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "DQL is awesome!"),
-     record(content = "Dynatrace Query Language"),
-     record(content = "abcabca")
-| fieldsAdd replaceString(content, "awesome", "simple"),
-            replaceString(content, "abca", "xyz")
-
+replaceString(expression, substring, replacement)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | String to modify. |
+| substring | string | yes | | Literal substring to replace. |
+| replacement | string | yes | | Replacement string. |
 
-| content |  | replaceString(content, "awesome", "simple") |  | replaceString(content, "abca", "xyz") |  | `DQL is awesome!` |  | `DQL is simple!` |  | `DQL is awesome!` |  | `Dynatrace Query Language` |  | `Dynatrace Query Language` |  | `Dynatrace Query Language` |  | `abcabca` |  | `abcabca` |  | `xyzbca` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `string`.
+
+**Notes:**
+- Only non-overlapping occurrences are replaced, scanning from the start: `"abcabca"` with `"abca"` -> one replacement.
+
+```dql
+data record(content = "abcabca")
+| fieldsAdd replaceString(content, "abca", "xyz")   // -> "xyzbca"
+```
 
 ## splitByPattern
+Splits a string into an array at each match of a DPL pattern (the matched separators are dropped).
 
-Splits a string into an array at each occurrence of the DPL pattern.
-
-#### Syntax
-
-`splitByPattern(expression, pattern)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | A field or string expression to split. |  |  |
-| pattern |  | string |  | The splitting pattern. Must conform with [DPL patterns](/platform/grail/dynatrace-pattern-language). |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "one $1 two $4 three"),
-     record(content = "foo $1000 bar"),
-     record(content = "no separator"),
-     record(content = "")
-| fieldsAdd splitByPattern(content, " ' $' LONG ' ' ")
-
+splitByPattern(expression, pattern)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | String to split. |
+| pattern | string | yes | | DPL pattern for the separator. |
 
-| content |
-| --- |
-| splitByPattern(content, " ' $' LONG ' ' ") |
-| `one $1 two $4 three` |
-| `[one, two, three]` |
-| `foo $1000 bar` |
-| `[foo, bar]` |
-| `no separator` |
-| `[no separator]` |
-| *empty string* |
-| `[]` |
+**Returns:** `array`. No match -> one-element array with the input; empty input -> `[]`.
+
+```dql
+data record(content = "one $1 two $4 three"), record(content = "")
+| fieldsAdd splitByPattern(content, " ' $' LONG ' ' ")   // -> [one, two, three], []
+```
 
 ## splitString
+Splits a string at each literal occurrence of a separator.
 
-Splits a string according to the parameters set.
-
-Retrieves an array of substrings of the specified expression that are adjacent to occurrences of the given pattern.
-
-Parameters are interpreted literally. For example, splitting `www.dynatrace.org` by `.` results in `www` and `dynatrace` and `org`.
-
-Using an empty string as a pattern splits the string into one-byte substrings. For example, a split of four characters becomes an array of four strings having one byte each (splitting the `"1234"` expression results in `array("1", "2", "3", "4")`).
-
-The non-ASCII characters are represented by multiple bytes. Splitting a string containing such characters by `""` breaks these bytes apart into separate invalid strings.
-
-If the pattern is not found in the expression, it returns an array that contains only the input expression.
-
-If the expression starts with one or more occurrences of the pattern, an empty string will be added for each occurrence. For example, `splitString("abc", "a")` results in `"", "bc"`. Analogically, empty strings are added if the pattern is found at the end of the expression.
-
-An empty string is also added for adjacent occurrences of the pattern that do not border the start or end of the string. For example, `splitString("abbc", "b")` results in `"a", "", "c"`.
-
-If the pattern is empty, it splits the expression into one-byte substrings. For example, `splitString("abc", "")` results in `"a", "b", "c"`.
-
-#### Syntax
-
-`splitString(expression, pattern)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The string expression to split up into an array. |  |  |
-| pattern |  | string |  | The pattern to split the string expression at, or the empty string to split into one-byte strings. |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "DQL is awesome!"),
-     record(content = "Dynatrace Query Language")
-| fieldsAdd splitString(content, " "),
-            splitString(content, "is"),
-            splitString(content, ""),
-            splitString(content, "XYZ")
-
+splitString(expression, pattern)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | String to split. |
+| pattern | string | yes | | Literal separator, or `""` to split into one-byte strings. |
 
-| content |  | splitString(content, " ") |  | splitString(content, "is") |  | splitString(content, "") |  | splitString(content, "XYZ") |  | `DQL is awesome!` |  | `[DQL, is, awesome!]` |  | `[DQL ,  awesome!]` |  | `[D, Q, L,  , i, s,  , a, w, e, s, o, m, e, !]` |  | `[DQL is awesome!]` |  | `Dynatrace Query Language` |  | `[Dynatrace, Query, Language]` |  | `[Dynatrace Query Language]` |  | `[D, y, n, a, t, r, a, c, e,  , Q, u, e, r, y,  , L, a, n, g, u, a, g, e]` |  | `[Dynatrace Query Language]` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `array`.
+
+**Notes:**
+- Separator not found -> array containing only the input.
+- Leading, trailing, and adjacent separators produce empty strings: `splitString("abc", "a")` -> `["", "bc"]`; `splitString("abbc", "b")` -> `["a", "", "c"]`.
+- `""` splits into one-byte substrings; multi-byte (non-ASCII) characters are broken into invalid strings.
+
+```dql
+data record(content = "DQL is awesome!")
+| fieldsAdd splitString(content, " "),    // -> [DQL, is, awesome!]
+            splitString(content, "XYZ")   // -> [DQL is awesome!]
+```
 
 ## startsWith
+Tests whether a string starts with a prefix.
 
-Checks if a string expression starts with a prefix. Returns `true` if does, `false` otherwise.
-
-#### Syntax
-
-`startsWith(expression, prefix [, caseSensitive])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The string expression that will be checked. |  |  |
-| prefix |  | string |  | The prefix string with which the expression should start. |  |  |
-| caseSensitive |  | boolean |  | Whether the check should be done in a case-sensitive way. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "DQL is awesome!"),
-     record(content = "Dynatrace Query Language")
-| fieldsAdd startsWith(content, "D"),
-            startsWith(content, "dql", caseSensitive: false)
-
+startsWith(expression, prefix [, caseSensitive])
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | String to check. |
+| prefix | string | yes | | Expected beginning. |
+| caseSensitive | boolean | no | not stated in entry (page default: case-sensitive) | Case-sensitive check. |
 
-| content |  | startsWith(content, "D") |  | startsWith(content, "dql", caseSensitive:FALSE) |  | `DQL is awesome!` |  | `true` |  | `true` |  | `Dynatrace Query Language` |  | `true` |  | `false` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `boolean`.
+
+```dql
+data record(content = "DQL is awesome!")
+| fieldsAdd startsWith(content, "dql", caseSensitive: false)   // -> true
+```
 
 ## stringLength
+Returns the length of a string in UTF-16 code units.
 
-Returns the length of a string expression. Length is defined as the number of UTF-16 code units, which is often the same as the number of characters in the string. In some cases, the number of characters is smaller than the number of UTF-16 code units, for example when Combining Diacritical Marks are used, or if characters outside the Basic Multilingual Plane (BMP), such as Emoji, are present.
-
-If your use case requires consistent length for the same characters, consider ingesting strings after Unicode normalization.
-
-No specific normalization form is guaranteed for Dynatrace-provided strings.
-
-#### Syntax
-
-`stringLength(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The string expression to get the number of UTF-16 code units for. |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "DQL is awesome!"),
-     record(content = "Dynatrace Query Language"),
-     record(content = "🐕‍🦺")
-| fieldsAdd stringLength(content)
-
+stringLength(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | String to measure. |
 
-| content |  | stringLength(content) |  | `DQL is awesome!` |  | `15` |  | `Dynatrace Query Language` |  | `24` |  | `🐕‍🦺` |  | `5` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `long`.
+
+**Notes:**
+- Can exceed the visible character count for combining diacritical marks or characters outside the BMP (emoji): `"🐕‍🦺"` -> `5`.
+- No particular Unicode normalization form is guaranteed for Dynatrace-provided strings; normalize at ingest if consistent lengths matter.
 
 ## substring
+Returns a code-unit range from `from` (inclusive) to `to` (exclusive).
 
-Gets a code unit range using a start index (inclusive) and an end index (exclusive).
-
-Returns an empty string if from `>=` to.
-
-`Indexes >=0` are relative to the start of the string and address consecutive characters from left to right, starting from the index position.
-
-`Indexes <=-1` are relative to the last character of the string and are used to address characters from the right side of an expression, for example, `-2` is the penultimate character.
-
-`Positive indexes` beyond the bounds of the string are assigned to the string length.
-
-`Negative indexes` beyond the bounds of the string are equal to `0`. For example, in the `321` string, the index `-4` is beyond the bounds of the string therefore it equals `0`. However, the index `-2` is located within the bounds of that string and extracts `21` if used as a `from` the index.
-
-The returned substring never starts or ends with an incomplete UTF-16 surrogate pair. Instead of that, it starts or ends with a question mark. This safeguards against the creation of invalid Unicode strings.
-
-#### Syntax
-
-`substring(expression [, from] [, to])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The string expression to get a substring of. |  |  |
-| from |  | long |  | Index of first code unit to include in sub-string, inclusive, relative to start of `expression` if positive, relative to end if negative. Clamped at string bounds. |  |  |
-| to |  | long |  | Index of last code unit to include in sub-string, exclusive, relative to start of `expression` if positive, relative to end if negative. Clamped at string bounds. |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "DQL is awesome!"),
-     record(content = "Dynatrace Query Language")
-| fieldsAdd substring(content, from: 4),
-            substring(content, from: -2),
-            substring(content, from: 4, to: 9),
-            substring(content, from: -42, to: 42)
-
+substring(expression [, from] [, to])
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | Source string. |
+| from | long | no | not documented (start) | First index, inclusive; negative counts from the end. Clamped to bounds. |
+| to | long | no | not documented (end) | End index, exclusive; negative counts from the end. Clamped to bounds. |
 
-| content |  | substring(content, from:4) |  | substring(content, from:-2) |  | substring(content, from:4, to:9) |  | substring(content, from:-42, to:42) |  | `DQL is awesome!` |  | `is awesome!` |  | `e!` |  | `is aw` |  | `DQL is awesome!` |  | `Dynatrace Query Language` |  | `trace Query Language` |  | `ge` |  | `trace` |  | `Dynatrace Query Language` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `string`. Empty string if `from >= to`.
+
+**Notes:**
+- Out-of-range positive indexes clamp to the string length; out-of-range negative indexes clamp to `0`.
+- Never splits a UTF-16 surrogate pair; a `?` is emitted at the cut instead.
+
+```dql
+data record(content = "DQL is awesome!")
+| fieldsAdd substring(content, from: 4),            // -> "is awesome!"
+            substring(content, from: -2),           // -> "e!"
+            substring(content, from: 4, to: 9),     // -> "is aw"
+            substring(content, from: -42, to: 42)   // -> "DQL is awesome!"
+```
 
 ## trim
+Removes leading and trailing whitespace; any code point <= 32 (ASCII space) counts as whitespace.
 
-Removes leading and trailing whitespaces. Any code point <= ASCII 32 in decimal is considered a whitespace, where ASCII 32 is a blank space.
-
-#### Syntax
-
-`trim(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The string expression to remove leading and trailing white-space from. |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = " DQL is awesome!"),
-     record(content = " Dynatrace Query Language ")
-| fieldsAdd trim(content)
-
+trim(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | String to trim. |
 
-| content |  | trim(content) |  | `" DQL is awesome!"` |  | `DQL is awesome!` |  | `" Dynatrace Query Language "` |  | `Dynatrace Query Language` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `string`.
 
 ## unescape
+Returns the unescaped form of a string (inverse direction of `escape`).
 
-Returns an unescaped string.
-
-1.
-
-2.
-- Single quotes, double quotes and backticks are unescaped.
-3.
-
-| Input |  | Output |  | `\"` |  | `"` |  | `\'` |  | `'` |  | `\`` |  | ``` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-1.
-
-2.
-- Backslashes are unescaped.
-3.
-
-| Input |  | Output |  | `\\` |  | `\` |
-| --- | --- | --- | --- | --- | --- | --- |
-
-1.
-
-2.
-- ASCII characters bell, backspace, form feed, new line, carriage return, horizontal tab and vertical tab are unescaped.
-3.
-
-| Input |  | Output |  | `\a` |  | `<bell>` |  | `\b` |  | `<backspace>` |  | `\f` |  | `<form feed>` |  | `\n` |  | `<new line>` |  | `\r` |  | `<carriage return>` |  | `\t` |  | `<horizontal tab>` |  | `\v` |  | `<vertical tab>` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-1.
-
-2.
-- `\xhh` within standard ASCII space (0x00 - 0x7f) is replaced by the related character.
-3.
-
-| Input |  | Output |  | `\x40` |  | `@` |  | `\x64` |  | `d` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-1.
-
-2.
-- `\xhh` within extended ASCII space (0x80 - 0xff) is interpreted as `\u00hh` and replaced by the related Unicode character.
-3.
-
-| Input |  | Output |  | `\xff` |  | `ÿ` |
-| --- | --- | --- | --- | --- | --- | --- |
-
-1.
-
-2.
-- `\uhhhh` is replaced by the related Unicode character.
-3.
-
-| Input |  | Output |  | `\u002e` |  | `.` |  | `\u0064` |  | `d` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-#### Syntax
-
-`unescape(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string expression |  | The string expression that will be unescaped. |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = """"foo\x40bar\u002ecom""")
-| fieldsAdd unescape(content)
-
+unescape(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string expression | yes | | String to unescape. |
 
-| content |
-| --- |
-| unescape(content) |
-| `"foo\x40bar\u002ecom` |
-| `"foo@bar.com` |
+**Returns:** `string`.
+
+**Unescaping rules:**
+
+| Input | Output |
+|---|---|
+| `\"`, `\'`, `` \` `` | `"`, `'`, `` ` `` |
+| `\\` | `\` |
+| `\a`, `\b`, `\f`, `\n`, `\r`, `\t`, `\v` | bell, backspace, form feed, new line, carriage return, horizontal tab, vertical tab |
+| `\xhh` in 0x00-0x7f | that ASCII character (`\x40` -> `@`) |
+| `\xhh` in 0x80-0xff | treated as `\u00hh` (`\xff` -> `ÿ`) |
+| `\uhhhh` | that Unicode character (`.` -> `.`) |
+
+```dql
+data record(content = """"foo\x40bar.com""")
+| fieldsAdd unescape(content)   // -> "foo@bar.com
+```
 
 ## unescapeHtml
+Converts HTML character entities back to characters (e.g. `&lt;` -> `<`, `&quot;` -> `"`).
 
-Unescapes HTML in a string by replacing ASCII characters with HTML syntax.
-
-#### Syntax
-
-`unescapeHtml(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The string expression that will be unescaped. |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "DQL is &lt;bold&gt;awesome&lt;/bold&gt;!"),
-     record(content = "&lt;a href=&quot;https://www.dynatrace.com/platform/grail&quot;&gt;Dynatrace Query Language&lt;/a&gt;")
-| fieldsAdd unescapeHtml(content)
-
+unescapeHtml(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | String to unescape. |
 
-| content |  | unescapeHtml(content) |  | `DQL is &lt;bold&gt;awesome&lt;/bold&gt;!` |  | `DQL is <bold>awesome</bold>!` |  | `&lt;a href=&quot;https://www.dynatrace.com/platform/grail&quot;&gt;Dynatrace Query Language&lt;/a&gt;` |  | `<a href="https://www.dynatrace.com/platform/grail">Dynatrace Query Language</a>` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `string`.
+
+```dql
+data record(content = "DQL is &lt;bold&gt;awesome&lt;/bold&gt;!")
+| fieldsAdd unescapeHtml(content)   // -> "DQL is <bold>awesome</bold>!"
+```
 
 ## upper
-
 Converts a string to uppercase.
 
-#### Syntax
-
-`upper(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | The string expression to convert to uppercase. |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "DQL is awesome!"),
-     record(content = "Dynatrace Query Language")
-| fieldsAdd upper(content)
-
+upper(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | String to convert. |
 
-| content |  | upper(content) |  | `DQL is awesome!` |  | `DQL IS AWESOME!` |  | `Dynatrace Query Language` |  | `DYNATRACE QUERY LANGUAGE` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `string`.
+
+## Common mistakes
+
+- Regex in `replacePattern`, `splitByPattern`, `matchesPattern`, `parse`, `parseAll` (e.g. `"\\d+"`) -> use DPL (`"LONG"`, `"INT"`, `"IPADDR"`, quoted literals `' : '`).
+- `matchesValue(content, "error")` to find a word in a log line -> it is anchored to the whole value; use `content ~ "error"`, `matchesPhrase(content, "error")`, or `matchesValue(content, "*error*")`.
+- `matchesPhrase(content, "Dyna")` expecting a prefix match -> tokens must match whole; use `"Dyna*"`.
+- `contains(content, "error")` expecting case-insensitive matching -> `contains` defaults to `caseSensitive: true`; add `caseSensitive: false` (or use `~`).
+- `filter matchesValue(lower(field), "x*")` -> filter on the field directly: `filter field ~ "x*"`.
+- `like(content, "error")` expecting a substring match -> without `%` it is equality; use `"%error%"`.
+- `field ~ someField` or `field ~ concat(...)` -> the right side of `~` must be a string literal.
+- `ip_field ~ "192.168.*"` -> patterns never match IP, long, UID, or Smartscape ID values; use [`ipIn`](network-functions.md#ipin) with CIDR or convert to string.
+- `"**"` in wildcard patterns or more than 64 wildcards -> not supported.
+- `jsonField(content, "name")` on text with a prefix before the JSON -> returns `null`; add `seek: true`.
+- `jsonField(content, "address.city")` for nested values -> use `jsonPath(content, "$.address.city")`.
+- `getCharacter(s, 1)` expecting the first character -> positions are 0-based; use `0`.
+- `stringLength` as a character count for emoji/combined text -> it counts UTF-16 code units.
+- `splitString(s, "")` on non-ASCII text -> splits bytes and produces invalid strings.

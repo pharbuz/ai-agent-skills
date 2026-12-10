@@ -1,351 +1,236 @@
-> Source: [https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/data-source-commands](https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/data-source-commands)
-
 # DQL data source commands
+
+Use this file when starting a query: generating inline test data (`data`), inspecting a data object's schema (`describe`, `fieldsSnapshot`), reading Grail records (`fetch`), or loading lookup/resource files (`load`). For metric data use [`timeseries`](../commands/metric-commands.md#timeseries) and [`metrics`](../commands/metric-commands.md#metrics).
+
+## Contents
+
+- [Choosing a data source command](#choosing-a-data-source-command)
+- [data](#data)
+- [describe](#describe)
+- [fetch](#fetch)
+- [fieldsSnapshot](#fieldssnapshot)
+- [load](#load)
+- [Common mistakes](#common-mistakes)
+
+## Choosing a data source command
+
+| Goal | Use | Why |
+|---|---|---|
+| Build a small test dataset, reproduce an edge case | `data` | No storage access, no pipeline input needed |
+| See the guaranteed (on-read schema) fields of a data object | `describe` | Returns known fields and their types only |
+| See which fields actually occur and how often | `fieldsSnapshot` | Reports `relative_count` per field; no consumption; only `logs`, `spans`, `metrics`, `smartscape.nodes` |
+| Query records (logs, spans, events, bizevents, ...) | `fetch` | The only way to read record data from Grail tables |
+| Read an uploaded lookup table or a Dynatrace-provided file | `load` | Reads tabular files (e.g. `/lookups/...`, `/dt/...`) |
+| Query metric data points | [`timeseries`](../commands/metric-commands.md#timeseries) | `fetch` is not used for metrics |
+| List metric keys / dimensions | [`metrics`](../commands/metric-commands.md#metrics) or [metric metadata](../commands/metric-commands.md#retrieving-metrics-metadata) | Exploratory only |
+
+All commands in this file are starting commands: they begin a query and take no pipeline input.
 
 ## data
 
-The `data` command generates sample data during query runtime. It is intended to test and document query scenarios based on a small, exemplary dataset.
+Generates records at query runtime from record expressions or a JSON string. Intended for testing and documenting query behavior on a small dataset.
 
--
-
-Based on an input according to the DQL record datatype, or passing a valid JSON string, a tabular list of records is returned.
-
--
-
-The data command is a starting command which can be used without a pipeline input.
-
-#### Syntax
-
-`data [ records ] [, json: json_string ]`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | records |  | record expressions |  | A list of record expressions. Either records or JSON has to be specified. |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| json |  | string |  | A string that defines either a single JSON object or a JSON array. Either records or JSON has to be specified. |  |  |  |  |  |  |  |  |  |  |
-
-#### Basic examples
-
-##### Example 1: Create records
-
-In this example, the `data` command generates three heterogeneous records.
-
+**Syntax**
 ```
+data [ records ] [, json: json_string ]
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| records | record expressions | optional* | – | Comma-separated list of `record(...)` expressions. |
+| json | string | optional* | – | A single JSON object or a JSON array of objects. |
+
+\* Either `records` or `json` must be specified.
+
+**Returns:** one record per input record/JSON object. Records may be heterogeneous; fields missing from a record are `null` in the tabular result.
+
+**Notes:**
+- Use triple double quotes (`"""..."""`) for multiline JSON: newlines are preserved and inner quotes need no escaping.
+- An empty `record()` yields a row where every column is `null`.
+
+```dql
 data record(a = "DQL", b = 1, c = 0),
      record(a = "Dynatrace Query Language", b = 2.9, e = "1"),
      record()
-
 ```
 
-Query result:
+| a | b | c | e |
+|---|---|---|---|
+| `DQL` | `1` | `0` | null |
+| `Dynatrace Query Language` | `2.9` | null | `1` |
+| null | null | null | null |
 
-| a |
-| --- |
-| b |
-| c |
-| e |
-| `DQL` |
-| `1` |
-| `0` |
-| *null* |
-| `Dynatrace Query Language` |
-| `2.9` |
-| *null* |
-| `1` |
-| *null* |
-| *null* |
-| *null* |
-| *null* |
-
-##### Example 2: Create records from json
-
-The following example generates records based on a JSON input.
-The use of triple double quotes (`"""`) is intentional: in multiline strings, a string surrounded by triple double quotes respects new lines, and you don't need to escape double or single quotes inside the string.
-
-```
+```dql
 data json:"""[
-    {
-      "amount": 1152,
-      "accountId": 12
-    },
-    {
-      "amount": 709,
-      "accountId": 96
-    }
+    { "amount": 1152, "accountId": 12 },
+    { "amount": 709,  "accountId": 96 }
   ]"""
-
+// -> 2 records with fields amount, accountId
 ```
-
-Query result:
-
-| amount |
-| --- |
-| accountId |
-| `1,152` |
-| `12` |
-| `709` |
-| `96` |
 
 ## describe
 
-Describes the on-read schema extraction definition for a given data object. It returns the specified fields and their consecutive datatypes. The on-read schema extraction in Grail ensures that every record returned by querying the data of a data object via the `fetch` command will contain at least those fields.
+Returns the on-read schema extraction definition of a data object: the known fields and their data types. Every record returned by `fetch` for that data object contains at least these fields.
 
-**Known fields:** Fields specified for a data object and returned by the `describe` command or by a DQL statement.
-
-**Unknown/dynamic fields:** Any ingested field not part of the on-read schema extraction definition for a given data object. The field name and datatype are derived at runtime when using a field within a DQL statement.
-
-#### Syntax
-
-`describe dataObject`
-
-#### Basic example
-
-##### Example: Describe business events
-
-The following example uses the `describe` command to retrieve information about all known fields for the `bizevents` data object.
-
+**Syntax**
 ```
+describe dataObject
+```
+
+**Returns:** records with `field` (string) and `data_types` (array of type names, e.g. `[string]`, `[timestamp]`, `[long]`).
+
+**Notes:**
+- **Known fields** are those in the on-read schema (returned by `describe`). **Unknown/dynamic fields** are any other ingested fields; their name and type are resolved at runtime when referenced in a query. `describe` does not list dynamic fields; use [`fieldsSnapshot`](#fieldssnapshot) for those (supported objects only).
+
+```dql
 describe bizevents
-
+// -> dt.system.table [string], dt.system.environment [string], dt.system.bucket [string],
+//    dt.system.segment_id [string], timestamp [timestamp], dt.system.sampling_ratio [long]
 ```
-
-Query result:
-
-| field |
-| --- |
-| data_types |
-| `dt.system.table` |
-| `[string]` |
-| `dt.system.environment` |
-| `[string]` |
-| `dt.system.bucket` |
-| `[string]` |
-| `dt.system.segment_id` |
-| `[string]` |
-| `timestamp` |
-| `[timestamp]` |
-| `dt.system.sampling_ratio` |
-| `[long]` |
 
 ## fetch
 
-Loads data from the specified data object.
+Loads records from the specified data object (for example `logs`, `spans`, `bizevents`, `security.events`, `user.sessions`, `user.events`).
 
-#### Syntax
-
-`fetch dataObject [, bucket: bucket, …] [, from] [, to] [, timeframe] [, samplingRatio] [, scanLimitGBytes]`
-
-#### Basic examples
-
-##### Example 1: Query logs
-
-Here is an example of the `fetch` command in its simplest form.
-
+**Syntax**
 ```
-fetch logs
-
+fetch dataObject [, bucket: bucket, …] [, from] [, to] [, timeframe] [, samplingRatio] [, scanLimitGBytes]
 ```
 
-#### Relative query timeframes
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| dataObject | data object | yes | – | The table to read, e.g. `logs`. |
+| bucket | string literal or list of string literals (`{...}`); `*` wildcards allowed | optional | – | Restricts the read to the named buckets. |
+| from | duration literal (relative to now) | optional | query/UI timeframe | Start of the timeframe. |
+| to | duration literal (relative to now) | optional | query/UI timeframe | End of the timeframe. |
+| timeframe | string, e.g. `"start/end"` ISO-8601 | optional | query/UI timeframe | Absolute timeframe. |
+| samplingRatio | number (fixed set, see below) | optional | `1` (no sampling) | Read `1/samplingRatio` of raw records. |
+| scanLimitGBytes | number | optional | `500` (GB) | Max uncompressed data read by the `fetch` stage; `-1` = no limit. |
 
-All duration literals valid for the [duration data type](/platform/grail/dynatrace-query-language/data-types#duration) are applicable for the `from:` and `to:` parameters.
+Types for `from`/`to`/`timeframe` are not tabulated on the `fetch` page; the doc shows duration literals for `from`/`to` and an interval string for `timeframe`. The same-named parameters of [`metrics`](../commands/metric-commands.md#metrics) are documented as accepting `timestamp`, `duration`, or `string`.
 
-This example with relative time ranges uses DQL time literals to query logs from the last 25 minutes:
+**Timeframe**
+- Without `from`/`to`/`timeframe`, the timeframe comes from the caller (UI timeframe selector: Presets, Custom, Recent; or the API request).
+- Any duration literal valid for the [duration data type](../data-types.md) works in `from:`/`to:` (e.g. `-24h`, `-2h`, `-7d`).
 
--
-
-On the UI level: in the timeframe selector in the upper-right corner:
-
-- To choose one of the existing values (for example last 72 hours or last 365 days), select **Presets**
-
-- To create your own timeframe value, select **Custom**
-
-- To select the last 2 hours, select **Recent**
-
--
-
-[On the query level](/platform/grail/dynatrace-query-language/dql-guide#specifytimeframe)
-
-##### Example 2: Query relative timeframe
-
-This example with relative time ranges uses DQL's time literals to set the time frame to query logs with the optional `from` and `to` parameters.
-
-```
+```dql
 fetch logs, from: -24h, to: -2h
-
 ```
-
-##### Example 3: Query with absolute timeframe
-
-You can also use absolute time ranges with the `timeframe` parameter.
-
-```
+```dql
 fetch logs, timeframe: "2021-10-20T00:00:00Z/2021-10-28T12:00:00Z"
-
 ```
 
-#### Bucket filter
+**Bucket filter**
+- Accepts one string literal or a list of string literals; patterns with `*` are supported.
+- Always restrict to the relevant buckets to improve performance.
 
-You can use the `bucket` parameter to select the buckets from which to fetch data. To optimize query performance, always limit the query to the relevant buckets.
-The `bucket` parameter supports a single or a list of string literals containing the bucket names. Pattern matching using wildcards (`*`) is also supported.
-
-##### Example 4: Query selected buckets
-
-The following example fetches logs from the `default_logs` bucket and all buckets with names starting with `logs_365_`.
-
-```
+```dql
 fetch logs, bucket:{"default_logs", "logs_365_*"}
-
 ```
 
-#### Sampling
+**Sampling (`samplingRatio`)**
 
-Currently, to improve query performance, sampling is applicable for **Log data** within the initial `fetch` pipeline stage. Sampling happens vertically across the data, resulting in the selection of a subset of Log records, according to the specified, optional `samplingRatio` parameter.
+| Data object | Allowed values |
+|---|---|
+| `logs`, `spans` | `1` (default, no sampling), `10`, `100`, `1000`, `10000`, `100000` |
+| `user.sessions`, `user.events` | `1` (default, no sampling), `10`, `100`, `1000`, `10000` |
 
-The applicable value ranges for sampling are:
+- Sampling is only documented for the data objects above.
+- Returns roughly `1/<samplingRatio>` of the raw records ("vertical" sampling: whole records are selected).
+- The ratio used is reported per record in the hidden field `dt.system.sampling_ratio`; select it explicitly (e.g. with `fields`) to see it.
+- Sampling is applied at ingest time, so the same `samplingRatio` returns the same records on repeated queries.
+- All later commands operate on the sample, so aggregates are estimates: multiply counts by the ratio. Rare records (e.g. a single `ERROR` among millions of `INFO` logs) are likely to be missing entirely; results can differ widely between ratios.
 
-- 1: Default value, resulting in no applied sampling.
-
-- 10
-
-- 100
-
-- 1000
-
-- 10000
-
-Depending on the specified value, `1/<samplingRatio>` of available raw Log records are returned.
-
-The selected `samplingRatio` is reported in the query result for each record through `dt.system.sampling_ratio`, which is a hidden field. To see the hidden field, you need to select it via the `fields` command.
-
-Sampling in general is non-deterministic, and may return a different result set with each query run. Also, all the following commands will work based on the sampled set of input data, yielding unprecise aggregates.
-
-Furthermore, result sets may vary greatly with different `samplingRatio` values. This is the nature of sampling, as a high sampling ratio is more likely to leave out low-frequency logs. For example, if you had one `ERROR` log among millions of `INFO` logs, `filter loglevel == "ERROR"` would very likely return an empty result set for any sampled data.
-
-##### Example 5: Sampling ratio
-
-The following example estimates the occurrences of ERROR logs across the last 7 days.
-
-- The `fetch` command's `samplingRatio` parameter defines the sampling ratio.
-
-- The `summarize` command, combined with the `countIf` function, counts only error logs.
-
-- You need to multiply the count with the sampling ratio to get an estimation.
-
-```
+```dql
 fetch logs, from: -7d, samplingRatio: 100
 | summarize c = countIf(loglevel == "ERROR") * takeAny(dt.system.sampling_ratio)
-
+```
+```dql
+fetch spans, from: -24h, samplingRatio: 100
+| summarize c = count() * takeAny(dt.system.sampling_ratio), by: { span.kind }
 ```
 
-#### Read data limit
+**Read data limit (`scanLimitGBytes`)**
+- Caps the uncompressed data read by `fetch`. Default `500` GB unless specified otherwise; `-1` scans all data in the query timeframe.
 
-The optional `scanLimitGBytes` parameter controls the amount of uncompressed data to be read by the `fetch` stage. The default value is `500GB` unless specified otherwise. If set to `-1`, all data available in the query time range is analyzed.
+**Notes:**
+- Result record count: when no [`limit`](../commands/ordering-commands.md#limit) is given, 1000 records are returned by default (the limit is appended as the last line of the query).
+- Permissions: you need bucket and table permissions for the data object.
+- Archived data in your own object storage (Preview) is not read with `fetch`; it is queried via external datastores — see [external data commands](../commands/external-data-commands.md).
 
-You need the respective bucket and table permissions to fetch data from the selected table. For details, see [Permissions in Grail](/platform/grail/organize-data/assign-permissions-in-grail#grail-permissions-table).
+```dql
+fetch logs
+```
 
 ## fieldsSnapshot
 
-The `fieldsSnapshot` command returns a snapshot of the fields present in records of the specified data object. For each field, the command reports the percentage of records that contain it as `relative_count`. Use the optional `by:` parameter to break down results by bucket, data type, or other dimensions.
-The `fieldsSnapshot` command queries data that is periodically collected for `logs`, `spans`, `smartscape.nodes` and `metrics`. Newly ingested fields can take some time to appear in the output.
+Returns a snapshot of the fields present in a data object's records, with the percentage of records containing each field (`relative_count`). Built from periodically collected data, so newly ingested fields may appear with a delay.
 
-#### Syntax
-
-`fieldsSnapshot dataObject [, bucket: {bucket, ...}] [, by: {field, ...}]`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| dataObject |  | data object |  | The data object to inspect. Supported values: `logs`, `spans`, `metrics`, `smartscape.nodes`. |  |  |
-| bucket |  | `string` (bucket name or pattern) |  | Limits the snapshot to records from the specified buckets. Supports a single name, a list of names, and name patterns (using wildcards `*`). |  |  |
-| by |  | field identifier |  | Splits results by one or more dimensions. Supported values are `dt.system.bucket`, `data_type`, or both. For `smartscape.nodes`, you can use `node.type` instead of `dt.system.bucket`. For `metrics`, `metric.key` is additionally supported. The results are aggregated over all omitted dimensions. |  |  |
-
-#### Returns
-
-Each result record contains two fields: `field` and `relative_count`. Additional fields appear only when you specify them in the `by` parameter.
-
-| Field |  | Description |  | field |  | The name of the field. |  | dt.system.bucket |  | The bucket the field was found in. Present only when `dt.system.bucket` is used in `by:`. |  | data_type |  | The data type of the field value. Present only when `data_type` is used in `by:`. |  | node.type |  | The Smartscape node type. Present only when querying `smartscape.nodes` with `by:{node.type}`. |  | metric.key |  | The metric key. Present only when querying metrics with `by:{metric.key}`. |  | relative_count |  | Percentage of records in the given scope that contain this field. The range is `[0.0, 100.0]`. |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-#### Basic examples
-
-##### Example 1: List all fields in logs
-
-The following example returns all fields across all log buckets, aggregated into a single list.
-
+**Syntax**
 ```
-fieldsSnapshot logs
-
+fieldsSnapshot dataObject [, bucket: {bucket, ...}] [, by: {field, ...}]
 ```
 
-##### Example 2: List fields per bucket
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| dataObject | data object | yes | – | One of `logs`, `spans`, `metrics`, `smartscape.nodes`. |
+| bucket | string (bucket name or pattern); single, list, `*` wildcards | optional | – | Limits the snapshot to the given buckets. |
+| by | field identifier(s) | optional | none (aggregated over everything) | Split by `dt.system.bucket`, `data_type`, or both. For `smartscape.nodes`, `node.type` can be used instead of `dt.system.bucket`. For `metrics`, `metric.key` is additionally supported. Omitted dimensions are aggregated. |
 
-The following example lists fields separately for each log bucket. Use this to quickly compare which fields are present in different parts of your logs.
+**Returns:** records with `field` (field name) and `relative_count` (percentage `[0.0, 100.0]` of records in the scope containing the field), plus one column per `by` dimension: `dt.system.bucket`, `data_type`, `node.type`, `metric.key`.
 
-```
-fieldsSnapshot logs, by:{dt.system.bucket}
+**Notes:**
+- With `by:{dt.system.bucket, data_type}`, `relative_count` is the share of records in that bucket where the field has that exact type (e.g. `content` / `default_logs` / `string` / `97.5`).
+- Does not scan raw data, so it produces no query consumption.
+- Requires `read` access to at least one bucket of the data object; output is filtered to permitted buckets.
 
-```
-
-##### Example 3: List fields with data type breakdown
-
-The following example splits results by bucket and data type. `relative_count` informs you what percentage of records in that specific bucket match the field with that exact data type. For example, a result row with `field`: `"content"`, `dt.system.bucket`: `"default_logs"`, `data_type`: `"string"`, and `relative_count`: `97.5` means that 97.5% of records in the `default_logs` bucket have a `content` field with a value of type `string`.
-
-```
-fieldsSnapshot logs, by:{dt.system.bucket, data_type}
-
-```
-
-##### Example 4: Find sparsely populated fields
-
-The following example identifies fields that are present in fewer than 10% of log records.
-
-```
+```dql
 fieldsSnapshot logs, by:{dt.system.bucket}
 | filter relative_count < 10
 | sort relative_count asc
-
 ```
-
-The `fieldsSnapshot` command doesn't scan raw data, which means that it doesn't produce any consumption.
-
-You must have at least `read` access to one bucket within the selected data object. The output is automatically filtered to include only data from buckets you have permission to.
 
 ## load
 
-Loads data from the specified resource. The `load` command is used with [lookup data](/platform/grail/lookup-data).
+Loads data from a tabular resource file, typically lookup data stored in Grail.
 
-#### Syntax
-
-`load tabularFile [, offset]`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| tabularFile |  | string |  | The name of the tabular file to load. |  |  |
-| offset |  | long |  | The number of skipped records. |  |  |
-
-#### Basic examples
-
-##### Example 1: Query lookup data
-
-The following example shows how to query the content of a tabular file storing lookup data.
-
+**Syntax**
 ```
+load tabularFile [, offset]
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| tabularFile | string | yes | – | Path of the tabular file, e.g. `"/lookups/pricelist"`. |
+| offset | long | optional | not documented | Number of records to skip. |
+
+**Notes:**
+- User-uploaded lookup files must live under `/lookups` (e.g. `/lookups/my_team/allow_list`). Paths: only `a-zA-Z0-9`, `-`, `_`, `.`, `/`; start with `/`; end with an alphanumeric; at least two `/`; at least one alphanumeric between consecutive `/`.
+- The `/dt/` prefix is reserved for read-only files provisioned by Dynatrace (e.g. `/dt/platform/metrics.metadata`, see [metric metadata](../commands/metric-commands.md#retrieving-metrics-metadata)); you can `load` them but not modify them.
+- Reading requires the `storage:files:read` permission (can be restricted by path prefix).
+- Lookup storage limits: 10,000 files per environment, 100 MB per file, 128 fields per file.
+- Combine with [`lookup`](../commands/correlation-and-join-commands.md#lookup) or [`join`](../commands/correlation-and-join-commands.md#join) to enrich records.
+
+```dql
 load "/lookups/pricelist"
-
 ```
-
-##### Example 2: Join lookup data
-
-In the following example, lookup data is joined to bizevents records.
-
-```
+```dql
 fetch bizevents
-| lookup [ load "/lookups/pricelist" ],​
-    sourceField: product.id,​
+| lookup [ load "/lookups/pricelist" ],
+    sourceField: product.id,
     lookupField: product.id
-
 ```
+
+## Common mistakes
+
+- `fetch logs, samplingRatio: 50` -> only `1, 10, 100, 1000, 10000, 100000` (logs/spans) or up to `10000` (`user.sessions`/`user.events`) are allowed.
+- `fetch bizevents, samplingRatio: 100` -> sampling is documented only for `logs`, `spans`, `user.sessions`, `user.events`.
+- Counting on sampled data without scaling -> multiply by `takeAny(dt.system.sampling_ratio)`; do not use sampling to find rare events.
+- Expecting `dt.system.sampling_ratio` in the default output -> it is hidden; select it with `fields`.
+- Unbounded `fetch logs` over long ranges -> add `bucket:` and a tight `from:`/`timeframe:`; raise `scanLimitGBytes` (or `-1`) only deliberately.
+- Assuming `fetch` returns all matching records -> the default result is 1000 records unless you add `limit`.
+- `fetch metrics` / `fetch` for metric values -> use [`timeseries`](../commands/metric-commands.md#timeseries).
+- `fieldsSnapshot bizevents` -> only `logs`, `spans`, `metrics`, `smartscape.nodes` are supported; use `describe` for others.
+- Relying on `describe` to list every field -> it lists only the on-read schema; dynamic fields are not included.
+- `load "lookups/pricelist"` or `load "/pricelist"` -> paths start with `/` and uploaded lookups live under `/lookups/`.
+- `data` with neither records nor `json:` -> one of them is required.

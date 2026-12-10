@@ -1,133 +1,89 @@
-> Source: [https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/ordering-commands](https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/ordering-commands)
-
 # DQL ordering commands
+
+Use this file when capping the number of result records (`limit`) or ordering records (`sort`), including how mixed data types and nulls sort.
 
 ## limit
 
 Limits the number of returned records.
 
-If you do not specify the limit, the query renders 1000 results (this limit, by default, is appended as the last line of the query).
-
-You can increase or decrease the limit depending on your needs. Changing the limit has an impact on your DDU consumption and query execution time.
-
-#### Syntax
-
-`limit numberOfQueryRecords`
-
-#### Basic example
-
-##### Example: Query three records
-
-The following query uses the `limit` command to limit the result to three records.
-
+**Syntax**
 ```
-data record(a = 2),
-     record(a = 3),
-     record(a = 7),
-     record(a = 7),
-     record(a = 1)
+limit numberOfQueryRecords
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| numberOfQueryRecords | number | yes | – | Maximum number of records to return. |
+
+**Notes:**
+- If a query has no `limit`, 1000 results are returned by default (a `limit` is appended as the last line of the query).
+- Raising or lowering the limit affects query consumption and execution time.
+- `limit` is one of the commands allowed between `fetch` and [`search`](../commands/filtering-commands.md#search).
+
+```dql
+data record(a = 2), record(a = 3), record(a = 7), record(a = 7), record(a = 1)
 | limit 3
-
+// -> 2, 3, 7
 ```
-
-Query result:a`2``3``7`
-
-#### Practical example
-
-##### Example: Query up to five logs
-
-The following query uses the [fetch](/platform/grail/dynatrace-query-language/commands/data-source-commands#fetch) command to load data from `logs`.
-Up to one thousand log records are returned by default, but the `limit` command limits the result to five records.
-
-```
+```dql
 fetch logs
 | limit 5
-
 ```
 
 ## sort
 
-Sorts the records. When using the `sort` command, the default sorting order is ascending. You can control the order in which your records are displayed by adding `asc` for ascending and `desc` for descending. Sorting is case-sensitive, which means that inputs beginning with capital letters (for example, `K`) are listed before those beginning with lowercase (for example, `d`).
+Sorts records by one or more fields. Default order is ascending; add `asc` or `desc` per field.
 
-#### Syntax
-
-`sort fieldname [asc | desc][, ...]`
-
-#### Basic examples
-
-##### Example 1: Sort result by one field
-
-The following query uses the `sort` command to sort the result by field `a`.
-
+**Syntax**
 ```
-data record(a = 2),
-     record(a = 3),
-     record(a = 7),
-     record(a = 7),
-     record(a = 1)
-| sort a
-
+sort fieldname [asc | desc][, ...]
 ```
 
-Query result:a`1``2``3``7``7`
+**Notes:**
+- String sorting is case-sensitive: uppercase initials sort before lowercase (`K` before `d`).
+- Multiple keys: later keys break ties of earlier ones.
+- In the documented ascending example, a record without the field (`null`) sorts last; null placement under `desc` is not documented.
+- Heterogeneous fields: records are ordered first by data type, ascending: `boolean`, `long` and `double` (treated as equal), `binary`, `string`, `timestamp`, `duration`, `timeframe`, `uid`, `smartscape_id`, `ip`, `array`, `record`. Equal numeric values of type `long` and `double` keep their input order.
+- Limit: combined size of all grouping/sorting keys is 128 kB (131,072 bytes) per record (keys only). Truncate or hash large keys, e.g. `substring(content, 0, 100)`.
 
-##### Example 2: Sort result by multiple fields
-
-The following query uses the `sort` command to sort the result by field `a` descending and field `b` ascending.
-
-```
-data record(a = 2),
-     record(a = 3),
-     record(a = 7, b = 2),
-     record(a = 7, b = 1),
-     record(a = 1)
+```dql
+data record(a = 2), record(a = 3), record(a = 7, b = 2), record(a = 7, b = 1), record(a = 1)
 | sort a desc, b asc
-
 ```
 
-Query result:ab`7``1``7``2``3`*null*`2`*null*`1`*null*
+| a | b |
+|---|---|
+| `7` | `1` |
+| `7` | `2` |
+| `3` | null |
+| `2` | null |
+| `1` | null |
 
-#### Practical example
-
-##### Example: Sort business events by two fields
-
-The following query uses the [fetch](/platform/grail/dynatrace-query-language/commands/data-source-commands#fetch) command to query business events. The `sort` command sorts the records by `timestamp` descending. If there are records with the same timestamp, they are sorted by `event.type` ascending.
-
-```
+```dql
 fetch bizevents
 | sort timestamp desc, event.type asc
-
 ```
 
-#### Sorting heterogeneous data
+Heterogeneous data (abridged result, ascending):
 
-Sorting by fields with heterogeneous data sorts the records primarily based on the data type of the field in each record in the following ascending order: `boolean`, `long` and `double`, `binary`, `string`, `timestamp`, `duration`, `timeframe`, `uid`, `ip`, `array`, `record`. `Long` and `double` are considered equivalent in the sorting by data type. This also means that for equal numeric (`long` or `double`) values the order of the records in the input is preserved in the output of the `sort` command.
-
-##### Example: Sort results by one field containing heterogeneous data
-
-The following query sorts the records by field `a`, where the field can be of different [data types](/platform/grail/dynatrace-query-language/data-types).
-
-```
-data record(a = "6"),
-     record(a = 7.0),
-     record(a = 7),
-     record(a = 0),
-     record(a = 0.0),
-     record(a = ip("1.1.1.1")),
-     record(a = record(b = 1)),
-     record(a = array(0, 1, 2)),
-     record(a = now()),
-     record(a = array()),
-     record(),
-     record(a = toUid(1)),
-     record(a = timeframe(now() - 5m, to: now())),
-     record(a = duration(5, "d")),
-     record(a = decodeBase64ToBinary(encodeBase64("A"))),
-     record(a = true)
+```dql
+data record(a = "6"), record(a = 7.0), record(a = 7), record(a = 0), record(a = 0.0),
+     record(a = ip("1.1.1.1")), record(a = record(b = 1)), record(a = array(0, 1, 2)),
+     record(a = now()), record(a = array()), record(),
+     record(a = toUid(1)), record(a = timeframe(now() - 5m, to: now())),
+     record(a = duration(5, "d")), record(a = decodeBase64ToBinary(encodeBase64("A"))),
+     record(a = true), record(a = smartscapeId("HOST", 123))
 | sort a asc
 | fieldsAdd type(a)
-
+// -> true (boolean), 0 (long), 0 (double), 7 (double), 7 (long), QQ== (binary), "6" (string),
+//    timestamp, duration, timeframe, uid, smartscape_id, ip, [ ] (array), [0,1,2] (array),
+//    {b:1} (record), null
 ```
 
-Query result:atype(a)`true``boolean``0``long``0``double``7``double``7``long``QQ==``binary``6``string``2024-02-22T09:55:18.354Z``timestamp``5 d``duration`**start**: `2024-02-22T09:50:18.354Z`
-**end**: `2024-02-22T09:55:18.354Z``timeframe``0000000000000001``uid``1.1.1.1``ip``[ ]``array``[0, 1, 2]``array`**b**: `1``record`*null**null*
+## Common mistakes
+
+- Expecting all records without `limit` -> the default result is 1000 records; set `limit` explicitly when you need more or fewer.
+- `limit 10` for "top 10" without sorting -> `sort x desc | limit 10`.
+- Expecting case-insensitive alphabetical order -> sorting is case-sensitive; add a computed field (e.g. `fieldsAdd k = lower(name)`) and sort on it.
+- Sorting a field with mixed types expecting numeric order of `"10"` vs `9` -> strings sort after all numbers; convert types first.
+- Sorting by huge values (e.g. full `content`) -> 128 kB key limit; sort on a truncated or hashed value.

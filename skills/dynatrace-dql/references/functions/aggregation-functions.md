@@ -1,1157 +1,596 @@
-> Source: [https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/functions/aggregation-functions](https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/functions/aggregation-functions)
-
 # Aggregation functions
 
-Aggregation functions compute results from a list of records.
-
-You can use the aggregation functions listed on this page with the [summarize](/platform/grail/dynatrace-query-language/commands/aggregation-commands#summarize) command. See the description of the [timeseries](/platform/grail/dynatrace-query-language/commands/metric-commands#timeseries) command and the [makeTimeseries](/platform/grail/dynatrace-query-language/commands/aggregation-commands#makeTimeseries) command for the aggregation functions available to use with those commands.
-
-### Aggregation functions in/out table for homogeneous data types
-
-The below table explains the results of combining homogeneous data types in the aggregation function, for example the `avg()` function for two numeric expressions.
-
-In/out
-
-**Numeric**
-
-**Numeric**
-
-**Numeric**
-
-**Calculables**
-
-**Calculables**
-
-**Clear ordering**
-
-**Clear ordering**
-
-**Ambiguous ordering**
-
-**Ambiguous ordering**
-
-**Ambiguous ordering**
-
-double
-
-long
-
-double & long
-
-duration
-
-timestamp
-
-boolean
-
-string
-
-timeframe
-
-record
-
-array
-
-**count()**
-
-long
-
-long
-
-long
-
-long
-
-long
-
-long
-
-long
-
-long
-
-long
-
-long (number of arrays)
-
-**countif()**
-
-long
-
-long
-
-long
-
-long
-
-long
-
-long
-
-long
-
-long
-
-long
-
-long (number of arrays)
-
-**sum()**
-
-double
-
-double
-
-double
-
-duration
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-**avg()**
-
-double
-
-double
-
-double
-
-duration
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-**correlation()**
-
-double
-
-double
-
-double
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-**stddev**
-
-double
-
-double
-
-double
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-**variance()**
-
-double
-
-double
-
-double
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-`null`
-
-**last()**
-
-same as input
-
-same as input
-
-same as input
-
-same as input
-
-same as input
-
-same as input
-
-same as input
-
-same as input
-
-same as input
-
-same as input
-
-**first()**
-
-same as input
-
-same as input
-
-same as input
-
-same as input
-
-same as input
-
-same as input
-
-same as input
-
-same as input
-
-same as input
-
-same as input
-
-General rules:
-
-- If you mix two data types, the result is `null`, unless you mix data for which combinations are allowed, such as `long` and `double`.
-
-- You will also get the `null` result for operations not covered by a given function, for example the `sum()` of two `boolean` expressions.
-
-Function-specific rules:
-
-- The [`sum function`](/platform/grail/dynatrace-query-language/functions/aggregation-functions#sum) allows numeric expressions and duration expressions. If you mix types, the result is `null`.
-
-- The sum of two numeric expressions results in a `double` data type (for example, `double + double`, `double + long`, `long + long`).
-
-- The sum of two duration expressions results in a `duration` data type.
-
-- The sum of a numeric expression and a duration expression is `null`.
-
-- The [`avg function`](/platform/grail/dynatrace-query-language/functions/aggregation-functions#avg) allows numeric expressions and duration expressions. If you mix types, the result is `null`.
-
-- The average of two numeric expressions results in a `double` data type (for example, `double + double`, `double + long`, `long + long`).
-
-- The average of two duration expressions results in a `duration` data type.
-
-- The average of a numeric expression and a duration expression is `null`.
-
-- The [`min`](/platform/grail/dynatrace-query-language/functions/aggregation-functions#min) and [`max`](/platform/grail/dynatrace-query-language/functions/aggregation-functions#max) functions allow numeric expressions, duration expressions, timestamp expressions, string expressions, and boolean expressions.
-
-- The minimum/maximum of numerical expressions results in a double data type, apart from min/max of long expressions that results in a long data type.
-
-- The minimum/maximum of any mixed types (other than double + long) is `null`.
-
-- For strings, lexicographic ordering is used.
-
-- For the boolean expressions, false < true.
-
-- The [`takeFirst`](/platform/grail/dynatrace-query-language/functions/aggregation-functions#takeFirst) and the [`takeLast`](/platform/grail/dynatrace-query-language/functions/aggregation-functions#takeLast) functions allow expressions of all types.
-
-- The first function selects the first non-null value (and the data type retrieved is the one of that value) within the existing order.
-
-- The last function selects the last non-null value (and the data type retrieved is the one of that value) within the existing order.
+Use this file when writing the aggregation expressions inside [`summarize`](../commands/aggregation-commands.md#summarize), [`makeTimeseries`](../commands/aggregation-commands.md#maketimeseries) or [`timeseries`](../commands/metric-commands.md#timeseries): what each function accepts, what it returns, and how it treats nulls and mixed types.
+
+## Contents
+
+- [Where each function can be used](#where-each-function-can-be-used)
+- [Input/output types for homogeneous data](#inputoutput-types-for-homogeneous-data)
+- [Choosing between similar functions](#choosing-between-similar-functions)
+- [avg](#avg) · [collectArray](#collectarray) · [collectDistinct](#collectdistinct) · [correlation](#correlation) · [count](#count)
+- [countDistinct](#countdistinct) · [countDistinctApprox](#countdistinctapprox) · [countDistinctExact](#countdistinctexact) · [countIf](#countif)
+- [max](#max) · [median](#median) · [min](#min) · [percentile](#percentile) · [percentiles](#percentiles) · [percentileFromSamples](#percentilefromsamples) · [percentRank](#percentrank)
+- [stddev](#stddev) · [sum](#sum) · [takeAny](#takeany) · [takeFirst](#takefirst) · [takeLast](#takelast) · [takeMax](#takemax) · [takeMin](#takemin) · [variance](#variance)
+- [Common mistakes](#common-mistakes)
+
+## Where each function can be used
+
+Every function on this page works in `summarize`. `makeTimeseries` and `timeseries` accept only a subset, with extra parameters (`default`, `rate`, and for `timeseries` also `filter`, `rollup`, `scalar`); see the command files for those signatures.
+
+| Function | `summarize` | `makeTimeseries` | `timeseries` (metrics) |
+|---|---|---|---|
+| `sum`, `avg`, `min`, `max` | yes | yes | yes |
+| `count` | yes (`count()`) | yes (`count([default] [, rate])`) | yes (`count(metric.key ...)`: number of distinct metric series per slot) |
+| `countIf` | yes | yes | no |
+| `median` | yes | yes | no |
+| `percentile` | yes | yes | yes (histogram metrics; gauge/count need `rollup`) |
+| `percentRank` | yes | yes | yes (histogram metrics; gauge/count need `rollup`) |
+| `percentileFromSamples` | yes | yes | no |
+| `countDistinctExact` | yes | yes | no |
+| `countDistinctApprox` | yes | yes | no |
+| `countDistinct` | yes (alias of `countDistinctApprox`) | not listed | Preview; for `cardinality`-type metrics |
+| `percentiles`, `collectArray`, `collectDistinct`, `correlation`, `stddev`, `variance`, `takeAny`, `takeFirst`, `takeLast`, `takeMax`, `takeMin` | yes | not listed | not listed |
+
+`start()` and `end()` are also available in `makeTimeseries`/`timeseries`, but only alongside another aggregation. In `summarize`, only `min`, `max`, `sum` and `avg` accept an iterative expression (e.g. `sum(series[])`) to combine timeseries arrays element-wise.
+
+## Input/output types for homogeneous data
+
+Result type when all aggregated values share one type (double & long counts as compatible). Column groups as documented: Numeric (double, long, double & long), Calculables (duration, timestamp), Clear ordering (boolean, string, array), Ambiguous ordering (timeframe, smartscapeId, record).
+
+| In -> out | double | long | double & long | duration | timestamp | boolean | string | timeframe | smartscapeId | record | array |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `count()` / `countIf()` | long | long | long | long | long | long | long | long | long | long | long (number of arrays) |
+| `sum()` / `avg()` | double | double | double | duration | null | null | null | null | null | null | null |
+| `correlation()` / `stddev()` / `variance()` | double | double | double | null | null | null | null | null | null | null | null |
+| `first()` / `last()` (takeFirst/takeLast) | same as input | same | same | same | same | same | same | same | same | same | same |
+
+Rules:
+
+- Mixing two types yields `null`, except allowed combinations such as `long` + `double`.
+- An operation the function does not cover also yields `null` (e.g. `sum()` of booleans).
+- `sum`/`avg`: numeric inputs -> `double` (even `long` + `long`); durations -> `duration`; numeric mixed with duration -> `null`.
+- `min`/`max`: accept numeric, duration, timestamp, string and boolean. All-`long` input -> `long`; other numeric -> `double`; any other mix -> `null`. Strings compare lexicographically; `false < true`.
+- `takeFirst`/`takeLast`: accept every type; return the first/last non-null value in the current order, with that value's own type.
+- `takeMin`/`takeMax`/`takeAny`: accept every type, including non-homogeneous data (see entries).
+
+## Choosing between similar functions
+
+| Need | Use | Why |
+|---|---|---|
+| Distinct count on large/high-cardinality data | `countDistinctApprox` (= `countDistinct`) | Sketch-based (UltraLogLog), bounded memory; tunable `precision` |
+| Exact distinct count, moderate cardinality | `countDistinctExact` | Exact, but warns at 100k distinct values and the query fails above 1M |
+| One percentile of raw values | `percentile(expr, p)` | Single value; optional `weight` |
+| Several percentiles in one pass | `percentiles(expr, p1, p2, ...)` | Returns an `array` |
+| 50th percentile | `median(expr)` | Shorthand for `percentile(expr, 50)` |
+| Percentile from pre-sampled arrays (e.g. `aggregation.duration_samples` on spans) | `percentileFromSamples(arr, p, originalCount: n)` | Input is an array of samples; `originalCount` restores the true population size |
+| Fraction of values below X | `percentRank(expr, X)` | Inverse of `percentile`, returns 0.0-1.0 |
+| Min/max of one homogeneous type | `min` / `max` | Typed result; `null` on mixed types |
+| Min/max across mixed types | `takeMin` / `takeMax` | Works on non-homogeneous data |
+| First/last non-null value by order | `takeFirst` / `takeLast` | Order-dependent: `sort` first |
+| Any representative non-null value | `takeAny` | No ordering guarantee, cheapest intent |
+| All values / distinct values as array | `collectArray` / `collectDistinct` | Max 131072 elements; `expand` flattens arrays |
 
 ## avg
 
-Calculates the average value of a field for a list of records.
+Average of an expression over the records.
 
-#### Syntax
-
-`avg(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | double, long, duration, iterative expression |  | The expression whose average is to be calculated. |  |  |
-
-#### Returns
-
-The data type of the returned value can be `double` or `duration`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 2),
-     record(a = 3),
-     record(a = 7),
-     record(a = 7),
-     record(a = 1)
-| summarize avg(a)
-
+avg(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | double, long, duration, iterative expression | yes | | Values to average |
 
-| avg(a) |  | `4` |
-| --- | --- | --- |
+**Returns:** `double` or `duration`. Numeric mixed with duration -> `null`.
+
+```dql
+data record(a = 2), record(a = 3), record(a = 7), record(a = 7), record(a = 1)
+| summarize avg(a)   // -> 4
+```
 
 ## collectArray
 
-Collects the values of the provided field into an array. The original order of elements is not guaranteed.
+Collects the expression's values into an array. Element order is not guaranteed.
 
-#### Syntax
-
-`collectArray(expression [, expand] [, maxLength])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | array, boolean, double, duration, ip, long, record, string, timeframe, timestamp |  | The expression whose values are to be collected into an array. |  |  |
-| expand |  | boolean |  | The boolean expression that indicates whether the output should be a flat array. |  |  |
-| maxLength |  | long |  | The maximum length of the resulting array. Must be between `1` and `131072`. The default value is `131072`. |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 2),
-     record(a = 3),
-     record(a = 7),
-     record(a = 7),
-     record(a = 1)
-| summarize collectArray(a),
-            collectArray(a, maxLength: 3)
-
+collectArray(expression [, expand] [, maxLength])
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | array, boolean, double, duration, ip, long, record, string, timeframe, timestamp | yes | | Values to collect |
+| expand | boolean | no | not documented (example shows `false` keeps nesting) | `true` flattens array values into one flat array |
+| maxLength | long | no | `131072` | Max result length, `1`-`131072` |
 
-| collectArray(a) |  | collectArray(a, maxLength:3) |  | `[2, 3, 7, 7, 1]` |  | `[2, 3, 7]` |
-| --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `array`.
 
-##### Example 2
-
-```
-data record(a = 2),
-     record(a = array(3, 7)),
-     record(a = array(7)),
-     record(a = array(array(1)))
-| summarize collectArray(a, expand: false),
-            collectArray(a, expand: true)
-
+```dql
+data record(a = 2), record(a = array(3, 7)), record(a = array(7)), record(a = array(array(1)))
+| summarize collectArray(a, expand: false),   // -> [2, [3, 7], [7], [[1]]]
+            collectArray(a, expand: true)     // -> [2, 3, 7, 7, 1]
 ```
 
-Query result:
-
-| collectArray(a, expand:FALSE) |  | collectArray(a, expand:TRUE) |  | `[2, [3, 7], [7], [[1]]]` |  | `[2, 3, 7, 7, 1]` |
-| --- | --- | --- | --- | --- | --- | --- |
+With `maxLength: 3` on values 2,3,7,7,1 the result was `[2, 3, 7]`.
 
 ## collectDistinct
 
-Collects distinct values of the provided field into an array. The original order of elements is not guaranteed.
+Like `collectArray`, but keeps only distinct values. Element order is not guaranteed.
 
-#### Syntax
-
-`collectDistinct(expression [, expand] [, maxLength])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | array, boolean, double, duration, ip, long, record, string, timeframe, timestamp |  | The expression whose distinct values are to be collected. |  |  |
-| expand |  | boolean |  | The boolean expression that indicates whether the output should be a flat array. |  |  |
-| maxLength |  | long |  | The maximum length of the resulting array. Must be between `1` and `131072`. The default value is `131072`. |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 2),
-     record(a = 3),
-     record(a = 7),
-     record(a = 7),
-     record(a = 1)
-| summarize collectDistinct(a),
-            collectDistinct(a, maxLength: 3)
-
+collectDistinct(expression [, expand] [, maxLength])
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | array, boolean, double, duration, ip, long, record, string, timeframe, timestamp | yes | | Values to collect |
+| expand | boolean | no | not documented | `true` flattens arrays before deduplication |
+| maxLength | long | no | `131072` | Max result length, `1`-`131072` |
 
-| collectDistinct(a) |  | collectDistinct(a, maxLength:3) |  | `[2, 3, 7, 1]` |  | `[2, 3, 7]` |
-| --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `array`.
 
-##### Example 2
-
+```dql
+data record(a = 2), record(a = array(3, 7)), record(a = array(7)), record(a = array(array(1)))
+| summarize collectDistinct(a, expand: false),  // -> [2, [3, 7], [7], [[1]]]
+            collectDistinct(a, expand: true)    // -> [2, 3, 7, 1]
 ```
-data record(a = 2),
-     record(a = array(3, 7)),
-     record(a = array(7)),
-     record(a = array(array(1)))
-| summarize collectDistinct(a, expand: false),
-            collectDistinct(a, expand: true)
-
-```
-
-Query result:
-
-| collectDistinct(a, expand:FALSE) |  | collectDistinct(a, expand:TRUE) |  | `[2, [3, 7], [7], [[1]]]` |  | `[2, 3, 7, 1]` |
-| --- | --- | --- | --- | --- | --- | --- |
 
 ## correlation
 
-Calculates the Pearson correlation of two numeric fields for a list of records. If one of the fields has a constant value, the covariance of both fields used for correlation is zero. In this case, the correlation coefficient causes a division by zero, yielding `null` for the correlation.
+Pearson correlation coefficient of two numeric expressions.
 
-#### Syntax
-
-`correlation(expression1, expression2)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression1 |  | double, long |  | The first numeric expression to be used in calculating the correlation. |  |  |
-| expression2 |  | double, long |  | The second numeric expression to be used in calculating the correlation. |  |  |
-
-#### Returns
-
-The data type of the returned value is `double`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 2, b = 14.55),
-     record(a = 3, b = -6.13),
-     record(a = 7, b = -77.2),
-     record(a = 7, b = 99.99),
-     record(a = 1, b = -6.13)
-| summarize correlation(a, b)
-
+correlation(expression1, expression2)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression1 | double, long | yes | | First series |
+| expression2 | double, long | yes | | Second series |
 
-| correlation(a, b) |  | `0.0888` |
-| --- | --- | --- |
+**Returns:** `double`. If either input is constant, the covariance is zero, the coefficient divides by zero, and the result is `null`.
+
+```dql
+data record(a = 2, b = 14.55), record(a = 3, b = -6.13), record(a = 7, b = -77.2),
+     record(a = 7, b = 99.99), record(a = 1, b = -6.13)
+| summarize correlation(a, b)   // -> 0.0888
+```
 
 ## count
 
-Counts the total number of records.
+Number of records.
 
-#### Syntax
-
-`count()`
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 2),
-     record(a = 3),
-     record(a = 7),
-     record(a = 7),
-     record(a = 1)
-| summarize count()
-
+count()
 ```
 
-Query result:
+**Returns:** `long`.
 
-| count() |  | `5` |
-| --- | --- | --- |
+```dql
+data record(a = 2), record(a = 3), record(a = 7), record(a = 7), record(a = 1)
+| summarize count()   // -> 5
+```
 
 ## countDistinct
 
-This function is an alias for the `countDistinctApprox` function. For more information, see [`countDistinctApprox`.](/platform/grail/dynatrace-query-language/functions/aggregation-functions#countDistinctApprox)
+Alias for [`countDistinctApprox`](#countdistinctapprox) (same parameters and behavior).
+
+**Syntax**
+```
+countDistinct(expression [, precision])
+```
+
+**Note:** in [`timeseries`](../commands/metric-commands.md#timeseries), `countDistinct(metric.key ...)` is a Preview aggregation for `cardinality`-type metrics.
 
 ## countDistinctApprox
 
-Calculates the cardinality of unique values of a field for a list of records based on a stochastic estimation. The stochastic estimation relies on the UltraLogLog (ULL) algorithm, which is characterized by a guaranteed error rate as defined by the [ULL algorithm.](https://arxiv.org/abs/2308.16862) The UltraLogLog (ULL) sketch is a variant of HyperLogLog and is used for approximate distinct counts. Compared to the HyperLogLog sketch, the UltraLogLog sketch requires less space to achieve the same estimation error.
+Estimates the number of distinct values using the UltraLogLog (ULL) sketch, a HyperLogLog variant that needs less memory for the same error.
 
-The precision parameter affects the relative standard error of the final estimation. The formula for getting the standard relative errors is `0.782/((2^precision)^(1/2))`. Note that, this is the standard error (expected or average error), this means that the estimation error can be greater than the calculated one.
-
-#### Syntax
-
-`countDistinctApprox(expression [, precision])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | any |  | The field or expression whose unique values are to be counted. |  |  |
-| precision |  | long |  | Parameter that sets the precision level of the estimation. |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 2),
-     record(a = 3),
-     record(a = 7),
-     record(a = 7),
-     record(a = 1)
-| summarize countDistinctApprox(a),
-            countDistinctApprox(a, precision: 4)
-
+countDistinctApprox(expression [, precision])
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | any | yes | | Values whose distinct count is estimated |
+| precision | long | no | `14` (range `3`-`16`, as documented for `makeTimeseries`) | Estimation precision |
 
-| countDistinctApprox(a) |  | countDistinctApprox(a, precision:4) |  | `4` |  | `3` |
-| --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `long`.
+
+**Notes:**
+- Standard relative error = `0.782/((2^precision)^(1/2))`, e.g. ~0.61% at precision 14, ~19.6% at precision 4. This is an expected/average error; individual estimates can deviate more.
+- Low precision visibly distorts small counts (example below).
+
+```dql
+data record(a = 2), record(a = 3), record(a = 7), record(a = 7), record(a = 1)
+| summarize countDistinctApprox(a),                 // -> 4
+            countDistinctApprox(a, precision: 4)    // -> 3
+```
 
 ## countDistinctExact
 
-Calculates the cardinality of unique values of a field for a list of records.
+Exact number of distinct values.
 
-This function counts up to 1M distinct values and if exceeded the query will fail. The function issues a warning once it reaches 100k distinct values.
-
-#### Syntax
-
-`countDistinctExact(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | any |  | The expression whose distinct values are to be counted. |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 2),
-     record(a = 3),
-     record(a = 7),
-     record(a = 7),
-     record(a = 1)
-| summarize countDistinctExact(a)
-
+countDistinctExact(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | any | yes | | Values to count distinctly |
 
-| countDistinctExact(a) |  | `4` |
-| --- | --- | --- |
+**Returns:** `long`.
+
+**Notes:**
+- Emits a warning at 100k distinct values; the query fails above 1M distinct values. Use `countDistinctApprox` for unbounded cardinality.
+
+```dql
+data record(a = 2), record(a = 3), record(a = 7), record(a = 7), record(a = 1)
+| summarize countDistinctExact(a)   // -> 4
+```
 
 ## countIf
 
-Counts the number of records that match the condition.
+Number of records for which a condition is true.
 
-#### Syntax
-
-`countIf(condition)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| condition |  | boolean |  | The expression that determines which records to count. |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 2),
-     record(a = 3),
-     record(a = 7),
-     record(a = 7),
-     record(a = 1)
-| summarize countIf(a > 2)
-
+countIf(condition)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| condition | boolean | yes | | Records to count |
 
-| countIf(a > 2) |  | `3` |
-| --- | --- | --- |
+**Returns:** `long`.
+
+```dql
+data record(a = 2), record(a = 3), record(a = 7), record(a = 7), record(a = 1)
+| summarize countIf(a > 2)   // -> 3
+```
 
 ## max
 
-Calculates the maximum value of a field for a list of records.
+Maximum of an expression.
 
-#### Syntax
-
-`max(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | double, long, duration, timestamp, string, boolean, iterative expression |  | The expression whose maximum value is to be calculated. |  |  |
-
-#### Returns
-
-The data type of the returned value can be `double`, `long`, `timestamp`, `duration`, `string` or `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 2),
-     record(a = 3),
-     record(a = 7),
-     record(a = 7),
-     record(a = 1)
-| summarize max(a)
-
+max(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | double, long, duration, timestamp, string, boolean, iterative expression | yes | | Values to compare |
 
-| max(a) |  | `7` |
-| --- | --- | --- |
+**Returns:** `double`, `long`, `timestamp`, `duration`, `string` or `boolean`. `long` only when all inputs are `long`. Mixed types (other than double + long) -> `null`.
+
+```dql
+data record(a = 2), record(a = 3), record(a = 7), record(a = 7), record(a = 1)
+| summarize max(a)   // -> 7
+```
 
 ## median
 
-Calculates the median of an expression (short for `percentile(expression, 50)`). Quantile calculations use an exponential histogram representation suitable for large data sets with high dynamic ranges, producing small relative errors. Results might differ slightly from those obtained through less calculation-efficient methods.
+Median; shorthand for `percentile(expression, 50)`. Uses an exponential-histogram approximation (small relative error; may differ slightly from exact methods).
 
-#### Syntax
-
-`median(expression [, weight])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | double, long, duration, timestamp, boolean |  | The expression whose median value is to be calculated. |  |  |
-| weight |  | double, long |  | The weight of the corresponding expression. The minimum value is: `0`. The default value is: `1`. |  |  |
-
-#### Returns
-
-The data type of the returned value can be `boolean`, `double`, `duration` or `timestamp`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-fetch bizevents | filter event.category == "/broker-service/v1/trade/buy" | summarize median(amount)
+median(expression [, weight])
+```
 
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | double, long, duration, timestamp, boolean | yes | | Values |
+| weight | double, long | no | `1` | Weight of each value; minimum `0` |
+
+**Returns:** `boolean`, `double`, `duration` or `timestamp`.
+
+```dql
+fetch bizevents
+| filter event.category == "/broker-service/v1/trade/buy"
+| summarize median(amount)
 ```
 
 ## min
 
-Calculates the minimum value of a field for a list of records.
+Minimum of an expression.
 
-#### Syntax
-
-`min(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | double, long, duration, string, timestamp, boolean, iterative expression |  | The expression whose minimum value is to be calculated. |  |  |
-
-#### Returns
-
-The data type of the returned value can be `double`, `long`, `timestamp`, `duration`, `string` or `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 2),
-     record(a = 3),
-     record(a = 7),
-     record(a = 7),
-     record(a = 1)
-| summarize min(a)
-
+min(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | double, long, duration, string, timestamp, boolean, iterative expression | yes | | Values to compare |
 
-| min(a) |  | `1` |
-| --- | --- | --- |
+**Returns:** `double`, `long`, `timestamp`, `duration`, `string` or `boolean`. Same typing and mixed-type rules as `max`.
+
+```dql
+data record(a = 2), record(a = 3), record(a = 7), record(a = 7), record(a = 1)
+| summarize min(a)   // -> 1
+```
 
 ## percentile
 
-Calculates a given percentile of an expression. Quantile calculations use an exponential histogram representation suitable for large data sets with high dynamic ranges, producing small relative errors. Results might differ slightly from those obtained through less calculation-efficient methods.
+A single percentile of an expression, computed with an exponential-histogram approximation (small relative error).
 
-#### Syntax
-
-`percentile(expression, percentile [, weight])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | double, long, duration, timestamp, boolean |  | The expression from which to compute a percentile. |  |  |
-| percentile |  | double, long |  | The percentile to compute (between 0 and 100). |  |  |
-| weight |  | double, long |  | The weight of the corresponding expression. The minimum value is: `0`. The default value is: `1`. |  |  |
-
-#### Returns
-
-The data type of the returned value can be `double`, `boolean`, `duration` or `timestamp`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-fetch bizevents | filter event.category == "/broker-service/v1/trade/buy" | summarize percentile(amount, 90)
+percentile(expression, percentile [, weight])
+```
 
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | double, long, duration, timestamp, boolean | yes | | Values |
+| percentile | double, long | yes | | `0`-`100` |
+| weight | double, long | no | `1` | Weight of each value; minimum `0` |
+
+**Returns:** `double`, `boolean`, `duration` or `timestamp`.
+
+```dql
+fetch bizevents
+| filter event.category == "/broker-service/v1/trade/buy"
+| summarize percentile(amount, 90)
 ```
 
 ## percentiles
 
-Calculates the given percentiles of an expression. The function is similar to the `percentile` function, but returns an array of values instead of a single one.
+Several percentiles of one expression in one call; like `percentile` but returns an array.
 
-#### Syntax
-
-`percentiles(expression, percentile, … [, weight])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | double, long, duration, timestamp, boolean |  | The expression from which to compute a percentile. |  |  |
-| percentile |  | double, long |  | The percentile to compute (between `0` and `100`). |  |  |
-| weight |  | double, long |  | The weight of the corresponding expression. The minimum value is: `0`. The default value is: `1`. |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-fetch bizevents | filter event.category == "/broker-service/v1/trade/buy" | summarize percentiles(amount, 90, 95, 99)
+percentiles(expression, percentile, … [, weight])
+```
 
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | double, long, duration, timestamp, boolean | yes | | Values |
+| percentile | double, long | yes (one or more) | | Each `0`-`100` |
+| weight | double, long | no | `1` | Weight of each value; minimum `0` |
+
+**Returns:** `array` (one element per requested percentile).
+
+```dql
+fetch bizevents
+| filter event.category == "/broker-service/v1/trade/buy"
+| summarize percentiles(amount, 90, 95, 99)
 ```
 
 ## percentileFromSamples
 
-Calculates a given percentile of an array expression.
+A percentile computed from array-valued sample fields (for example pre-aggregated span samples).
 
-#### Syntax
-
-`percentileFromSamples(expression, percentile [, originalCount])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | array |  | The expression to which the aggregation function should be applied. |  |  |
-| percentile |  | double, long |  | The percentile to compute, between `0` and `100`. |  |  |
-| originalCount |  | double, long |  | The original element count of the given array expression. The minimum value is: `0`. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`, `double`, `timestamp`, or `duration`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+percentileFromSamples(expression, percentile [, originalCount])
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | array | yes | | Sample array |
+| percentile | double, long | yes | | `0`-`100` |
+| originalCount | double, long | no | | Original element count the samples represent; minimum `0` |
+
+**Returns:** `boolean`, `double`, `timestamp` or `duration`.
+
+```dql
 fetch spans
 | filter isNotNull(aggregation.duration_samples) and isNotNull(aggregation.count)
 | summarize p95 = percentileFromSamples(aggregation.duration_samples, 95, originalCount: aggregation.count)
-
 ```
 
 ## percentRank
 
-Calculates the percentile rank for a given value. This aggregation is the inverse of the percentile aggregation, it returns the fraction of values that are below the provided parameter. The calculated value is a number between `0.0` and `1.0`.
+Fraction of values below a given value (inverse of `percentile`), between `0.0` and `1.0`.
 
-#### Syntax
-
-`percentRank(expression, value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | double, long, duration |  | The expression for which to compute a percentile rank. |  |  |
-| value |  | double, long, duration |  | The value for which to retrieve the percentile. |  |  |
-
-#### Returns
-
-The data type of the returned value is `double`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-fetch bizevents | filter event.category == "/broker-service/v1/trade/buy" | summarize percentRank(amount, 5000)
+percentRank(expression, value)
+```
 
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | double, long, duration | yes | | Values |
+| value | double, long, duration | yes | | Threshold to rank |
+
+**Returns:** `double`.
+
+```dql
+fetch bizevents
+| filter event.category == "/broker-service/v1/trade/buy"
+| summarize percentRank(amount, 5000)
 ```
 
 ## stddev
 
-Calculates the standard deviation of a field for a list of records.
+Standard deviation of a numeric expression.
 
-#### Syntax
-
-`stddev(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | double, long |  | The expression whose standard deviation is to be calculated. |  |  |
-
-#### Returns
-
-The data type of the returned value is `double`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 2),
-     record(a = 3),
-     record(a = 7),
-     record(a = 7),
-     record(a = 1)
-| summarize stddev(a)
-
+stddev(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | double, long | yes | | Values |
 
-| stddev(a) |  | `2.5298` |
-| --- | --- | --- |
+**Returns:** `double`. Non-numeric input -> `null`.
+
+```dql
+data record(a = 2), record(a = 3), record(a = 7), record(a = 7), record(a = 1)
+| summarize stddev(a)   // -> 2.5298
+```
 
 ## sum
 
-Calculates the sum of a field for a list of records.
+Sum of an expression.
 
-#### Syntax
-
-`sum(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | double, duration, long |  | The expression that specifies which values are to be added together. |  |  |
-
-#### Returns
-
-The data type of the returned value can be `double` or `duration`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 2),
-     record(a = 3),
-     record(a = 7),
-     record(a = 7),
-     record(a = 1)
-| summarize sum(a)
-
+sum(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | double, duration, long | yes | | Values to add |
 
-| sum(a) |  | `20` |
-| --- | --- | --- |
+**Returns:** `double` (numeric input, including all-`long`) or `duration`. Numeric mixed with duration -> `null`.
+
+**Notes:** the parameter table omits "iterative expression", but the `timeseries` docs state `sum` supports iterative expressions (and the changelog says so).
+
+```dql
+data record(a = 2), record(a = 3), record(a = 7), record(a = 7), record(a = 1)
+| summarize sum(a)   // -> 20
+```
 
 ## takeAny
 
-Returns any non-null value of a field for a list of records.
+Any one non-null value of the expression.
 
-#### Syntax
-
-`takeAny(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | any |  | The expression from which to retrieve any non-null value. |  |  |
-
-#### Returns
-
-The data type of the returned value can be `array`, `binary`, `boolean`, `double`, `duration`, `ip`, `long`, `record`, `string`, `timeframe`, `timestamp` or `uid`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = null),
-     record(a = 3),
-     record(a = 7),
-     record(a = 5),
-     record(a = null)
-| summarize takeAny(a)
-
+takeAny(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | any | yes | | Values |
 
-| takeAny(a) |  | `3` |
-| --- | --- | --- |
+**Returns:** `array`, `binary`, `boolean`, `double`, `duration`, `ip`, `long`, `record`, `string`, `timeframe`, `timestamp` or `uid`. Nulls are skipped.
+
+```dql
+data record(a = null), record(a = 3), record(a = 7), record(a = 5), record(a = null)
+| summarize takeAny(a)   // -> 3 in the documented run; any non-null value is valid
+```
 
 ## takeFirst
 
-Returns the first value of a field for a list of records.
+First non-null value in the current record order.
 
-The order of records may differ each time a query is executed. Since the [summarize](/platform/grail/dynatrace-query-language/commands/aggregation-commands#summarize) command doesn't sort the records, we recommend using the [sort](/platform/grail/dynatrace-query-language/commands/ordering-commands#sort) command before using `summarize takeFirst(expression)` to ensure consistent results.
-
-#### Syntax
-
-`takeFirst(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | any |  | The expression from which the first value is retrieved. |  |  |
-
-#### Returns
-
-The data type of the returned value can be `array`, `binary`, `boolean`, `double`, `duration`, `ip`, `long`, `record`, `string`, `timeframe`, `timestamp` or `uid`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = null),
-     record(a = 3),
-     record(a = 7),
-     record(a = 5),
-     record(a = null)
-| summarize takeFirst(a)
-
+takeFirst(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | any | yes | | Values |
 
-| takeFirst(a) |  | `3` |
-| --- | --- | --- |
+**Returns:** same type list as `takeAny`; the result has the type of the selected value. Nulls are skipped.
+
+**Warning:** record order can change between executions and `summarize` does not sort. Put [`sort`](../commands/ordering-commands.md#sort) before `summarize takeFirst(...)` for deterministic results.
+
+```dql
+data record(a = null), record(a = 3), record(a = 7), record(a = 5), record(a = null)
+| summarize takeFirst(a)   // -> 3
+```
 
 ## takeLast
 
-Returns the last value of a field for a list of records.
+Last non-null value in the current record order.
 
-The order of records may differ each time a query is executed. Since the [summarize](/platform/grail/dynatrace-query-language/commands/aggregation-commands#summarize) command doesn't sort the records, we recommend using the [sort](/platform/grail/dynatrace-query-language/commands/ordering-commands#sort) command before using `summarize takeLast(expression)` to ensure consistent results.
-
-#### Syntax
-
-`takeLast(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | any |  | The expression from which the last value is retrieved. |  |  |
-
-#### Returns
-
-The data type of the returned value can be `array`, `binary`, `boolean`, `double`, `duration`, `ip`, `long`, `record`, `string`, `timeframe`, `timestamp` or `uid`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = null),
-     record(a = 3),
-     record(a = 7),
-     record(a = 5),
-     record(a = null)
-| summarize takeLast(a)
-
+takeLast(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | any | yes | | Values |
 
-| takeLast(a) |  | `5` |
-| --- | --- | --- |
+**Returns:** same type list as `takeAny`; the result has the type of the selected value. Nulls are skipped.
+
+**Warning:** same ordering caveat as `takeFirst`: `sort` before `summarize`.
+
+```dql
+data record(a = null), record(a = 3), record(a = 7), record(a = 5), record(a = null)
+| summarize takeLast(a)   // -> 5
+```
 
 ## takeMax
 
-Retrieves the maximum from a list of records. Renders results for lists with both homogenous and non-homogenous data.
+Maximum value; unlike `max`, works on homogeneous and non-homogeneous (mixed-type) data.
 
-#### Syntax
-
-`takeMax(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | any |  | The expression from which the maximum value is to be extracted. |  |  |
-
-#### Returns
-
-The data type of the returned value can be `array`, `binary`, `boolean`, `double`, `duration`, `ip`, `long`, `record`, `string`, `timeframe`, `timestamp` or `uid`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+takeMax(expression)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | any | yes | | Values |
+
+**Returns:** `array`, `binary`, `boolean`, `double`, `duration`, `ip`, `long`, `record`, `string`, `timeframe`, `timestamp` or `uid`. The cross-type ordering is not documented.
+
+```dql
 data record(a = 2, b = 2),
      record(a = 3, b = array(1, 2, 3)),
      record(a = 7, b = ("2019-08-01T09:30:00.000-0400")),
      record(a = 7, b = "DQL is awesome!"),
      record(a = 1, b = 5m)
-| summarize takeMax(a),
-            max(a),
-            takeMax(b),
-            max(b)
-
+| summarize takeMax(a), max(a), takeMax(b), max(b)
 ```
 
-Query result:
-
-| takeMax(a) |  | max(a) |  | takeMax(b) |  | max(b) |  | `7` |  | `7` |  | `[1, 2, 3]` |  | *null* |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| takeMax(a) | max(a) | takeMax(b) | max(b) |
+|---|---|---|---|
+| `7` | `7` | `[1, 2, 3]` | null |
 
 ## takeMin
 
-Returns the minimum value of a field for a list of records.
+Minimum value; unlike `min`, works on mixed-type data.
 
-#### Syntax
-
-`takeMin(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | any |  | The expression from which the minimum value is to be extracted. |  |  |
-
-#### Returns
-
-The data type of the returned value can be `array`, `binary`, `boolean`, `double`, `duration`, `ip`, `long`, `record`, `string`, `timeframe`, `timestamp` or `uid`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 2, b = 2),
-     record(a = 3, b = array(1, 2, 3)),
-     record(a = 7, b = ("2019-08-01T09:30:00.000-0400")),
-     record(a = 7, b = "DQL is awesome!"),
-     record(a = 1, b = 5m)
-| summarize takeMin(a),
-            min(a),
-            takeMin(b),
-            min(b)
-
+takeMin(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | any | yes | | Values |
 
-| takeMin(a) |  | min(a) |  | takeMin(b) |  | min(b) |  | `1` |  | `1` |  | `2` |  | *null* |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** same type list as `takeMax`.
+
+With the same input as the `takeMax` example: `takeMin(a)` -> `1`, `min(a)` -> `1`, `takeMin(b)` -> `2`, `min(b)` -> `null` (mixed types).
 
 ## variance
 
-Calculates the variance of a field for a list of records.
+Variance of a numeric expression.
 
-#### Syntax
-
-`variance(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | double, long |  | The expression from which to compute variance. |  |  |
-
-#### Returns
-
-The data type of the returned value is `double`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 2),
-     record(a = 3),
-     record(a = 7),
-     record(a = 7),
-     record(a = 1)
-| summarize variance(a)
-
+variance(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | double, long | yes | | Values |
 
-| variance(a) |  | `6.4` |
-| --- | --- | --- |
+**Returns:** `double`. Non-numeric input -> `null`.
+
+```dql
+data record(a = 2), record(a = 3), record(a = 7), record(a = 7), record(a = 1)
+| summarize variance(a)   // -> 6.4
+```
+
+## Common mistakes
+
+- `max(field)` on a field with mixed types (e.g. string and long) -> silently `null`; use `takeMax(field)` or convert first (`max(toDouble(field))`).
+- Expecting `sum` of `long` values to stay `long` -> it returns `double`; wrap with `toLong()` if needed.
+- `sum`/`avg` over mixed numeric and duration values -> `null`; normalize types first.
+- `countDistinctExact` on high-cardinality fields (trace IDs, IPs) -> fails above 1M distinct values; use `countDistinctApprox`/`countDistinct`.
+- `countDistinctApprox(x, precision: 4)` for "speed" -> ~20% standard error; keep the default unless memory matters.
+- `summarize takeFirst(x)` without a preceding `sort` -> nondeterministic; `sort timestamp asc | summarize takeFirst(x)`.
+- Expecting `takeFirst`/`takeLast`/`takeAny` to return `null` when the first/last record is null -> they skip nulls.
+- `percentile(x, 0.95)` for p95 -> the percentile is on a `0`-`100` scale: `percentile(x, 95)`.
+- Calling `percentile` three times for p90/p95/p99 -> `percentiles(x, 90, 95, 99)` returns one array.
+- Using `percentile` on span sample arrays -> use `percentileFromSamples(aggregation.duration_samples, 95, originalCount: aggregation.count)`.
+- Relying on element order from `collectArray`/`collectDistinct` -> order is not guaranteed; sort the array afterwards if needed.
+- Using `correlation`, `stddev`, `percentiles`, `collect*` or `take*` inside `makeTimeseries` -> not in its documented function list; use `summarize`.

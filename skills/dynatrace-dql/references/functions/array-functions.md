@@ -1,1065 +1,690 @@
-> Source: [https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/functions/array-functions](https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/functions/array-functions)
-
 # Array functions
 
-Functions related to a collection of items of the same data type stored at adjacent memory locations.
+Use this file when you need to create, inspect, aggregate, transform, or index DQL arrays — including the arrays produced by `timeseries` / `makeTimeseries` (one element per time bin) and by `collectArray`.
+
+## Contents
+
+- [Choosing between array functions](#choosing-between-array-functions)
+- [Arrays from timeseries](#arrays-from-timeseries)
+- [array](#array)
+- [arrayAvg](#arrayavg)
+- [arrayConcat](#arrayconcat)
+- [arrayCumulativeSum](#arraycumulativesum)
+- [arrayDelta](#arraydelta)
+- [arrayDiff](#arraydiff)
+- [arrayDistinct](#arraydistinct)
+- [arrayElement](#arrayelement)
+- [arrayFirst](#arrayfirst)
+- [arrayFlatten](#arrayflatten)
+- [arrayIndexOf](#arrayindexof)
+- [arrayLast](#arraylast)
+- [arrayLastIndexOf](#arraylastindexof)
+- [arrayMax](#arraymax)
+- [arrayMedian](#arraymedian)
+- [arrayMin](#arraymin)
+- [arrayMovingAvg](#arraymovingavg)
+- [arrayMovingMax](#arraymovingmax)
+- [arrayMovingMin](#arraymovingmin)
+- [arrayMovingSum](#arraymovingsum)
+- [arrayPercentile](#arraypercentile)
+- [arrayRemoveNulls](#arrayremovenulls)
+- [arrayReverse](#arrayreverse)
+- [arraySize](#arraysize)
+- [arraySlice](#arrayslice)
+- [arraySort](#arraysort)
+- [arraySum](#arraysum)
+- [arrayToString](#arraytostring)
+- [Common mistakes](#common-mistakes)
+
+**Index base:** arrays are **0-based**. `arrayIndexOf` returns `0` for the first element and `-1` when not found; `arraySlice` and `arrayElement` treat `0` as the first element and `-1` as the last.
+
+## Choosing between array functions
+
+| Goal | Use | Key difference |
+|---|---|---|
+| One scalar from an array | `arrayAvg`, `arraySum`, `arrayMin`, `arrayMax`, `arrayMedian`, `arrayPercentile`, `arraySize` | `arrayAvg`/`arraySum` ignore non-numeric elements and return `double`; `arrayMedian` returns `null` on mixed types. |
+| Change between consecutive elements | `arrayDelta` vs `arrayDiff` | `arrayDelta`: diff vs previous **non-null** element, negatives become `0` (counter-style increases). `arrayDiff`: diff vs the **immediately** previous element, keeps negatives, `null` if either side is null. |
+| Running total | `arrayCumulativeSum` | `null` result if the array mixes types. |
+| Smoothing / rolling window | `arrayMovingAvg`, `arrayMovingSum`, `arrayMovingMin`, `arrayMovingMax` | Window = current + previous elements, max 60. Nulls in the window are ignored. `null` result for mixed types. |
+| Pick one element | `arrayFirst` / `arrayLast` (first/last **non-null**), `arrayElement(a, i)` / `a[i]` (by position) | `arrayElement` accepts a dynamic or negative index; `a[i]` needs a literal. |
+| Sub-range | `arraySlice(a, from:, to:)` | `to` exclusive, negatives from the end, out-of-range indexes clamped. |
+| Find position | `arrayIndexOf` / `arrayLastIndexOf` | Returns `-1` if absent. |
+| Clean / reorder | `arrayRemoveNulls`, `arrayDistinct` (also sorts), `arraySort`, `arrayReverse`, `arrayFlatten` | |
+| Combine arrays | `arrayConcat` | Skips null and non-array arguments. |
+| Array -> string | `arrayToString(a, delimiter:)` | Default delimiter is empty. |
+
+## Arrays from timeseries
+
+`timeseries` and `makeTimeseries` return each metric as an array with one element per time bin (see [`timeseries`](../commands/metric-commands.md#timeseries) and [`makeTimeseries`](../commands/aggregation-commands.md#maketimeseries)). The array functions most often applied to those series:
+
+| Task on a series | Function |
+|---|---|
+| Single value for the whole timeframe (for `filter`/`sort`) | `arrayAvg`, `arraySum`, `arrayMax`, `arrayMin`, `arrayPercentile`, `arrayMedian` |
+| Latest / earliest non-null value | `arrayLast`, `arrayFirst` |
+| Smoothing | `arrayMovingAvg` (also `arrayMovingMin` / `arrayMovingMax` / `arrayMovingSum`) |
+| Increase per bin of a monotonic counter | `arrayDelta` (negative steps, e.g. counter resets, become `0`) |
+| Signed change per bin | `arrayDiff` |
+| Running total | `arrayCumulativeSum` |
+| Drop empty bins before scalar math | `arrayRemoveNulls` |
+
+```dql
+timeseries cpu = avg(dt.host.cpu.usage), by: { dt.smartscape.host }
+| fieldsAdd avgCpu = arrayAvg(cpu), peak = arrayMax(cpu), smooth = arrayMovingAvg(cpu, 5)
+| filter avgCpu > 80
+| sort avgCpu desc
+```
 
 ## array
 
-Creates an `array` from the list of given parameters.
+Creates an array from the given values.
 
-#### Syntax
-
-`array(expression, …)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | expression |  | array, boolean, double, duration, ip, long, record, string, timeframe, timestamp |  | An element inside the array. |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+array(expression, …)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | array, boolean, double, duration, ip, long, record, string, timeframe, timestamp | yes | | An element of the array (repeatable). |
+
+**Returns:** `array`.
+
+```dql
 data record()
-| fieldsAdd array(2, 3, 7, 7, 1)
-
+| fieldsAdd array(2, 3, 7, 7, 1)   // -> [2, 3, 7, 7, 1]
 ```
-
-Query result:
-
-| array(2, 3, 7, 7, 1) |
-| --- |
-| `[2, 3, 7, 7, 1]` |
 
 ## arrayAvg
 
-Returns the average of an array. Values that are not numeric are ignored. Returns 0 if there is no matching element.
+Average of the array's numeric elements.
 
-#### Syntax
-
-`arrayAvg(array)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `double`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+arrayAvg(array)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Input array. |
+
+**Returns:** `double`. Non-numeric elements are ignored; returns `0` if no element matches.
+
+```dql
 data record(a = array(2, 3, 7, 7, 1))
-| fieldsAdd arrayAvg(a)
-
+| fieldsAdd arrayAvg(a)   // -> 4
 ```
-
-Query result:
-
-| a |
-| --- |
-| arrayAvg(a) |
-| `[2, 3, 7, 7, 1]` |
-| `4` |
 
 ## arrayConcat
 
-Concatenates multiple arrays into a single array. This function skips all null values and non-array input parameter values. If no array parameter input is available, it returns null.
+Concatenates several arrays into one.
 
-#### Syntax
-
-`arrayConcat(array, …)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array expression |  | Array expression that should be combined with others. |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+arrayConcat(array, …)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array expression | yes | | Array to combine with the others (repeatable). |
+
+**Returns:** `array`. Null arguments and non-array arguments are skipped; returns `null` if no array argument is available. Null **elements** inside the input arrays are kept.
+
+```dql
 data record(a = array(2, 3, 7, 7, 1), b = array("hello", "world"), c = array(null, 13))
-| fieldsAdd arrayConcat(a, b, c)
-
+| fieldsAdd arrayConcat(a, b, c)   // -> [2, 3, 7, 7, 1, hello, world, NULL, 13]
 ```
-
-Query result:
-
-| a |
-| --- |
-| b |
-| c |
-| arrayConcat(a, b, c) |
-| `[2, 3, 7, 7, 1]` |
-| `[hello, world]` |
-| `[NULL, 13]` |
-| `[2, 3, 7, 7, 1, hello, world, NULL, 13]` |
 
 ## arrayCumulativeSum
 
-Returns the cumulative sum, also known as the running total, of the elements of the input array.
+Running total of the array's elements.
 
-#### Syntax
-
-`arrayCumulativeSum(array)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| array |  | array |  | The input array. |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = array(2, 3, 7, 7, 1)),
-     record(a = array(2, null, 7, null, 1)),
-     record(a = array(2, "3", 7, 7, 1))
-| fieldsAdd arrayCumulativeSum(a)
-
+arrayCumulativeSum(array)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Input array. |
 
-| a |  | arrayCumulativeSum(a) |  | `2, 3, 7, 7, 1` |  | `[2, 5, 12, 19, 20]` |  | `2, null, 7, null, 1` |  | `[2, 2, 9, 9, 10]` |  | `2, 3, 7, 7, 1` |  | ***null*** |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `array`.
+
+| a | arrayCumulativeSum(a) |
+|---|---|
+| `[2, 3, 7, 7, 1]` | `[2, 5, 12, 19, 20]` |
+| `[2, null, 7, null, 1]` | `[2, 2, 9, 9, 10]` (null carries the previous total) |
+| `[2, "3", 7, 7, 1]` (mixed types) | `null` |
 
 ## arrayDelta
 
-Returns an array where each element is the difference from the previous non-null element, when positive, otherwise it returns 0. Null elements are skipped. The first element of the returned array is null.
+For each element, the difference from the previous non-null element if positive, otherwise `0`.
 
-#### Syntax
-
-`arrayDelta(array)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+arrayDelta(array)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Input array. |
+
+**Returns:** `array`. The first element is always `null`; null elements are skipped when finding the previous value; negative differences become `0`.
+
+```dql
 data record(a = array(2, 3, 7, 7, 1))
-| fieldsAdd arrayDelta(a)
-
+| fieldsAdd arrayDelta(a)   // -> [NULL, 1, 4, 0, 0]
 ```
-
-Query result:
-
-| a |
-| --- |
-| arrayDelta(a) |
-| `[2, 3, 7, 7, 1]` |
-| `[NULL, 1, 4, 0, 0]` |
 
 ## arrayDiff
 
-Calculates the element-wise difference between consecutive elements in an array. For each element at index `i > 0`, the result is: `result[i] = array[i] - array[i - 1]`. The first element of the returned array is `null`. The function supports array elements of numeric type (`long`, `double`), `timestamp` or `duration`.
+Element-wise difference between consecutive elements: `result[i] = array[i] - array[i - 1]` for `i > 0`.
 
-Unlike `arrayDelta`, `arrayDiff` uses the immediate previous element rather than the previous non-null element and preserves negative differences.
-
-#### Syntax
-
-`arrayDiff(array)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |  | The array expression to get the element-wise difference from. |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = array(2, 3, 7, 7, 1)),
-     record(a = array(5, null, 2, 4, -1)),
-     record(a = array(now(), now()+1h, now())),
-     record(a = array(2, 3, 1h, now(), 1h, 2h))
-| fieldsAdd arrayDiff(a)
-
+arrayDiff(array)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Array of `long`, `double`, `timestamp`, or `duration` elements. |
 
-| a |
-| --- |
-| arrayDiff(a) |
-| `[2, 3, 7, 7, 1]` |
-| `[null, 1, 4, 0, -6]` |
-| `[5, null, 2, 4, -1]` |
-| `[null, null, null, 2, -5]` |
-| `[now(), now()+1h, now(),]` |
-| `[null, 1h, -1h]` |
-| `[2, 3, 1h, now(), 1h, 2h]` |
-| `[null, 1, null, now()-1h, null, 1h]` |
+**Returns:** `array`. The first element is `null`. Unlike `arrayDelta`, it uses the immediately preceding element (not the previous non-null one) and keeps negative values; a null on either side, or an incompatible type pair, yields `null`.
+
+| a | arrayDiff(a) |
+|---|---|
+| `[2, 3, 7, 7, 1]` | `[null, 1, 4, 0, -6]` |
+| `[5, null, 2, 4, -1]` | `[null, null, null, 2, -5]` |
+| `[now(), now()+1h, now()]` | `[null, 1h, -1h]` |
+| `[2, 3, 1h, now(), 1h, 2h]` | `[null, 1, null, now()-1h, null, 1h]` |
 
 ## arrayDistinct
 
-Returns the array without duplicates. It sorts numbers in ascending order and strings in lexicographic order.
+Removes duplicates and sorts the result (numbers ascending, strings lexicographically).
 
-#### Syntax
-
-`arrayDistinct(array)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+arrayDistinct(array)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Input array. |
+
+**Returns:** `array`.
+
+```dql
 data record(a = array(2, 3, 7, 7, 1))
-| fieldsAdd arrayDistinct(a)
-
+| fieldsAdd arrayDistinct(a)   // -> [1, 2, 3, 7]
 ```
-
-Query result:
-
-| a |
-| --- |
-| arrayDistinct(a) |
-| `[2, 3, 7, 7, 1]` |
-| `[1, 2, 3, 7]` |
 
 ## arrayElement
 
-Extracts a single element with the given index from an array. The index can be defined as any dynamic expression of data type `long`. When the index is a literal, you can alternatively use the bracket notation: `array[...]`.
+Returns the element at a given index. The index can be any dynamic `long` expression; for a literal index the bracket form `array[...]` is equivalent.
 
-#### Syntax
-
-`arrayElement(expression, index)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | expression |  | array |  | The array from which to extract an element. |  |  |  | index |  | long |  | The index of the element to extract. Negative numbers are counted from the end. Use `-1` for the last element of the array. |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-#### Returns
-
-The data type of the returned value matches the data type of the element at the specified index.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = array(0, 1, 2, 3, 4, 5, 6), i = 2),
-     record(a = array("foo", "bar"), i = -1)
-| fieldsAdd a[2],
-            arrayElement(a, 2),
-            arrayElement(a, i),
-            arrayElement(a, (arraySize(a)-1) / 2)
-
+arrayElement(expression, index)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | array | yes | | Source array. |
+| index | long | yes | | 0-based index. Negative values count from the end; `-1` is the last element. |
 
-| a |
-| --- |
-| i |
-| a[2] |
-| arrayElement(a, 2) |
-| arrayElement(a, i) |
-| arrayElement(a, (arraySize(a)-1) / 2) |
-| `[0, 1, 2, 3, 4, 5, 6]` |
-| `2` |
-| `2` |
-| `2` |
-| `2` |
-| `3` |
-| `["foo", "bar"]` |
-| `-1` |
-| `null` |
-| `null` |
-| `"bar"` |
-| `"foo"` |
+**Returns:** the type of the selected element; `null` when the index is out of range.
+
+| a | i | `a[2]` | `arrayElement(a, i)` | `arrayElement(a, (arraySize(a)-1) / 2)` |
+|---|---|---|---|---|
+| `[0, 1, 2, 3, 4, 5, 6]` | `2` | `2` | `2` | `3` |
+| `["foo", "bar"]` | `-1` | `null` | `"bar"` | `"foo"` |
 
 ## arrayFirst
 
-Returns the first non-null element of an array.
+Returns the first non-null element.
 
-#### Syntax
-
-`arrayFirst(arrayName)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value matches the data type of the first element of the input array.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+arrayFirst(arrayName)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Input array. |
+
+**Returns:** the type of the returned element.
+
+```dql
 data record(a = array(2, 3, 7, 7, 1))
-| fieldsAdd arrayFirst(a)
-
+| fieldsAdd arrayFirst(a)   // -> 2
 ```
-
-Query result:
-
-| a |
-| --- |
-| arrayFirst(a) |
-| `[2, 3, 7, 7, 1]` |
-| `2` |
 
 ## arrayFlatten
 
-Returns a flattened array.
+Flattens nested arrays into a single array (behavior for more than one nesting level is not documented).
 
-#### Syntax
-
-`arrayFlatten(array)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |  | The array that should be flattened. |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = array(2, 3, 7, 7, 1)),
-     record(a = array(array(2, 3), array(7, 7, 1))),
-     record(a = array(array(2, 3, null), array(record(a = 7), "7", 1)))
-| fieldsAdd arrayFlatten(a)
-
+arrayFlatten(array)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | The array to flatten. |
 
-| a |  | arrayFlatten(a) |  | `[2, 3, 7, 7, 1]` |  | `[2, 3, 7, 7, 1]` |  | `[[2, 3], [7, 7, 1]]` |  | `[2, 3, 7, 7, 1]` |  | [[`2`, `3`, `NULL`], [**a:**`7`, `7`, `1`]] |  | [`2`, `3`, `NULL`, **a:** `7`, `7`, `1`] |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `array`. A non-nested array is returned unchanged; null elements and records are kept as elements.
+
+```dql
+data record(a = array(array(2, 3, null), array(record(a = 7), "7", 1)))
+| fieldsAdd arrayFlatten(a)   // -> [2, 3, NULL, {a: 7}, "7", 1]
+```
 
 ## arrayIndexOf
 
-Returns the position of the first member in the array, which is equal to the given value.
+Returns the 0-based position of the first element equal to a value.
 
-#### Syntax
-
-`arrayIndexOf(array, value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |  | The array expression in which the value is searched for. |  |  |  | value |  | expression |  | The primitive value to search for in the expression. |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+arrayIndexOf(array, value)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Array to search. |
+| value | expression | yes | | Primitive value to look for. |
+
+**Returns:** `long`; `-1` if not found.
+
+```dql
 data record(a = array(2, 3, 7, 7, 1))
-| fieldsAdd arrayIndexOf(a, 2), arrayIndexOf(a, 7), arrayIndexOf(a, 11)
-
+| fieldsAdd arrayIndexOf(a, 2), arrayIndexOf(a, 7), arrayIndexOf(a, 11)   // -> 0, 2, -1
 ```
-
-Query result:
-
-| a |
-| --- |
-| arrayIndexOf(a, 2) |
-| arrayIndexOf(a, 7) |
-| arrayIndexOf(a, 11) |
-| `[2, 3, 7, 7, 1]` |
-| `0` |
-| `2` |
-| `-1` |
 
 ## arrayLast
 
-Returns the last non-null element of an array.
+Returns the last non-null element.
 
-#### Syntax
-
-`arrayLast(array)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array, boolean, double, duration, ip, long, record, string, timeframe, timestamp |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value matches the data type of the last element of the input array.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+arrayLast(array)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array (the docs also list boolean, double, duration, ip, long, record, string, timeframe, timestamp) | yes | | Input array. |
+
+**Returns:** the type of the returned element.
+
+```dql
 data record(a = array(2, 3, 7, 7, 1))
-| fieldsAdd arrayLast(a)
-
+| fieldsAdd arrayLast(a)   // -> 1
 ```
-
-Query result:
-
-| a |
-| --- |
-| arrayLast(a) |
-| `[2, 3, 7, 7, 1]` |
-| `1` |
 
 ## arrayLastIndexOf
 
-Returns position of the last member in the array, which is equal to the given value.
+Returns the 0-based position of the last element equal to a value.
 
-#### Syntax
-
-`arrayLastIndexOf(array, value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |  | The array expression in which the value is searched for. |  |  |  | value |  | expression |  | The primitive value to search for in the expression. |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+arrayLastIndexOf(array, value)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Array to search. |
+| value | expression | yes | | Primitive value to look for. |
+
+**Returns:** `long`; `-1` if not found.
+
+```dql
 data record(a = array(2, 3, 7, 7, 1))
-| fieldsAdd arrayLastIndexOf(a, 2), arrayLastIndexOf(a, 7), arrayLastIndexOf(a, 11)
-
+| fieldsAdd arrayLastIndexOf(a, 2), arrayLastIndexOf(a, 7), arrayLastIndexOf(a, 11)   // -> 0, 3, -1
 ```
-
-Query result:
-
-| a |
-| --- |
-| arrayLastIndexOf(a, 2) |
-| arrayLastIndexOf(a, 7) |
-| arrayLastIndexOf(a, 11) |
-| `[2, 3, 7, 7, 1]` |
-| `0` |
-| `3` |
-| `-1` |
 
 ## arrayMax
 
-Returns the maximum element of an array. Strings are compared in lexicographic order.
+Returns the largest element; strings compare lexicographically.
 
-#### Syntax
-
-`arrayMax(array)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value matches the data type of the last element of the input array.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+arrayMax(array)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Input array. |
+
+**Returns:** element type (the docs word it as "the type of the last element").
+
+```dql
 data record(a = array(2, 3, 7, 7, 1))
-| fieldsAdd arrayMax(a)
-
+| fieldsAdd arrayMax(a)   // -> 7
 ```
-
-Query result:
-
-| a |
-| --- |
-| arrayMax(a) |
-| `[2, 3, 7, 7, 1]` |
-| `7` |
 
 ## arrayMedian
 
-Returns the median of the members of an array. Returns `null` for arrays with mixed data type. Quantile calculations use an exponential histogram representation suitable for large data sets with high dynamic ranges, producing small relative errors. Results might differ slightly from those obtained through less calculation-efficient methods.
+Median of the array's elements.
 
-#### Syntax
-
-`arrayMedian(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | expression |  | array |  | The array from which to compute the median. |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-#### Returns
-
-The data type of the returned value can be `boolean`, `double`, `duration`, or `timestamp`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-fetch bizevents | filter matchesValue(event.category, {"/v1/trade/buy", "/v1/trade/sell"}) | summarize amounts = collectArray(amount), by: event.category | fieldsAdd arrayMedian(amounts)
+arrayMedian(expression)
+```
 
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | array | yes | | Array to compute the median of. |
+
+**Returns:** `boolean`, `double`, `duration`, or `timestamp`. Returns `null` for arrays with mixed data types.
+
+**Notes:** computed with an exponential-histogram approximation suited to large, high-dynamic-range data; expect small relative errors compared to an exact median.
+
+```dql
+fetch bizevents
+| filter matchesValue(event.category, {"/v1/trade/buy", "/v1/trade/sell"})
+| summarize amounts = collectArray(amount), by: event.category
+| fieldsAdd arrayMedian(amounts)
 ```
 
 ## arrayMin
 
-Returns the minimum element of an array. Strings are compared in lexicographic order.
+Returns the smallest element; strings compare lexicographically.
 
-#### Syntax
-
-`arrayMin(array)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value matches the data type of the minimum (smallest) element of the input array.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+arrayMin(array)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Input array. |
+
+**Returns:** type of the minimum element.
+
+```dql
 data record(a = array(2, 3, 7, 7, 1))
-| fieldsAdd arrayMin(a)
-
+| fieldsAdd arrayMin(a)   // -> 1
 ```
-
-Query result:
-
-| a |
-| --- |
-| arrayMin(a) |
-| `[2, 3, 7, 7, 1]` |
-| `1` |
 
 ## arrayMovingAvg
 
-Replaces each element of the input array with the average of current and previous elements within the window.
+Replaces each element with the average of itself and the preceding elements inside the window.
 
-#### Syntax
-
-`arrayMovingAvg(array, window)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  | window |  | double, long |  | The maximum number of elements to look back at. Maximum 60. |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = array(2, 3, 7, 7, 1)),
-     record(a = array(2, null, 7, null, 1)),
-     record(a = array(2, "3", 7, 7, 1))
-| fieldsAdd arrayMovingAvg(a, 2), arrayMovingAvg(a, 6)
-
+arrayMovingAvg(array, window)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Input array. |
+| window | double, long | yes | | Maximum number of elements to look back at (including the current one). Maximum `60`. |
 
-| a |
-| --- |
-| arrayMovingAvg(a, 2) |
-| arrayMovingAvg(a, 6) |
-| `[2, 3, 7, 7, 1]` |
-| `[2, 2.5, 5, 7, 4]` |
-| `[2, 2.5, 4, 4.75, 4]` |
-| `[2, NULL, 7, NULL, 1]` |
-| `[2, 2, 7, 7, 1]` |
-| `[2, 2, 4.5, 4.5, 3.3333333333333335]` |
-| `[2, 3, 7, 7, 1]` |
-| *null* |
-| *null* |
+**Returns:** `array`. Nulls inside the window are ignored; the whole result is `null` if the array mixes types.
+
+| a | arrayMovingAvg(a, 2) | arrayMovingAvg(a, 6) |
+|---|---|---|
+| `[2, 3, 7, 7, 1]` | `[2, 2.5, 5, 7, 4]` | `[2, 2.5, 4, 4.75, 4]` |
+| `[2, NULL, 7, NULL, 1]` | `[2, 2, 7, 7, 1]` | `[2, 2, 4.5, 4.5, 3.333…]` |
+| `[2, "3", 7, 7, 1]` | `null` | `null` |
 
 ## arrayMovingMax
 
-Replaces each element of the input array with the maximum of current and previous elements within the window.
+Replaces each element with the maximum of itself and the preceding elements inside the window.
 
-#### Syntax
-
-`arrayMovingMax(array, window)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  | window |  | double, long |  | The maximum number of elements to look back at. Maximum 60. |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = array(2, 3, 7, 7, 1)),
-     record(a = array(2, null, 7, null, 1)),
-     record(a = array(2, "3", 7, 7, 1))
-| fieldsAdd arrayMovingMax(a, 2), arrayMovingMax(a, 6)
-
+arrayMovingMax(array, window)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Input array. |
+| window | double, long | yes | | Maximum number of elements to look back at. Maximum `60`. |
 
-| a |
-| --- |
-| arrayMovingMax(a, 2) |
-| arrayMovingMax(a, 6) |
-| `[2, 3, 7, 7, 1]` |
-| `[2, 3, 7, 7, 7]` |
-| `[2, 3, 7, 7, 7]` |
-| `[2, NULL, 7, NULL, 1]` |
-| `[2, 2, 7, 7, 1]` |
-| `[2, 2, 7, 7, 7]` |
-| `[2, 3, 7, 7, 1]` |
-| *null* |
-| *null* |
+**Returns:** `array`. Same null / mixed-type behavior as `arrayMovingAvg`.
+
+```dql
+data record(a = array(2, 3, 7, 7, 1))
+| fieldsAdd arrayMovingMax(a, 2)   // -> [2, 3, 7, 7, 7]
+```
 
 ## arrayMovingMin
 
-Replaces each element of the input array with the minimum of current and previous elements within the window.
+Replaces each element with the minimum of itself and the preceding elements inside the window.
 
-#### Syntax
-
-`arrayMovingMin(array, windowSize)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  | window |  | double, long |  | The maximum number of elements to look back at. Maximum 60. |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = array(2, 3, 7, 7, 1)),
-     record(a = array(2, null, 7, null, 1)),
-     record(a = array(2, "3", 7, 7, 1))
-| fieldsAdd arrayMovingMin(a, 2), arrayMovingMin(a, 6)
-
+arrayMovingMin(array, windowSize)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Input array. |
+| window | double, long | yes | | Maximum number of elements to look back at. Maximum `60`. |
 
-| a |
-| --- |
-| arrayMovingMin(a, 2) |
-| arrayMovingMin(a, 6) |
-| `[2, 3, 7, 7, 1]` |
-| `[2, 2, 3, 7, 1]` |
-| `[2, 2, 2, 2, 1]` |
-| `[2, NULL, 7, NULL, 1]` |
-| `[2, 2, 7, 7, 1]` |
-| `[2, 2, 2, 2, 1]` |
-| `[2, 3, 7, 7, 1]` |
-| *null* |
-| *null* |
+**Returns:** `array`. Same null / mixed-type behavior as `arrayMovingAvg`.
+
+**Notes:** the docs name the second parameter `windowSize` in the syntax but `window` in the parameter table; pass it positionally.
+
+```dql
+data record(a = array(2, 3, 7, 7, 1))
+| fieldsAdd arrayMovingMin(a, 2)   // -> [2, 2, 3, 7, 1]
+```
 
 ## arrayMovingSum
 
-Replaces each element of the input array with the sum of current and previous elements within the window.
+Replaces each element with the sum of itself and the preceding elements inside the window.
 
-#### Syntax
-
-`arrayMovingSum(array, windowSize)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  | window |  | double, long |  | The maximum number of elements to look back at. Maximum 60. |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = array(2, 3, 7, 7, 1)),
-     record(a = array(2, null, 7, null, 1)),
-     record(a = array(2, "3", 7, 7, 1))
-| fieldsAdd arrayMovingSum(a, 2), arrayMovingSum(a, 6)
-
+arrayMovingSum(array, windowSize)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Input array. |
+| window | double, long | yes | | Maximum number of elements to look back at. Maximum `60`. |
 
-| a |
-| --- |
-| arrayMovingSum(a, 2) |
-| arrayMovingSum(a, 6) |
-| `[2, 3, 7, 7, 1]` |
-| `[2, 5, 10, 14, 8]` |
-| `[2, 5, 12, 19, 20]` |
-| `[2, NULL, 7, NULL, 1]` |
-| `[2, 2, 7, 7, 1]` |
-| `[2, 2, 9, 9, 10]` |
-| `[2, 3, 7, 7, 1]` |
-| *null* |
-| *null* |
+**Returns:** `array`. Same null / mixed-type behavior as `arrayMovingAvg`.
+
+**Notes:** same `windowSize` / `window` naming inconsistency as `arrayMovingMin`; pass it positionally.
+
+```dql
+data record(a = array(2, 3, 7, 7, 1))
+| fieldsAdd arrayMovingSum(a, 2)   // -> [2, 5, 10, 14, 8]
+```
 
 ## arrayPercentile
 
-Calculates a given percentile of an array. Quantile calculations use an exponential histogram representation suitable for large data sets with high dynamic ranges, producing small relative errors. Results might differ slightly from those obtained through less calculation-efficient methods.
+Computes a percentile of the array's elements.
 
-#### Syntax
-
-`arrayPercentile(expression, percentile)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | expression |  | array |  | The array from which to compute a percentile. |  |  |  | percentile |  | double, long |  | The percentile to compute, between 0 and 100. |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-#### Returns
-
-The data type of the returned value can be `boolean`, `double`, `duration`, or `timestamp`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-fetch bizevents | filter matchesValue(event.category, {"/v1/trade/buy", "/v1/trade/sell"}) | summarize amounts = collectArray(amount), by: event.category | fieldsAdd arrayPercentile(amounts, 90)
+arrayPercentile(expression, percentile)
+```
 
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | array | yes | | Array to compute the percentile of. |
+| percentile | double, long | yes | | Percentile between `0` and `100`. |
+
+**Returns:** `boolean`, `double`, `duration`, or `timestamp`.
+
+**Notes:** uses the same exponential-histogram approximation as `arrayMedian`; results may differ slightly from an exact calculation.
+
+```dql
+fetch bizevents
+| filter matchesValue(event.category, {"/v1/trade/buy", "/v1/trade/sell"})
+| summarize amounts = collectArray(amount), by: event.category
+| fieldsAdd arrayPercentile(amounts, 90)
 ```
 
 ## arrayRemoveNulls
 
-Returns the array where NULL elements are removed.
+Removes null elements.
 
-#### Syntax
-
-`arrayRemoveNulls(array)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+arrayRemoveNulls(array)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Input array. |
+
+**Returns:** `array`.
+
+```dql
 data record(a = array(2, 3, null, 7, 7, 1))
-| fieldsAdd arrayRemoveNulls(a)
-
+| fieldsAdd arrayRemoveNulls(a)   // -> [2, 3, 7, 7, 1]
 ```
-
-Query result:
-
-| a |
-| --- |
-| arrayRemoveNulls(a) |
-| `[2, 3, NULL, 7, 7, 1]` |
-| `[2, 3, 7, 7, 1]` |
 
 ## arrayReverse
 
-Returns the array with elements in reversed order.
+Reverses element order.
 
-#### Syntax
-
-`arrayReverse(array)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+arrayReverse(array)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Input array. |
+
+**Returns:** `array`.
+
+```dql
 data record(a = array(2, 3, 7, 7, 1))
-| fieldsAdd arrayReverse(a)
-
+| fieldsAdd arrayReverse(a)   // -> [1, 7, 7, 3, 2]
 ```
-
-Query result:
-
-| a |
-| --- |
-| arrayReverse(a) |
-| `[2, 3, 7, 7, 1]` |
-| `[1, 7, 7, 3, 2]` |
 
 ## arraySize
 
-Returns the size of an array.
+Number of elements in the array.
 
-#### Syntax
-
-`arraySize(array)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+arraySize(array)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Input array. |
+
+**Returns:** `long`.
+
+```dql
 data record(a = array(2, 3, 7, 7, 1))
-| fieldsAdd arraySize(a)
-
+| fieldsAdd arraySize(a)   // -> 5
 ```
-
-Query result:
-
-| a |
-| --- |
-| arraySize(a) |
-| `[2, 3, 7, 7, 1]` |
-| `5` |
 
 ## arraySlice
 
-Extracts a slice from the input array using a `from` index (inclusive) and a `to` index (exclusive). Indexes that are `>= 0` are counted from the start of the array, and indexes `< 0` are counted from the end of the array. The index `0` represents the first array element and index `-1` represents the last array element. Positive indexes beyond the array length are clamped to the array end, and negative indexes beyond the start are clamped to the array start. If `from >= to`, the function returns an empty array.
+Extracts the elements from index `from` (inclusive) to `to` (exclusive).
 
-#### Syntax
-
-`arraySlice(array [, from] [, to])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |  | The array expression to get the slice from. |  |  |  | from |  | long |  | Index of the first element to include in the slice (inclusive). Default: `0`. |  |  |  | to |  | long |  | Index of the last element to include in the slice (exclusive). Default: array length. |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+arraySlice(array [, from] [, to])
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Source array. |
+| from | long | no | `0` | First index to include. |
+| to | long | no | array length | Index to stop before (exclusive). |
+
+**Returns:** `array`.
+
+**Notes:**
+- Indexes `>= 0` count from the start (`0` = first element); indexes `< 0` count from the end (`-1` = last element).
+- Positive indexes past the end clamp to the end; negative indexes before the start clamp to the start.
+- If `from >= to` (after resolving), the result is an empty array.
+
+```dql
 data record(a = array(0, 1, 2, 3, 4))
-| fieldsAdd arraySlice(a),
-            arraySlice(a, from: 2),
-            arraySlice(a, from: -2),
-            arraySlice(a, to: -1),
-            arraySlice(a, from: -100, to: 100),
-            arraySlice(a, from: -1, to: 1),
-            arraySlice(a, from: 100, to: 101)
-
+| fieldsAdd arraySlice(a, from: 2),             // -> [2, 3, 4]
+            arraySlice(a, from: -2),            // -> [3, 4]
+            arraySlice(a, to: -1),              // -> [0, 1, 2, 3]
+            arraySlice(a, from: -100, to: 100), // -> [0, 1, 2, 3, 4]
+            arraySlice(a, from: -1, to: 1),     // -> []
+            arraySlice(a, from: 100, to: 101)   // -> []
 ```
-
-Query result:
-
-| a |  | arraySlice(a) |  | arraySlice(a, from: 2) |  | arraySlice(a, from: -2) |  | arraySlice(a, to: -1) |  | arraySlice(a, from: -100, to: 100) |  | arraySlice(a, from: -1, to: 1) |  | arraySlice(a, from: 100, to: 101) |  | `[0,1,2,3,4]` |  | `[0,1,2,3,4]` |  | `[2,3,4]` |  | `[3,4]` |  | `[0,1,2,3]` |  | `[0,1,2,3,4]` |  | `[]` |  | `[]` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## arraySort
 
-Returns the array with elements sorted in ascending order by default. If you need to control the order, use the `direction` parameter.
+Sorts the array, ascending by default.
 
-#### Syntax
-
-`arraySort(array, direction)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  | direction |  | string |  | A sort order. Possible values: ascending, descending. Default: ascending. |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+arraySort(array, direction)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Input array. |
+| direction | string | no | `"ascending"` | `"ascending"` or `"descending"`. |
+
+**Returns:** `array`.
+
+```dql
 data record(a = array(2, 3, 7, 7, 1))
 | fieldsAdd arraySort(a), arraySort(a, direction: "descending")
-
+// -> [1, 2, 3, 7, 7], [7, 7, 3, 2, 1]
 ```
-
-Query result:
-
-| a |
-| --- |
-| arraySort(a) |
-| arraySort(a, direction:"descending") |
-| `[2, 3, 7, 7, 1]` |
-| `[1, 2, 3, 7, 7]` |
-| `[7, 7, 3, 2, 1]` |
 
 ## arraySum
 
-Returns the sum of an array. Values that are not numeric are ignored. Returns 0 if there is no matching element.
+Sum of the array's numeric elements.
 
-#### Syntax
-
-`arraySum(array)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | array |  | array |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `double`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+arraySum(array)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| array | array | yes | | Input array. |
+
+**Returns:** `double`. Non-numeric elements are ignored; returns `0` if no element matches.
+
+```dql
 data record(a = array(2, 3, 7, 7, 1))
-| fieldsAdd arraySum(a)
-
+| fieldsAdd arraySum(a)   // -> 20
 ```
-
-Query result:
-
-| a |
-| --- |
-| arraySum(a) |
-| `[2, 3, 7, 7, 1]` |
-| `20` |
 
 ## arrayToString
 
-Converts an array into a string. You can specify the optional `delimiter` parameter to add a delimiter between elements in the output string.
+Joins the array's elements into a string, optionally separated by a delimiter.
 
-#### Syntax
-
-`arrayToString(expression [, delimiter])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  | expression |  | array |  | The array to convert to a string. |  |  |  | delimiter |  | string |  | The character(s) to insert between array elements. Default: `""` (none). |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+arrayToString(expression [, delimiter])
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | array | yes | | Array to convert. |
+| delimiter | string | no | `""` (none) | Text inserted between elements. |
+
+**Returns:** `string`.
+
+```dql
 data record(a = array(1, 2, 3)),
      record(a = array("D", "Q", "L"))
 | fieldsAdd arrayToString(a), arrayToString(a, delimiter:", ")
-
+// -> "123", "1, 2, 3" and "DQL", "D, Q, L"
 ```
 
-Query result:
+## Common mistakes
 
-| a |  | arrayToString(a) |  | arrayToString(a, delimiter:", ") |  | `[1, 2, 3]` |  | `"123"` |  | `"1, 2, 3"` |  | `["D", "Q", "L"]` |  | `"DQL"` |  | `"D, Q, L"` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+- Treating indexes as 1-based (`arrayElement(a, 1)` for the first element) -> arrays are 0-based: `arrayElement(a, 0)` or `a[0]`; use `-1` for the last element.
+- `a[i]` with a field or computed index -> bracket notation needs a literal; use `arrayElement(a, i)`.
+- Expecting `arrayIndexOf` to return `null` when the value is missing -> it returns `-1`.
+- Using `arrayDelta` to see decreases -> it clamps negatives to `0`; use `arrayDiff` for signed changes.
+- Using `arrayDiff` on a series with gaps and expecting values across the gap -> a null neighbor yields `null`; use `arrayDelta` (skips nulls) or `arrayRemoveNulls` first if position does not matter.
+- `arrayMovingAvg(a, 120)` -> the window maximum is `60`.
+- Moving-window or cumulative functions on mixed-type arrays -> the whole result is `null`; ensure a single numeric type.
+- Expecting `arrayAvg`/`arraySum` of an all-null or non-numeric array to be `null` -> they return `0`.
+- Expecting `arrayDistinct` to keep the original order -> it also sorts.
+- Expecting exact results from `arrayMedian`/`arrayPercentile` -> they are approximations.
+- `arraySlice(a, from: 1, to: 3)` expecting 3 elements -> `to` is exclusive (returns indexes 1 and 2).

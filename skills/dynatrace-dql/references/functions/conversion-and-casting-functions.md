@@ -1,1940 +1,898 @@
-> Source: [https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/functions/conversion-and-casting-functions](https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/functions/conversion-and-casting-functions)
-
 # Conversion and casting functions
 
-Conversion functions convert the expression or value from one data type to another type.
+Use this file when a value has the wrong data type: type checks (`as*`, `type`), real conversions (`to*`), Base64/Base16 encoding, hex/number conversion, and building or inspecting `uid`, `uuid` and `smartscapeId` values. For the types themselves see [data types](../data-types.md).
 
-## Converting data types
+## Contents
 
-Functions prefixed with `as(Type)` ensure that a value is of a target type. If the data type is incompatible, they return `null`. These functions are applicable after parsing.
+- [as* vs to*: semantics](#as-vs-to-semantics)
+- [Casting matrix (as*)](#casting-matrix-as)
+- [Conversion matrix (to*)](#conversion-matrix-to)
+- [Choosing a function](#choosing-a-function)
+- Casting: [asArray](#asarray) · [asBinary](#asbinary) · [asBoolean](#asboolean) · [asDouble](#asdouble) · [asDuration](#asduration) · [asIp](#asip) · [asLong](#aslong) · [asNumber](#asnumber) · [asRecord](#asrecord) · [asString](#asstring) · [asTimeframe](#astimeframe) · [asTimestamp](#astimestamp) · [asUid](#asuid)
+- Encoding/bits: [decode](#decode) · [encode](#encode) · [getHighBits](#gethighbits) · [getLowBits](#getlowbits) · [hexStringToNumber](#hexstringtonumber) · [isUid128](#isuid128) · [isUid64](#isuid64) · [isUuid](#isuuid) · [numberToHexString](#numbertohexstring)
+- Conversion: [toArray](#toarray) · [toBoolean](#toboolean) · [toDouble](#todouble) · [toDuration](#toduration) · [toIp](#toip) · [toLong](#tolong) · [toString](#tostring) · [toTimeframe](#totimeframe) · [toTimestamp](#totimestamp) · [toUid](#touid)
+- Type and IDs: [type](#type) · [uid128](#uid128) · [uid64](#uid64) · [uuid](#uuid) · [smartscapeId](#smartscapeid) · [asSmartscapeId](#assmartscapeid) · [toSmartscapeId](#tosmartscapeid)
+- [Common mistakes](#common-mistakes)
 
-```
+## as* vs to*: semantics
+
+- **`as*` (cast, no conversion):** returns the value unchanged if it already has the target type, otherwise `null`. Documented as `asT(arg) => if(typeOf(arg) == 'T', arg)`. Typical use: after [`parse`](../commands/extraction-and-parsing-commands.md#parse) or on fields of unknown/variant type, to pick out values of one type. The docs also state that `as*` raises an exception (instead of `null`) when applied to a strongly typed field of an incompatible type; the per-function examples only show `null` results.
+- **`to*` (convert):** transforms a value of a supported source type into the target type (e.g. string `"3"` -> long `3`). Unparsable input yields `null`. If the argument is an `array`, `to*` (except `toArray` and `toString`) converts only the element at position 0; use an iterative expression (`toLong(a[])`) to convert every element.
+- The docs note that `asBoolean`, `asDouble` and `asTimestamp` also accept `variant<T>` of their type.
+
+```dql
 ...
 | parse content, "LD'DQL 'KVP{LD:key'='(LONG:valueLong| BOOLEAN:valueBoolean| [!;]*:valueStr)';'?}:q"
 | fields timestamp, asLong(q[workTime])
-
 ```
 
-### Casting input data type to the target data type matrix
+## Casting matrix (as*)
 
-The `as*T` will try to cast the input to `T` but won't perform any conversions, it will cause an exception for strongly typed fields (marked as  ) and null for incompatible data types (empty cell).
+Each `as*` function passes through exactly one input type; every other input gives `null` (or an exception on strongly typed fields, see above).
 
-`asT(arg) => if(typeOf(arg) == ’T’, arg)`
+| Input type | Function that returns it unchanged |
+|---|---|
+| Integer | `asInteger`, `asNumber` (returns `Integer`) |
+| Long | `asLong`, `asNumber` (returns `Long`) |
+| Double | `asDouble`, `asNumber` (returns `Double`) |
+| String | `asString` |
+| Boolean | `asBoolean` |
+| Timestamp | `asTimestamp` |
+| Duration | `asDuration` |
+| Timeframe | `asTimeframe` |
+| Geopoint | `asGeopoint` |
+| IpAddress | `asIpAddress` (function documented below as [`asIp`](#asip)) |
+| SummaryStats | `asSummaryStats` |
+| Binary | `asBinary` |
+| Uid | `asUid` |
+| smartscapeId | `asSmartscapeId` |
+| Array | `asArray` |
+| Record | `asRecord` |
 
-| as*T |
-| --- |
-| asNumber |
-| asInteger |
-| asLong |
-| asDouble |
-| asString |
-| asBoolean |
-| asTimestamp |
-| asDuration |
-| asTimeframe |
-| asGeopoint |
-| asIpAddress |
-| asSummaryStats |
-| asBinary |
-| asArray |
-| asRecord |
-| `Integer` |
-| `Integer` |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| `Long` |
-| `Long` |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| `Double` |
-| `Double` |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| `String` |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| `Boolean` |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| `Timestamp` |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| `Duration` |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| `Timeframe` |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| `Geopoint` |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| `IpAddress` |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| `Binary` |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| `Array` |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| `Record` |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-|  |
-| `V<Integer>` |
-| `V<Integer>` |
-|  |
-| `V<Long>` |
-| `V<Long>` |
-|  |
-| `V<Double>` |
-| `V<Double>` |
-|  |
-| `V<String>` |
-|  |
-| `V<Boolean>` |
-|  |
-| `V<Timestamp>` |
-|  |
-| `V<Duration>` |
-|  |
-| `V<Timeframe>` |
-|  |
-| `V<Geopoint>` |
-|  |
-| `V<IpAddress>` |
-|  |
-| `V<SummaryStats>` |
-|  |
-| `V<Binary>` |
-|  |
-| `V<Array>` |
-|  |
-| `V<Record>` |
-| `V<Record>` |
+**Note:** the official matrix lists `asInteger`, `asGeopoint`, `asIpAddress` and `asSummaryStats` as columns but has no function entries for them; treat them as not documented. In the official matrix the check marks for the Uid, smartscapeId, Array and Record rows are shifted (e.g. Uid is checked under `asArray`); the table above follows the documented per-function behavior (`asUid` on a uid returns the uid; `asArray` on an array returns the array).
+
+## Conversion matrix (to*)
+
+Accepted source types per documented parameter list (yes = accepted). "arr" = array argument, element 0 converted.
+
+| Source \ Target | toArray | toBoolean | toDouble | toLong | toDuration | toTimestamp | toTimeframe | toIp | toString | toUid | toSmartscapeId |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| boolean | yes | yes | yes (1/0) | yes (1/0) | | | | | yes | | |
+| long | yes | yes (0 -> false) | yes | yes | yes (ns) | yes (ns since epoch) | | yes (example) | yes (example) | yes ("number") | |
+| double | yes | yes | yes | yes (truncates) | yes (ns) | yes | | | yes | yes ("number") | |
+| string | yes | yes | yes | yes | yes (number of ns only) | yes | yes (`from/to`) | yes | yes (identity) | yes | yes |
+| duration | yes | | yes (ns) | yes (ns) | yes | | | | yes | | |
+| timestamp | yes | | yes (ns since epoch) | yes (ns since epoch) | | yes | | | yes | | |
+| timeframe | yes | | | | yes (length) | | yes | | yes | | |
+| ip | yes | | yes | yes | | | | yes | yes | | |
+| record | yes | | | | | | | | yes (JSON) | | |
+| uid | | | | | | | | | | yes | |
+| array | itself | arr | arr | arr | arr | arr | arr | iterative example only | yes (whole array) | arr | arr |
+
+## Choosing a function
+
+| Situation | Use |
+|---|---|
+| Keep only values already of type T (e.g. after `parse` with alternatives) | `asT(x)` |
+| Value is a string/number that must become T | `toT(x)` |
+| Convert every element of an array | `toT(arr[])` (iterative expression) |
+| Wrap a scalar into an array, keep arrays as-is | `toArray(x)` |
+| Find out a value's type at runtime | `type(x)`; `type(x, withSubtype: true)` for `ip/ipv4`, `uid/uuid`, ... |
+| Epoch nanoseconds -> timestamp | `toTimestamp(longValue)` |
+| Timestamp/duration -> nanoseconds | `toLong(x)` |
+| Number <-> hex text | `hexStringToNumber` / `numberToHexString` |
+| Base64/Base16 | `encodeBase64`/`encodeBase16`, `decodeBase64ToString`/`decodeBase64ToBinary`/`decodeBase16ToString`/`decodeBase16ToBinary` |
+| Build a uid from longs | `uid64(l)`, `uid128(hi, lo)`, `uuid(hi, lo)` |
+| Parse a uid/uuid string | `toUid(s)` |
+| Split a uid or ip into longs | `getHighBits` / `getLowBits` |
+| Check uid subtype | `isUid64` / `isUid128` / `isUuid` |
+| Entity ID string -> smartscapeId | `toSmartscapeId(s)`; from parts: `smartscapeId("HOST", 123)` |
 
 ## asArray
 
-Returns array value if the value is `array`, otherwise, returns `null`.
+Returns the value if it is an `array`, otherwise `null`.
 
-#### Syntax
-
-`asArray(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | array |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = array(2, 3, 7, 7, 1)),
-     record(a = "DQL is awesome!"),
-     record(a = 3.14)
-| fieldsAdd type(a), asArray(a)
-
+asArray(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | array | yes | | Value to cast |
 
-| a |
-| --- |
-| type(a) |
-| asArray(a) |
-| `[2, 3, 7, 7, 1]` |
-| `array` |
-| `[2, 3, 7, 7, 1]` |
-| `DQL is awesome!` |
-| `string` |
-| *null* |
-| `3.14` |
-| `double` |
-| *null* |
+**Returns:** `array`; `null` for non-arrays.
+
+```dql
+data record(a = array(2, 3, 7, 7, 1)), record(a = "DQL is awesome!"), record(a = 3.14)
+| fieldsAdd type(a), asArray(a)   // -> [2, 3, 7, 7, 1], null, null
+```
 
 ## asBinary
 
-Returns binary value (byte array) if the value is `binary`, otherwise, returns `null`.
+Returns the value (byte array) if it is `binary`, otherwise `null`.
 
-#### Syntax
-
-`asBinary(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | binary |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `binary`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 3.14),
-     record(a = "dynatrace"),
-     record(a = true),
-     record(a = decodeBase64ToBinary("ZHluYXRyYWNl"))
-| fieldsAdd type(a), asBinary(a)
-
+asBinary(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | binary | yes | | Value to cast |
 
-| a |
-| --- |
-| type(a) |
-| asBinary(a) |
-| `3.14` |
-| `double` |
-| *null* |
-| `dynatrace` |
-| `string` |
-| *null* |
-| `true` |
-| `boolean` |
-| *null* |
-| `ZHluYXRyYWNl` |
-| `binary` |
-| `ZHluYXRyYWNl` |
+**Returns:** `binary`; `null` otherwise.
+
+```dql
+data record(a = "dynatrace"), record(a = decodeBase64ToBinary("ZHluYXRyYWNl"))
+| fieldsAdd type(a), asBinary(a)   // string -> null; binary -> ZHluYXRyYWNl
+```
 
 ## asBoolean
 
-Returns boolean value if the value is `boolean`, otherwise, returns `null`.
+Returns the value if it is `boolean`, otherwise `null`.
 
-#### Syntax
-
-`asBoolean(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | boolean |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = true),
-     record(a = "true"),
-     record(a = 1)
-| fieldsAdd type(a), asBoolean(a)
-
+asBoolean(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | boolean | yes | | Value to cast |
 
-| a |  | type(a) |  | asBoolean(a) |  | `true` |  | `boolean` |  | `true` |  | `true` |  | `string` |  | *null* |  | `1` |  | `long` |  | *null* |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `boolean`; `null` otherwise (string `"true"` -> `null`, long `1` -> `null`).
+
+```dql
+data record(a = true), record(a = "true"), record(a = 1)
+| fieldsAdd type(a), asBoolean(a)   // -> true, null, null
+```
 
 ## asDouble
 
-Returns `double` value if the value is `double`, otherwise, returns `null`.
+Returns the value if it is `double`, otherwise `null`.
 
-#### Syntax
-
-`asDouble(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | double |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `double`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 3),
-     record(a = 3.14),
-     record(a = "3.14")
-| fieldsAdd type(a), asDouble(a)
-
+asDouble(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | double | yes | | Value to cast |
 
-| a |  | type(a) |  | asDouble(a) |  | `3` |  | `long` |  | *null* |  | `3.14` |  | `double` |  | `3.14` |  | `3.14` |  | `string` |  | *null* |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `double`; `null` otherwise. A `long` is not a double: `asDouble(3)` -> `null`.
+
+```dql
+data record(a = 3), record(a = 3.14), record(a = "3.14")
+| fieldsAdd type(a), asDouble(a)   // -> null, 3.14, null
+```
 
 ## asDuration
 
-Returns duration value if the value is `duration`, otherwise, returns `null`.
+Returns the value if it is `duration`, otherwise `null`.
 
-#### Syntax
-
-`asDuration(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | duration |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `duration`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 15s),
-     record(a = 3.14),
-     record(a = timeframe(from: "2019-08-01T09:30:00.000-0400", to: "2019-08-01T16:00:00.000-0400")),
-     record(a = "42"),
-     record(a = "42s")
-| fieldsAdd type(a), asDuration(a)
-
+asDuration(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | duration | yes | | Value to cast |
 
-| a |
-| --- |
-| type(a) |
-| asDuration(a) |
-| `15 s` |
-| `duration` |
-| `15 s` |
-| `3.14` |
-| `double` |
-| *null* |
-| **start**: `2019-08-01T13:30:00.000Z`**end**: `2019-08-01T20:00:00.000Z` |
-| `timeframe` |
-| *null* |
-| `42` |
-| `string` |
-| *null* |
-| `42s` |
-| `string` |
-| *null* |
+**Returns:** `duration`; `null` for double, timeframe, and strings such as `"42"` or `"42s"`.
+
+```dql
+data record(a = 15s), record(a = 3.14), record(a = "42s")
+| fieldsAdd type(a), asDuration(a)   // -> 15 s, null, null
+```
 
 ## asIp
 
-You can use this function to cast to an IP address.
+Casts to an IP address.
 
-#### Syntax
-
-`asIp(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string expression, ip address |  | The expression to cast an expression to an IP address. |  |  |
-
-#### Returns
-
-The data type of the returned value is `ip`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = ip("127.0.0.1")),
-     record(a = "10.0.0.1")
-| fieldsAdd type(a), asIp(a)
-
+asIp(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string expression, ip address | yes | | Expression to cast |
 
-| a |  | type(a) |  | asIp(a) |
-| --- | --- | --- | --- | --- |
-| `127.0.0.1` |  | `ip` |  | `127.0.0.1` |
-| `10.0.0.1` |  | `string` |  | *null* |
+**Returns:** `ip`. Although the parameter lists string, the documented example returns `null` for the string `"10.0.0.1"`; use `toIp` to parse strings.
+
+```dql
+data record(a = ip("127.0.0.1")), record(a = "10.0.0.1")
+| fieldsAdd type(a), asIp(a)   // -> 127.0.0.1, null
+```
 
 ## asLong
 
-Returns `long` value if the value is `long`, otherwise `null`.
+Returns the value if it is `long`, otherwise `null`.
 
-#### Syntax
-
-`asLong(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | long |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 3),
-     record(a = 3.14),
-     record(a = "3")
-| fieldsAdd type(a), asLong(a)
-
+asLong(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | long | yes | | Value to cast |
 
-| a |  | type(a) |  | asLong(a) |  | `3` |  | `long` |  | `3` |  | `3.14` |  | `double` |  | *null* |  | `3` |  | `string` |  | *null* |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `long`; `null` otherwise (double `3.14` -> `null`, string `"3"` -> `null`).
+
+```dql
+data record(a = 3), record(a = 3.14), record(a = "3")
+| fieldsAdd type(a), asLong(a)   // -> 3, null, null
+```
 
 ## asNumber
 
-Returns the same value if the value is `integer`, `long`, `double`, otherwise, returns `null`.
+Returns the value unchanged if it is numeric (`integer`, `long`, `double`), otherwise `null`.
 
-#### Syntax
-
-`asNumber(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | double, long |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `double` or `long`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 3),
-     record(a = 3.14),
-     record(a = "3.14")
-| fieldsAdd type(a), asNumber(a)
-
+asNumber(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | double, long | yes | | Value to cast |
 
-| a |  | type(a) |  | asNumber(a) |  | `3` |  | `long` |  | `3` |  | `3.14` |  | `double` |  | `3.14` |  | `3.14` |  | `string` |  | *null* |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `double` or `long` (input type preserved); `null` for strings and other types.
+
+```dql
+data record(a = 3), record(a = 3.14), record(a = "3.14")
+| fieldsAdd type(a), asNumber(a)   // -> 3, 3.14, null
+```
 
 ## asRecord
 
-Returns record value if the value is `record`, otherwise, returns `null`.
+Returns the value if it is a `record`, otherwise `null`.
 
-#### Syntax
-
-`asRecord(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | record |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `record`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = record(b = 3)),
-     record(a = 3.14),
-     record(a = "3"),
-     record(a = array(2, 3, 7, 7, 1))
-| fieldsAdd type(a), asRecord(a)
-
+asRecord(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | record | yes | | Value to cast |
 
-| a |
-| --- |
-| type(a) |
-| asRecord(a) |
-| **b**: `3` |
-| `record` |
-| **b**: `3` |
-| `3.14` |
-| `double` |
-| *null* |
-| `3` |
-| `string` |
-| *null* |
-| `[2, 3, 7, 7, 1]` |
-| `array` |
-| *null* |
+**Returns:** `record`; `null` otherwise (including arrays).
+
+```dql
+data record(a = record(b = 3)), record(a = 3.14), record(a = array(2, 3))
+| fieldsAdd type(a), asRecord(a)   // -> {b: 3}, null, null
+```
 
 ## asString
 
-Returns string value if the value is `string`, otherwise, returns `null`.
+Returns the value if it is a `string`, otherwise `null`.
 
-#### Syntax
-
-`asString(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | string |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = array(1, 2, 3)),
-     record(a = 3.14),
-     record(a = "DQL is awesome!"),
-     record(a = record(content = "A nested record"))
-| fieldsAdd type(a), asString(a)
-
+asString(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | string | yes | | Value to cast |
 
-| a |
-| --- |
-| type(a) |
-| asString(a) |
-| `[1, 2, 3]` |
-| `array` |
-| *null* |
-| `3.14` |
-| `double` |
-| *null* |
-| `DQL is awesome!` |
-| `string` |
-| `DQL is awesome!` |
-| **content**: `A nested record` |
-| `record` |
-| *null* |
+**Returns:** `string`; `null` for arrays, numbers, records, etc. (use `toString` to stringify).
+
+```dql
+data record(a = array(1, 2, 3)), record(a = 3.14), record(a = "DQL is awesome!")
+| fieldsAdd type(a), asString(a)   // -> null, null, "DQL is awesome!"
+```
 
 ## asTimeframe
 
-Returns `timeframe` value if the value is `timeframe`, otherwise returns `null`.
+Returns the value if it is a `timeframe`, otherwise `null`.
 
-#### Syntax
-
-`asTimeframe(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | timeframe |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `timeframe`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(timeframe = timeframe(from: "2019-08-01T09:30:00.000-0400", to: "2019-08-01T16:00:00.000-0400")),
-     record(timeframe = timeframe(from: - 24h, to: - 2h)),
-     record(timeframe = "2019-08-01T15:30:00.000-0400/2019-08-01T22:00:00.000-0400")
-| fieldsAdd type(timeframe), asTimeframe(timeframe)
-
+asTimeframe(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | timeframe | yes | | Value to cast |
 
-| timeframe |  | type(timeframe) |  | asTimeframe(timeframe) |  | **start**: `2019-08-01T13:30:00.000Z`**end**: `2019-08-01T20:00:00.000Z` |  | `timeframe` |  | **start**: `2019-08-01T13:30:00.000Z`**end**: `2019-08-01T20:00:00.000Z` |  | **start**: `2023-11-16T10:05:42.927Z`**end**: `2023-11-17T08:05:42.927Z` |  | `timeframe` |  | **start**: `2023-11-16T10:05:42.927Z`**end**: `2023-11-17T08:05:42.927Z` |  | `2019-08-01T15:30:00.000-0400/2019-08-01T22:00:00.000-0400` |  | `string` |  | *null* |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `timeframe`; `null` otherwise, including a `"start/end"` string (use `toTimeframe`).
+
+```dql
+data record(tf = timeframe(from: - 24h, to: - 2h)),
+     record(tf = "2019-08-01T15:30:00.000-0400/2019-08-01T22:00:00.000-0400")
+| fieldsAdd type(tf), asTimeframe(tf)   // -> timeframe, null
+```
 
 ## asTimestamp
 
-Returns `timestamp` value if the value is `timestamp`, otherwise, returns `null`.
+Returns the value if it is a `timestamp`, otherwise `null`. To convert `long`, `double` or `string` values, use [`toTimestamp`](#totimestamp).
 
-Alternatively use the [toTimestamp](#toTimestamp) function to convert a `long`, `double` or `string` value to a value of type `timestamp`.
-
-#### Syntax
-
-`asTimestamp(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | timestamp |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `timestamp`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+asTimestamp(value)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | timestamp | yes | | Value to cast |
+
+**Returns:** `timestamp`; `null` for epoch longs and ISO strings.
+
+```dql
 data record(timestamp = timestamp(2019, 8, 1, 13, 30, 0)),
      record(timestamp = 1564666200000000000),
      record(timestamp = "2019-08-01T09:30:00.000-0400")
 | fieldsAdd type(timestamp), asTimestamp(timestamp)
-
+// -> 2019-08-01T13:30:00.000Z, null, null
 ```
-
-Query result:
-
-| timestamp |  | type(timestamp) |  | asTimestamp(timestamp) |  | `2019-08-01T13:30:00.000Z` |  | `timestamp` |  | `2019-08-01T13:30:00.000Z` |  | `1,564,666,200,000,000,000` |  | `long` |  | *null* |  | `2019-08-01T09:30:00.000-0400` |  | `string` |  | *null* |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## asUid
 
-Returns a `uid` value if the value is `uid`, otherwise returns `null`.
+Returns the value if it is a `uid`, otherwise `null`.
 
-#### Syntax
-
-`asUid(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | uid |  | The value to cast. |  |  |
-
-#### Returns
-
-The data type of the returned value is `uid`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+asUid(value)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | uid | yes | | Value to cast |
+
+**Returns:** `uid`; `null` otherwise.
+
+```dql
 data record(a = uid64(123)), record(a = 123)
-| fields asUid(a)
-
+| fields asUid(a)   // -> 000000000000007b, null
 ```
-
-Query result:
-
-| asUid(a) |  | asUid(a) |  | `000000000000007b` |  | `null` |
-| --- | --- | --- | --- | --- | --- | --- |
 
 ## decode
 
-The decode function allows encoding binary data and strings into a string representation, and the opposite way. There are two types of decode functions, BASE64 and BASE16.
+Decodes Base64 or Base16 (hex) text into a string or binary value. Four functions:
 
-#### Syntax
-
-`decodeBase64ToBinary(expression)`
-
-`decodeBase64ToString(expression)`
-
-`decodeBase16ToBinary(expression)`
-
-`decodeBase16ToString(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string |  | An encoded string that needs to be decoded to a plain string or binary. Retrieves `null` if the encoding format does not match the outcome format. |  |  |
-
-#### Returns
-
-The data type of the returned value is `binary` or `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "RFFMIGlzIGF3ZXNvbWUh"),
-     record(content = "RHluYXRyYWNlIFF1ZXJ5IExhbmd1YWdl")
-| fieldsAdd decodeBase64ToString(content)
-
+decodeBase64ToBinary(expression)
+decodeBase64ToString(expression)
+decodeBase16ToBinary(expression)
+decodeBase16ToString(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string | yes | | Encoded string |
 
-| content |  | decodeBase64ToString(content) |  | `RFFMIGlzIGF3ZXNvbWUh` |  | `DQL is awesome!` |  | `RHluYXRyYWNlIFF1ZXJ5IExhbmd1YWdl` |  | `Dynatrace Query Language` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `binary` (`...ToBinary`) or `string` (`...ToString`). Returns `null` if the encoding format does not match the outcome format.
 
-##### Example 2
-
+```dql
+data record(b64 = "RFFMIGlzIGF3ZXNvbWUh", hex = "44514c20697320617765736f6d6521")
+| fieldsAdd decodeBase64ToString(b64),   // -> "DQL is awesome!"
+            decodeBase16ToString(hex)    // -> "DQL is awesome!"
 ```
-data record(content = "44514c20697320617765736f6d6521"),
-       record(content = "44796e617472616365205175657279204c616e6775616765")
-| fieldsAdd decodeBase16ToString(content)
-
-```
-
-Query result:
-
-| content |  | decodeBase16ToString(content) |  | `44514c20697320617765736f6d6521` |  | `DQL is awesome!` |  | `44796e617472616365205175657279204c616e6775616765` |  | `Dynatrace Query Language` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## encode
 
-The encode function allows encoding binary data and strings into a string representation, and the opposite way. There are two types of encode functions, BASE64 and BASE16.
+Encodes a string or binary value as Base64 or Base16 (lowercase hex) text.
 
-#### Syntax
-
-`encodeBase64(expression)`
-
-`encodeBase16(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string, binary |  | A string or binary expression to encode. |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(content = "DQL is awesome!"),
-     record(content = "Dynatrace Query Language")
-| fieldsAdd encodeBase16(content),
-            encodeBase64(content)
-
+encodeBase64(expression)
+encodeBase16(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string, binary | yes | | Value to encode |
 
-| content |  | encodeBase16(content) |  | encodeBase64(content) |  | `DQL is awesome!` |  | `44514c20697320617765736f6d6521` |  | `RFFMIGlzIGF3ZXNvbWUh` |  | `Dynatrace Query Language` |  | `44796e617472616365205175657279204c616e6775616765` |  | `RHluYXRyYWNlIFF1ZXJ5IExhbmd1YWdl` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `string`.
+
+```dql
+data record(content = "DQL is awesome!")
+| fieldsAdd encodeBase16(content),   // -> 44514c20697320617765736f6d6521
+            encodeBase64(content)    // -> RFFMIGlzIGF3ZXNvbWUh
+```
 
 ## getHighBits
 
-Extracts the most significant bits of an expression. It accepts `uid` or `ip` expression types. For all other types, it returns `null`.
+Most significant 64 bits of a `uid` or `ip` as a `long`.
 
-#### Syntax
-
-`getHighBits(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | uid, ip address |  | The expression from which the most significant bits should be extracted. |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = uid64(123)),
-     record(a = uid128(123, 456)),
-     record(a = uuid(123, 456)),
-	   record(a = ip("127.0.0.1")),
-	   record(a = ip("192.168.0.1")),
-     record(a = ip("2001:0db8:0000:0000:0000:8a2e:0370:7334")),
-     record(a = ip("::1")),
-	   record(a = 1),
-	   record(a = true),
-	   record(a = "foo")
-| fields a, getHighBits(a)
-
+getHighBits(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | uid, ip address | yes | | Value to split |
 
-| a |  | getHighBits(a) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `000000000000007b` |  | `0` |  | `000000000000007b00000000000001c8` |  | `123` |  | `00000000-0000-007b-0000-0000000001c8` |  | `123` |  | `127.0.0.1` |  | `0` |  | `192.168.0.1` |  | `0` |  | `2001:0db8::8a2e:0370:7334` |  | `2306139568115548160` |  | `::0001` |  | `0` |  | `1` |  | ***null*** |  | `true` |  | ***null*** |  | `foo` |  | ***null*** |
+**Returns:** `long`; `null` for any other type. `uid64` and IPv4 addresses return `0` (they fit in the low bits).
+
+```dql
+data record(a = uid128(123, 456)), record(a = ip("2001:0db8:0000:0000:0000:8a2e:0370:7334")), record(a = "foo")
+| fields a, getHighBits(a)   // -> 123, 2306139568115548160, null
+```
 
 ## getLowBits
 
-Extracts the least significant bits of an expression. It accepts `uid` or `ip` expression types. For all other types, it returns `null`.
+Least significant 64 bits of a `uid` or `ip` as a `long`.
 
-#### Syntax
-
-`getLowBits(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | uid, ip address |  | The expression from which to extract the least significant bits. |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = uid64(123)),
-     record(a = uid128(123, 456)),
-     record(a = uuid(123, 456)),
-	   record(a = ip("127.0.0.1")),
-	   record(a = ip("192.168.0.1")),
-     record(a = ip("2001:0db8:0000:0000:0000:8a2e:0370:7334")),
-     record(a = ip("::1")),
-	   record(a = 1),
-	   record(a = true),
-	   record(a = "foo")
-| fields a, getLowBits(a)
-
+getLowBits(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | uid, ip address | yes | | Value to split |
 
-| a |  | getLowBits(a) |  | `000000000000007b` |  | `123` |  | `000000000000007b00000000000001c8` |  | `456` |  | `00000000-0000-007b-0000-0000000001c8` |  | `456` |  | `127.0.0.1` |  | `2130706433` |  | `192.168.0.1` |  | `-1062731775` |  | `2001:0db8::8a2e:0370:7334` |  | `151930230829876` |  | `::0001` |  | `1` |  | `1` |  | ***null*** |  | `true` |  | ***null*** |  | `foo` |  | ***null*** |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `long`; `null` for any other type. Values are signed: `ip("192.168.0.1")` -> `-1062731775`.
+
+```dql
+data record(a = uid64(123)), record(a = uuid(123, 456)), record(a = ip("127.0.0.1")), record(a = 1)
+| fields a, getLowBits(a)   // -> 123, 456, 2130706433, null
+```
 
 ## hexStringToNumber
 
-Converts a hexadecimal string to a number.
+Parses a hexadecimal string into a number. The `0x`/`0X` prefix is optional.
 
-#### Syntax
-
-`hexStringToNumber(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string expression |  | The string expression that will be converted to a number. |  |  |
-
-#### Returns
-
-The data type of the returned value is `double` or `long`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = "0x7f"),
-     record(a = "100"),
-     record(a = "0X80000000")
-| fieldsAdd hexStringToNumber(a)
-
+hexStringToNumber(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string expression | yes | | Hex text |
 
-| a |  | hexStringToNumber(a) |  | `0x7f` |  | `127` |  | `100` |  | `256` |  | `0X80000000` |  | `2,147,483,648` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `double` or `long`.
+
+```dql
+data record(a = "0x7f"), record(a = "100"), record(a = "0X80000000")
+| fieldsAdd hexStringToNumber(a)   // -> 127, 256, 2147483648
+```
 
 ## isUid128
 
-Tests if a `uid` value is of subtype `uid128`.
+Tests whether a `uid` has subtype `uid128`.
 
-#### Syntax
-
-`isUid128(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | uid |  | The uid expression that will be checked if it is of subtype uid128. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = uid64(123)),
-     record(a = toUid("000000000000007c")),
-     record(a = uid128(123, 456)),
-     record(a = toUid("000000000000007c00000000000001c8")),
-     record(a = uuid(123, 456)),
-     record(a = toUid("00000000-0000-007c-0000-0000000001c8"))
-| fieldsAdd isUid128(a)
-
+isUid128(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | uid | yes | | uid to test |
 
-| a |  | isUid128(a) |  | `000000000000007b` |  | `false` |  | `000000000000007c` |  | `false` |  | `000000000000007b00000000000001c8` |  | `true` |  | `000000000000007c00000000000001c8` |  | `true` |  | `00000000-0000-007b-0000-0000000001c8` |  | `false` |  | `00000000-0000-007c-0000-0000000001c8` |  | `false` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `boolean`. A `uuid` is not `uid128` (-> `false`). `toUid` on a 32-hex-digit string yields `uid128`.
 
 ## isUid64
 
-Tests if a `uid` value is of subtype `uid64`.
+Tests whether a `uid` has subtype `uid64`.
 
-#### Syntax
-
-`isUid64(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | uid |  | The uid expression that will be checked if it is of subtype uid64. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = uid64(123)),
-     record(a = toUid("000000000000007c")),
-     record(a = uid128(123, 456)),
-     record(a = toUid("000000000000007c00000000000001c8")),
-     record(a = uuid(123, 456)),
-     record(a = toUid("00000000-0000-007c-0000-0000000001c8"))
-| fieldsAdd isUid64(a)
-
+isUid64(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | uid | yes | | uid to test |
 
-| a |  | isUid64(a) |  | `000000000000007b` |  | `true` |  | `000000000000007c` |  | `true` |  | `000000000000007b00000000000001c8` |  | `false` |  | `000000000000007c00000000000001c8` |  | `false` |  | `00000000-0000-007b-0000-0000000001c8` |  | `false` |  | `00000000-0000-007c-0000-0000000001c8` |  | `false` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `boolean`. `toUid` on a 16-hex-digit string yields `uid64`.
 
 ## isUuid
 
-Tests if a `uid` value is of subtype `uuid`.
+Tests whether a `uid` has subtype `uuid`.
 
-#### Syntax
-
-`isUuid(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | uid |  | The uid expression that will be checked if it is of subtype uuid. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+isUuid(expression)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | uid | yes | | uid to test |
+
+**Returns:** `boolean`. `toUid` on a dashed `8-4-4-4-12` string yields `uuid`.
+
+Shared example for the three tests:
+
+```dql
 data record(a = uid64(123)),
-     record(a = toUid("000000000000007c")),
-     record(a = uid128(123, 456)),
      record(a = toUid("000000000000007c00000000000001c8")),
-     record(a = uuid(123, 456)),
      record(a = toUid("00000000-0000-007c-0000-0000000001c8"))
-| fieldsAdd isUuid(a)
-
+| fieldsAdd isUid64(a), isUid128(a), isUuid(a)
 ```
 
-Query result:
-
-| a |  | isUuid(a) |  | `000000000000007b` |  | `false` |  | `000000000000007c` |  | `false` |  | `000000000000007b00000000000001c8` |  | `false` |  | `000000000000007c00000000000001c8` |  | `false` |  | `00000000-0000-007b-0000-0000000001c8` |  | `true` |  | `00000000-0000-007c-0000-0000000001c8` |  | `true` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| a | isUid64 | isUid128 | isUuid |
+|---|---|---|---|
+| `000000000000007b` | true | false | false |
+| `000000000000007c00000000000001c8` | false | true | false |
+| `00000000-0000-007c-0000-0000000001c8` | false | false | true |
 
 ## numberToHexString
 
-Converts a number to a hexadecimal string.
+Formats a number as a lowercase hexadecimal string (no `0x` prefix).
 
-#### Syntax
-
-`numberToHexString(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | numeric expression |  | The numeric expression that will be converted to a hexadecimal string. |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 127),
-     record(a = 256),
-     record(a = 2147483648)
-| fieldsAdd numberToHexString(a)
-
+numberToHexString(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | numeric expression | yes | | Number to format |
 
-| a |  | numberToHexString(a) |  | `127` |  | `7f` |  | `256` |  | `100` |  | `2,147,483,648` |  | `80000000` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `string`.
+
+```dql
+data record(a = 127), record(a = 256), record(a = 2147483648)
+| fieldsAdd numberToHexString(a)   // -> 7f, 100, 80000000
+```
 
 ## toArray
 
-Returns the value if it is an `array`. Otherwise, converts a value to the single element array holding that value.
+Returns arrays unchanged; wraps any other value in a single-element array.
 
-#### Syntax
-
-`toArray(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | array, boolean, double, duration, ip, long, record, string, timeframe, timestamp |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `array`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = array(2, 3, 7, 7, 1)),
-     record(a = "DQL is awesome!"),
-     record(a = 3.14)
-| fieldsAdd type(a), toArray(a)
-
+toArray(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | array, boolean, double, duration, ip, long, record, string, timeframe, timestamp | yes | | Value to wrap |
 
-| a |  | type(a) |  | toArray(a) |  | `[2, 3, 7, 7, 1]` |  | `array` |  | `[2, 3, 7, 7, 1]` |  | `DQL is awesome!` |  | `string` |  | `[DQL is awesome!]` |  | `3.14` |  | `double` |  | `[3.14]` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `array`.
+
+```dql
+data record(a = array(2, 3)), record(a = "DQL is awesome!"), record(a = 3.14)
+| fieldsAdd toArray(a)   // -> [2, 3], ["DQL is awesome!"], [3.14]
+```
 
 ## toBoolean
 
-Converts a value to Boolean if the value is of a suitable type. If the argument is an array, the element at position 0 is converted.
+Converts a value to `boolean`. For an array argument, element 0 is converted.
 
-Use [`asBoolean(value)`](/platform/grail/dynatrace-query-language/functions/conversion-and-casting-functions#asBoolean) function to return if the value is `boolean` or `variant<boolean>`, otherwise `null`.
-
-Converts string values `true` or `TRUE` to a Boolean `true`.The comparison is case insensitive. Converts other values to Boolean `false`. Converts numeric value 0 to Boolean `false`. Converts other numeric values to Boolean `true`.
-
-#### Syntax
-
-`toBoolean(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | boolean, double, long, string, array |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = true),
-     record(a = "true"),
-     record(a = "yes"),
-     record(a = 0),
-     record(a = 1),
-     record(a = 2)
-| fieldsAdd type(a), toBoolean(a)
-
+toBoolean(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | boolean, double, long, string, array | yes | | Value to convert |
 
-| a |  | type(a) |  | toBoolean(a) |  | `true` |  | `boolean` |  | `true` |  | `true` |  | `string` |  | `true` |  | `yes` |  | `string` |  | *null* |  | `0` |  | `long` |  | `false` |  | `1` |  | `long` |  | `true` |  | `2` |  | `long` |  | `true` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `boolean`.
+- Strings: `"true"` (case-insensitive) -> `true`. The text says other strings become `false`, but the examples show `"yes"` -> `null` and `"false"` -> `false`; do not rely on arbitrary strings mapping to `false`.
+- Numbers: `0` -> `false`, any other number (including negatives and `-0.5`) -> `true`.
+- `null` stays `null`.
 
-##### Example 2
-
-You can use iterative expressions to convert all elements of an array.
-
-```
+```dql
 data record(a = array(true, "false", null, 0, 1, -0.5, -1))
-| fieldsAdd toBoolean(a[])
-
+| fieldsAdd toBoolean(a[])   // -> [true, false, null, false, true, false, true]
 ```
 
-Query result:
+| a | type(a) | toBoolean(a) |
+|---|---|---|
+| `"true"` | string | true |
+| `"yes"` | string | null |
+| `0` | long | false |
+| `2` | long | true |
 
-| a |  | toBoolean(a[]) |  | `[true, "false", null, 0, 1, -0.5, -1]` |  | `[true, false, null, false, true, false, true]` |
-| --- | --- | --- | --- | --- | --- | --- |
+**Note:** in the iterative example `-0.5` became `false`, contradicting "other numeric values -> true"; treat fractional values as undocumented.
 
 ## toDouble
 
-Converts a value to `double` if the value is of a suitable type. If the argument is an `array`, the element at position 0 is converted.
+Converts a value to `double`. For an array argument, element 0 is converted.
 
-Use [`asDouble(value)`](/platform/grail/dynatrace-query-language/functions/conversion-and-casting-functions#asDouble) function to return if the value is `double` or `variant<double>`, otherwise `null`.
-
-#### Syntax
-
-`toDouble(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | double, long, string, boolean, ip, timestamp, duration, array |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `double`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 3),
-     record(a = 3.14),
-     record(a = "3.14"),
-     record(a = true),
-     record(a = toTimestamp("2019-08-01T09:30:00.000-0400")),
-     record(a = 15s),
-     record(a = ip("10.0.0.1"))
-| fieldsAdd type(a), toDouble(a)
-
+toDouble(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | double, long, string, boolean, ip, timestamp, duration, array | yes | | Value to convert |
 
-| a |  | type(a) |  | toDouble(a) |  | `3` |  | `long` |  | `3` |  | `3.14` |  | `double` |  | `3.14` |  | `3.14` |  | `string` |  | `3.14` |  | `true` |  | `boolean` |  | `1` |  | `2019-08-01T13:30:00.000Z` |  | `timestamp` |  | `1,564,666,200,000,000,000` |  | `15 s` |  | `duration` |  | `15,000,000,000` |  | `10.0.0.1` |  | `ip` |  | `167,772,161` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `double`. `true` -> `1`, `false` -> `0`; timestamp -> nanoseconds since epoch; duration -> nanoseconds; ip -> numeric address (`10.0.0.1` -> `167772161`). Unparsable strings (`"1A3"`, `"false"`, `"true"`) -> `null`.
 
-##### Example 2
-
-You can use iterative expressions to convert all elements of an array.
-
-```
+```dql
 data record(a = array("0.85", -1.5, 3, "1A3", false, "false", true, "true", 1.6e-3))
-| fieldsAdd toDouble(a[])
-
+| fieldsAdd toDouble(a[])   // -> [0.85, -1.5, 3, null, 0, null, 1, null, 0.0016]
 ```
-
-Query result:
-
-| a |  | toDouble(a[]) |  | `["0.85", -1.5, 3, "1A3", false, "false", true, "true", 0.0016]` |  | `[0.85, -1.5, 3, null, 0, null, 1, null, 0.0016]` |
-| --- | --- | --- | --- | --- | --- | --- |
 
 ## toDuration
 
-Converts a value to `duration` if the value is of a suitable type. If the argument is an `array`, the element at position 0 is converted.
+Converts a value to `duration`. For an array argument, element 0 is converted.
 
-#### Syntax
-
-`toDuration(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | duration, double, long, string, timeframe, array |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `duration`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 15s),
-     record(a = 3.14),
-     record(a = timeframe(from: "2019-08-01T09:30:00.000-0400", to: "2019-08-01T16:00:00.000-0400")),
-     record(a = "42"),
-     record(a = "42s")
-| fieldsAdd type(a), toDuration(a)
-
+toDuration(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | duration, double, long, string, timeframe, array | yes | | Value to convert |
 
-| a |  | type(a) |  | toDuration(a) |  | `15 s` |  | `duration` |  | `15 s` |  | `3.14` |  | `double` |  | `3 ns` |  | **start**: `2019-08-01T13:30:00.000Z`**end**: `2019-08-01T20:00:00.000Z` |  | `timeframe` |  | `6.5 h` |  | `42` |  | `string` |  | `42 ns` |  | `42s` |  | `string` |  | *null* |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `duration`. Numbers are nanoseconds (`3.14` -> `3 ns`, fraction dropped); numeric strings are nanoseconds (`"42"` -> `42 ns`); a duration literal string such as `"42s"` -> `null`; a timeframe -> its length (`6.5 h` in the example).
 
-##### Example 2
-
-You can use iterative expressions to convert all elements of an array.
-
-```
+```dql
 data record(a = array(15s, 3.14, "42"))
-| fieldsAdd toDuration(a[])
-
+| fieldsAdd toDuration(a[])   // -> [15s, 3ns, 42ns]
 ```
-
-Query result:
-
-| a |  | toDuration(a[]) |  | `[15s, 3.14, "42"]` |  | `[15s, 3ns, 42ns]` |
-| --- | --- | --- | --- | --- | --- | --- |
 
 ## toIp
 
-You can use this function to convert an expression to an IP address.
+Converts an expression to an IP address.
 
-#### Syntax
-
-`toIp(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string expression, ip address |  | The expression to convert an expression to an IP address. |  |  |
-
-#### Returns
-
-The data type of the returned value is `ip`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = ip("127.0.0.1")),
-     record(a = "10.0.0.1"),
-     record(a = "300.0.0.1"),
-     record(a = 1234567890)
-| fieldsAdd type(a), toIp(a)
-
+toIp(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string expression, ip address | yes | | Value to convert |
 
-| a |  | type(a) |  | toIp(a) |  | `127.0.0.1` |  | `ip` |  | `127.0.0.1` |  | `10.0.0.1` |  | `string` |  | `10.0.0.1` |  | `300.0.0.1` |  | `string` |  | *null* |  | `1,234,567,890` |  | `long` |  | `73.150.2.210` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `ip`. Invalid addresses (`"300.0.0.1"`) -> `null`. The example also converts a `long` (`1234567890` -> `73.150.2.210`) although `long` is not in the parameter list.
 
-##### Example 2
-
-You can use iterative expressions to convert all elements of an array.
-
+```dql
+data record(a = "10.0.0.1"), record(a = "300.0.0.1"), record(a = 1234567890)
+| fieldsAdd toIp(a)   // -> 10.0.0.1, null, 73.150.2.210
 ```
-data record(a = array("127.0.0.1", "10.0.0.1", "192.168.0.1"))
-| fieldsAdd toIp(a[])
-
-```
-
-Query result:
-
-| a |  | toIp(a[]) |  | `["127.0.0.1", "10.0.0.1", "192.168.0.1"]` |  | `[127.0.0.1, 10.0.0.1, 192.168.0.1]` |
-| --- | --- | --- | --- | --- | --- | --- |
 
 ## toLong
 
-Converts a value to `long` if the value is of a suitable type. If the argument is an `array`, the element at position 0 is converted.
+Converts a value to `long`. For an array argument, element 0 is converted.
 
-#### Syntax
-
-`toLong(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | long, double, string, boolean, ip, timestamp, duration, array |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `long`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 3),
-     record(a = 3.14),
-     record(a = "3"),
-     record(a = true),
-     record(a = false),
-     record(a = ip("10.0.0.1")),
-     record(a = 15s),
-     record(a = toTimestamp("2019-08-01T09:30:00.000-0400"))
-| fieldsAdd type(a), toLong(a)
-
+toLong(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | long, double, string, boolean, ip, timestamp, duration, array | yes | | Value to convert |
 
-| a |  | type(a) |  | toLong(a) |  | `3` |  | `long` |  | `3` |  | `3.14` |  | `double` |  | `3` |  | `3` |  | `string` |  | `3` |  | `true` |  | `boolean` |  | `1` |  | `false` |  | `boolean` |  | `0` |  | `10.0.0.1` |  | `ip` |  | `167,772,161` |  | `15 s` |  | `duration` |  | `15,000,000,000` |  | `2019-08-01T13:30:00.000Z` |  | `timestamp` |  | `1,564,666,200,000,000,000` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `long`. Doubles are truncated (`3.14` -> `3`); `true`/`false` -> `1`/`0`; ip -> numeric address; duration -> nanoseconds (`15s` -> `15000000000`); timestamp -> nanoseconds since epoch.
 
-##### Example 2
-
-You can use iterative expressions to convert all elements of an array.
-
-```
+```dql
 data record(a = array(3, 3.14, "3", true, false))
-| fieldsAdd toLong(a[])
-
+| fieldsAdd toLong(a[])   // -> [3, 3, 3, 1, 0]
 ```
-
-Query result:
-
-| a |  | toLong(a[]) |  | `[3, 3.14, "3", true, false]` |  | `[3, 3, 3, 1, 0]` |
-| --- | --- | --- | --- | --- | --- | --- |
 
 ## toString
 
 Returns the string representation of a value.
 
-#### Syntax
-
-`toString(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | double, boolean, timestamp, timeframe, duration, ip, array, record |  | Parameter that should be transformed into text form. |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = array(1, 2, 3)),
-     record(a = true),
-     record(a = 3),
-     record(a = 3.14),
-     record(a = 5m),
-     record(a = toIp("127.0.0.1")),
-     record(a = "DQL is awesome!"),
-     record(a = timeframe(from: now() - 5m, to: now())),
-     record(a = toTimestamp("2019-08-01T09:30:00.000-0400")),
-     record(a = record(content = "A nested record"))
-| fieldsAdd type(a), toString(a)
-
+toString(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | double, boolean, timestamp, timeframe, duration, ip, array, record | yes | | Value to render |
 
-| a |  | type(a) |  | toString(a) |  | `[1, 2, 3]` |  | `array` |  | `[1, 2, 3]` |  | `true` |  | `boolean` |  | `true` |  | `3` |  | `long` |  | `3` |  | `3.14` |  | `double` |  | `3.14` |  | `5 min` |  | `duration` |  | `"05:00.000000000"` |  | `127.0.0.1` |  | `ip` |  | `"127.0.0.1"` |  | `DQL is awesome!` |  | `string` |  | `DQL is awesome!` |  | **start**: `2023-11-17T10:00:43.724Z`**end**: `2023-11-17T10:05:43.724Z` |  | `timeframe` |  | `"2023-11-17T10:00:43.724031180 +0000/2023-11-17T10:05:43.724031180 +0000"` |  | `2019-08-01T13:30:00.000Z` |  | `timestamp` |  | `"2019-08-01T13:30:00.000000000 +0000"` |  | **content**: `A nested record` |  | `record` |  | `{"content":"A nested record"}` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `string`. Notable formats from the examples: duration `5m` -> `"05:00.000000000"`; timestamp -> `"2019-08-01T13:30:00.000000000 +0000"`; timeframe -> `"<start> +0000/<end> +0000"`; record -> JSON (`{"content":"A nested record"}`); arrays -> `[1, 2, 3]`. `long` and `string` inputs also work in the example.
 
 ## toTimeframe
 
-Converts a value to `timeframe` if the value is of a suitable type. If the argument is an `array`, the element at position 0 is converted.
+Converts a value to `timeframe`. For an array argument, element 0 is converted.
 
-#### Syntax
-
-`toTimeframe(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | timeframe, string, array |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `timeframe`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(timeframe = timeframe(from: "2019-08-01T09:30:00.000-0400", to: "2019-08-01T16:00:00.000-0400")),
-     record(timeframe = timeframe(from: - 24h, to: - 2h)),
-     record(timeframe = "2019-08-01T09:30:00.000-0400/2019-08-01T16:00:00.000-0400")
-| fieldsAdd type(timeframe), toTimeframe(timeframe)
-
+toTimeframe(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | timeframe, string, array | yes | | Value to convert |
 
-| timeframe |  | type(timeframe) |  | toTimeframe(timeframe) |  | **start**: `2019-08-01T13:30:00.000Z`**end**: `2019-08-01T20:00:00.000Z` |  | `timeframe` |  | **start**: `2019-08-01T13:30:00.000Z`**end**: `2019-08-01T20:00:00.000Z` |  | **start**: `2023-11-16T10:05:43.784Z`**end**: `2023-11-17T08:05:43.784Z` |  | `timeframe` |  | **start**: `2023-11-16T10:05:43.784Z`**end**: `2023-11-17T08:05:43.784Z` |  | `2019-08-01T09:30:00.000-0400/2019-08-01T16:00:00.000-0400` |  | `string` |  | **start**: `2019-08-01T13:30:00.000Z`**end**: `2019-08-01T20:00:00.000Z` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `timeframe`. Strings use the `start/end` form.
 
-##### Example 2
-
-You can use iterative expressions to convert all elements of an array.
-
+```dql
+data record(tf = "2019-08-01T09:30:00.000-0400/2019-08-01T16:00:00.000-0400")
+| fieldsAdd toTimeframe(tf)   // -> start 2019-08-01T13:30:00.000Z, end 2019-08-01T20:00:00.000Z
 ```
-data record(a = array("2019-08-01T09:30:00.000-0400/2019-08-01T16:00:00.000-0400",
-                      "2019-08-01T15:30:00.000-0400/2019-08-01T22:00:00.000-0400"))
-| fieldsAdd toTimeframe(a[])
-
-```
-
-Query result:
-
-| a |  | toTimeframe(a[]) |  | `["2019-08-01T09:30:00.000-0400/2019-08-01T16:00:00.000-0400", "2019-08-01T15:30:00.000-0400/2019-08-01T22:00:00.000-0400"]` |  | [**start**:`2019-08-01T13:30:00.000Z` **end**:`2019-08-01T20:00:00.000Z`, **start**:`2019-08-01T19:30:00.000Z` **end**:`2019-08-02T02:00:00.000Z`] |
-| --- | --- | --- | --- | --- | --- | --- |
 
 ## toTimestamp
 
-Converts a value to `timestamp` if the value is of a suitable type. If the argument is an ARRAY, the element at position 0 is converted.
+Converts a value to `timestamp`. For an array argument, element 0 is converted. Use `asTimestamp` if you only want values that already are timestamps.
 
-Use [`asTimestamp(<value>)`](/platform/grail/dynatrace-query-language/functions/conversion-and-casting-functions#asTimestamp) function to return if the value is `timestamp` or `variant<timestamp>`, otherwise `null`.
-
-#### Syntax
-
-`toTimestamp(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | timestamp, double, long , string, array |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `timestamp`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(timestamp = toTimestamp("2019-08-01T09:30:00.000-0400")),
-     record(timestamp = 1564666200000000000),
-     record(timestamp = "2019-08-01T09:30:00.000-0400")
-| fieldsAdd type(timestamp), toTimestamp(timestamp)
-
+toTimestamp(value)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | timestamp, double, long, string, array | yes | | Value to convert |
 
-| timestamp |  | type(timestamp) |  | toTimestamp(timestamp) |  | `2019-08-01T13:30:00.000Z` |  | `timestamp` |  | `2019-08-01T13:30:00.000Z` |  | `1,564,666,200,000,000,000` |  | `long` |  | `2019-08-01T13:30:00.000Z` |  | `2019-08-01T09:30:00.000-0400` |  | `string` |  | `2019-08-01T13:30:00.000Z` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `timestamp`. Numbers are nanoseconds since epoch; strings are ISO-8601 with offset.
 
-##### Example 2
-
-You can use iterative expressions to convert all elements of an array.
-
-```
+```dql
 data record(a = array(toTimestamp("2019-08-01T09:30:00.000-0400"),
-                                              1564666200000000000,
-                                  "2019-08-01T09:30:00.000-0400"))
-| fieldsAdd toTimestamp(a[])
-
+                      1564666200000000000,
+                      "2019-08-01T09:30:00.000-0400"))
+| fieldsAdd toTimestamp(a[])   // -> three times 2019-08-01T13:30:00.000Z
 ```
-
-Query result:
-
-| a |  | toTimestamp(a[]) |  | `[2019-08-01T13:30:00.000Z, 1564666200000000000, "2019-08-01T09:30:00.000-0400"]` |  | `[2019-08-01T13:30:00.000Z, 2019-08-01T13:30:00.000Z, 2019-08-01T13:30:00.000Z]` |
-| --- | --- | --- | --- | --- | --- | --- |
 
 ## toUid
 
-Converts a value to `uid` if the value is of a suitable type.
+Converts a value to `uid`. For an array argument, element 0 is converted.
 
-#### Syntax
-
-`toUid(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | number, string, uid, array |  | Any convertible value. If the argument is an `array`, the element at position 0 is converted. |  |  |
-
-#### Returns
-
-The data type of the returned value is `uid`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = "550e8400-e29b-41d4-a716-446655440000", b = 123, c = uid64(456), d=array(123))
+toUid(value)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | number, string, uid, array | yes | | Value to convert |
+
+**Returns:** `uid`. The subtype follows the input: number -> `uid64`; 16 hex digits -> `uid64`; 32 hex digits -> `uid128`; dashed UUID string -> `uuid`.
+
+```dql
+data record(a = "550e8400-e29b-41d4-a716-446655440000", b = 123, c = uid64(456), d = array(123))
 | fields toUid(a), toUid(b), toUid(c), toUid(d)
-
+// -> 550e8400-e29b-41d4-a716-446655440000, 000000000000007b, 00000000000001c8, 000000000000007b
 ```
-
-Query result:
-
-| toUid(a) |  | toUid(b) |  | toUid(c) |  | toUid(d) |  | `550e8400-e29b-41d4-a716-446655440000` |  | `000000000000007bt` |  | `00000000000001c8` |  | `000000000000007b` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-##### Example 2
-
-You can use iterative expressions to convert all elements of an array.
-
-```
-data record(a = array("550e8400-e29b-41d4-a716-446655440000", "000000000000007c"))
-| fieldsAdd toUid(a[])
-
-```
-
-| a |  | toUid(a[]) |  | `["550e8400-e29b-41d4-a716-446655440000", "000000000000007c"]` |  | `[550e8400-e29b-41d4-a716-446655440000, 000000000000007c]` |
-| --- | --- | --- | --- | --- | --- | --- |
 
 ## type
 
-Returns the type of a value as a `string`.
+Returns the type name of a value as a `string`.
 
-#### Syntax
-
-`type(expression [, withSubtype])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | array, boolean, double, duration, ip, long, record, string, timeframe, timestamp |  |  |  |  |
-|  |  |  |  |  |  |  |
-| withSubtype |  | boolean |  |  |  |  |
-| Whether the subtype information should be included. |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-#### Returns
-
-The data type of the returned value is `string`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = array(1, 2, 3)),
-     record(a = true),
-     record(a = 3),
-     record(a = 3.14),
-     record(a = 5m),
-     record(a = toIp("127.0.0.1")),
-     record(a = toIp("2001:0db8:0000:0000:0000:8a2e:0370:7334")),
-     record(a = "DQL is awesome!"),
-     record(a = timeframe(from: now() - 5m, to: now())),
-     record(a = toTimestamp("2019-08-01T09:30:00.000-0400")),
-     record(a = record(content = "A nested record")),
-     record(a = uid64(123)),
-     record(a = uid128(123, 456)),
-     record(a = uuid(123, 456))
-| fieldsAdd type(a), type(a, withSubtype:true)
-
+type(expression [, withSubtype])
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | array, boolean, double, duration, ip, long, record, string, timeframe, timestamp | yes | | Value to inspect |
+| withSubtype | boolean | no | not documented (example implies `false`) | Append subtype |
 
-| a |  | type(a) |  | type(a, withSubtype:TRUE) |  | `[1, 2, 3]` |  | `array` |  | `array` |  | `true` |  | `boolean` |  | `boolean` |  | `3` |  | `long` |  | `long` |  | `3.14` |  | `double` |  | `double` |  | `5 min` |  | `duration` |  | `duration` |  | `127.0.0.1` |  | `ip` |  | `ip/ipv4` |  | `2001:0db8::8a2e:0370:7334` |  | `ip` |  | `ip/ipv6` |  | `DQL is awesome!` |  | `string` |  | `string` |  | **start**: `2025-01-10T10:31:17.840Z` **end**: `2025-01-10T10:36:17.840Z` |  | `timeframe` |  | `timeframe` |  | `2019-08-01T13:30:00.000Z` |  | `timestamp` |  | `timestamp` |  | **content**: `A nested record` |  | `record` |  | `record` |  | `000000000000007b` |  | `uid` |  | `uid/uid64` |  | `000000000000007b00000000000001c8` |  | `uid` |  | `uid/uid128` |  | `00000000-0000-007b-0000-0000000001c8` |  | `uid` |  | `uid/uuid` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Returns:** `string`. Values seen: `array`, `boolean`, `long`, `double`, `duration`, `ip`, `string`, `timeframe`, `timestamp`, `record`, `uid`, `binary`, `smartscape_id`. With `withSubtype: true`: `ip/ipv4`, `ip/ipv6`, `uid/uid64`, `uid/uid128`, `uid/uuid`; other types are unchanged.
+
+```dql
+data record(a = toIp("2001:0db8:0000:0000:0000:8a2e:0370:7334")), record(a = uuid(123, 456))
+| fieldsAdd type(a), type(a, withSubtype: true)   // -> ip, ip/ipv6 ; uid, uid/uuid
+```
+
+**Note:** the casting pseudocode above uses `typeOf`; the actual DQL function is `type`.
 
 ## uid128
 
-Creates a `uid` of subtype `uid128` from two `long` expressions.
+Creates a `uid` of subtype `uid128` from two longs.
 
-#### Syntax
-
-`uid128(mostSignificantBits, leastSignificantBits)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| mostSignificantBits |  | long |  | The first `long` expression for the most significant bits of a `uid128`. |  |  |
-| leastSignificantBits |  | long |  | The second `long` expression for the least significant bits of a `uid128`. |  |  |
-
-#### Returns
-
-The data type of the returned value is `uid`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 123, b = 456)
-| fields uid128(a, b)
-
+uid128(mostSignificantBits, leastSignificantBits)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| mostSignificantBits | long | yes | | High 64 bits |
+| leastSignificantBits | long | yes | | Low 64 bits |
 
-| uid128(a, b) |  | `000000000000007b00000000000001c8` |
-| --- | --- | --- |
+**Returns:** `uid`. `uid128(123, 456)` -> `000000000000007b00000000000001c8`.
 
 ## uid64
 
-Creates a `uid` of subtype `uid64` from a `long` expression.
+Creates a `uid` of subtype `uid64` from a long.
 
-#### Syntax
-
-`uid64(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | long |  | The `long` expression for a `uid64`. |  |  |
-
-#### Returns
-
-The data type of the returned value is `uid`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 123)
-| fields uid64(a)
-
+uid64(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | long | yes | | 64-bit value |
 
-| uid64(a) |  | `000000000000007b` |
-| --- | --- | --- |
+**Returns:** `uid`. `uid64(123)` -> `000000000000007b`.
 
 ## uuid
 
-Creates a `uid` of subtype `uuid` from two `long` expressions.
+Creates a `uid` of subtype `uuid` from two longs.
 
-#### Syntax
-
-`uuid(mostSignificantBits, leastSignificantBits)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| mostSignificantBits |  | long |  | The first `long` expression for the most significant bits of a `uuid`. |  |  |
-| leastSignificantBits |  | long |  | The second `long` expression for the least significant bits of a `uuid`. |  |  |
-
-#### Returns
-
-The data type of the returned value is `uid`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = 123, b = 456)
-| fields uuid(a, b)
-
+uuid(mostSignificantBits, leastSignificantBits)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| mostSignificantBits | long | yes | | High 64 bits |
+| leastSignificantBits | long | yes | | Low 64 bits |
 
-| uuid(a, b) |  | `00000000-0000-007b-0000-0000000001c8` |
-| --- | --- | --- |
+**Returns:** `uid`. `uuid(123, 456)` -> `00000000-0000-007b-0000-0000000001c8`.
 
 ## smartscapeId
 
-Creates a smartscapeId from the given string and long expression.
+Builds a `smartscapeId` from an entity type string and a numeric ID.
 
-#### Syntax
-
-`smartscapeId(type, numericId)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| type |  | string |  | The type of smartscapeId as `string`. |  |  |
-| numericId |  | long |  | The numeric id of smartscapeId as `long`. |  |  |
-
-#### Returns
-
-The data type of the returned value is `smartscapeId`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+smartscapeId(type, numericId)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| type | string | yes | | Entity type, e.g. `"HOST"` |
+| numericId | long | yes | | Numeric ID |
+
+**Returns:** `smartscapeId`. The ID is rendered as uppercase 16-digit hex.
+
+```dql
 data record(a = "HOST", b = 123)
-| fields smartscapeId(a, b)
-
+| fields smartscapeId(a, b)   // -> HOST-000000000000007B
 ```
-
-Query result:
-
-| smartscapeId(a, b) |  | `HOST-000000000000007B` |
-| --- | --- | --- |
 
 ## asSmartscapeId
 
-Returns smartscapeId value if the value is `smartscapeId`, otherwise returns `null`.
+Returns the value if it is a `smartscapeId`, otherwise `null`.
 
-#### Syntax
-
-`asSmartscapeId(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | string, smartscapeID |  | The expression to cast as a smartscapeId. |  |  |
-
-#### Returns
-
-The data type of the returned value can be `smartscapeId` or `null`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+asSmartscapeId(value)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | string, smartscapeID | yes | | Value to cast |
+
+**Returns:** `smartscapeId` or `null`. A string that looks like an entity ID is still a string and returns `null`; use `toSmartscapeId` for strings.
+
+```dql
 data record(a = "SERVICE-00590715D82398FE"),
      record(a = toSmartscapeId("SERVICE-00590715D82398FE")),
      record(a = 1)
 | fieldsAdd type(a), asSmartscapeId(a)
-
+// -> string/null ; smartscape_id/SERVICE-00590715D82398FE ; long/null
 ```
-
-Query result:
-
-| a |  | type(a) |  | asSmartscapeId(a) |  | `SERVICE-00590715D82398FE` |  | `string` |  | *null* |  | `SERVICE-00590715D82398FE` |  | `smartscape_id` |  | `SERVICE-00590715D82398FE` |  | `1` |  | `long` |  | *null* |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## toSmartscapeId
 
-Converts a value to `smartscapeId` if the value is of a suitable type. If the argument is an `array`, only the element at position 0 is converted.
+Converts a value to `smartscapeId`. For an array argument, only element 0 is converted.
 
-#### Syntax
-
-`toSmartscapeId(value)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| value |  | string, array |  | The expression to convert to a `smartscapeId` if possible. |  |  |
-
-#### Returns
-
-The data type of the returned value is `smartscapeId`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+toSmartscapeId(value)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| value | string, array | yes | | Entity ID text such as `"SERVICE-02E04D7E459555EC"` |
+
+**Returns:** `smartscapeId`.
+
+```dql
 data record(a = "SERVICE-02E04D7E459555EC", b = array("DISK-000392498B505BD0"))
-| fields toSmartscapeId(a), toSmartscapeId(b)
-
+| fields toSmartscapeId(a), toSmartscapeId(b)   // -> SERVICE-02E04D7E459555EC, DISK-000392498B505BD0
 ```
 
-Query result:
+## Common mistakes
 
-| toSmartscapeId(a) |  | toSmartscapeId(b) |  | `SERVICE-02E04D7E459555EC` |  | `DISK-000392498B505BD0` |
-| --- | --- | --- | --- | --- | --- | --- |
+- `asLong("42")` / `asDouble("3.14")` to parse text -> returns `null`; use `toLong("42")` / `toDouble("3.14")`.
+- `asDouble(longField)` -> `null` for longs; use `asNumber` (keeps long or double) or `toDouble`.
+- `asTimestamp(1564666200000000000)` -> `null`; use `toTimestamp(...)` (nanoseconds since epoch).
+- `asIp("10.0.0.1")` -> `null`; use `toIp("10.0.0.1")`.
+- `asSmartscapeId("HOST-...")` on a string -> `null`; use `toSmartscapeId("HOST-...")`.
+- `toDuration("42s")` -> `null`; numeric strings are nanoseconds (`toDuration("42")` = `42 ns`). Use duration literals (`42s`) instead.
+- `toDuration(3)` expecting 3 seconds -> `3 ns`: numbers are nanoseconds; write a duration literal such as `3s` instead.
+- `toLong(arrayField)` expecting all elements -> only element 0 is converted; use `toLong(arrayField[])`.
+- `toBoolean("yes")` expecting `true` -> `null`; only `"true"` (any case) maps to `true`.
+- `asString(42)` to stringify -> `null`; use `toString(42)`.
+- Comparing `type(x) == "uuid"` -> `type` returns `uid`; use `type(x, withSubtype: true) == "uid/uuid"` or `isUuid(x)`.
+- Expecting `getHighBits(ip("10.0.0.1"))` to be non-zero -> IPv4 lives in the low bits; use `getLowBits`.

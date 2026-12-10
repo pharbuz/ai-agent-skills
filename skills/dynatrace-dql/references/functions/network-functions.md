@@ -1,457 +1,236 @@
-> Source: [https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/functions/network-functions](https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/functions/network-functions)
-
 # Network functions
 
-Functions related to IP addresses.
+Use this file when creating, validating, classifying, masking, matching (including CIDR ranges), or doing arithmetic on IP addresses in DQL.
+
+## Contents
+
+- [ip](#ip) | [ipIn](#ipin) | [ipIsLinkLocal](#ipislinklocal) | [ipIsLoopback](#ipisloopback) | [ipIsPrivate](#ipisprivate) | [ipIsPublic](#ipispublic)
+- [ipMask](#ipmask) | [isIp](#isip) | [isIpV4](#isipv4) | [isIpV6](#isipv6)
+- [IP address mathematical operations](#ip-address-mathematical-operations)
+- [Common mistakes](#common-mistakes)
+
+**Notes for all functions:**
+- Unless stated otherwise, the input may be a `string` or an `ip` value. Related conversion: [`toIp`](conversion-and-casting-functions.md#toip).
+- IPv6 values are displayed in a normalized, zero-padded form (e.g. `::1` -> `::0001`, `2001:0db8:0000:0000:0000:8a2e:0370:7334` -> `2001:0db8::8a2e:0370:7334`).
+- Null-input behavior is not documented except where noted.
 
 ## ip
+Creates an IP address value.
 
-You can use this function to create an IP address.
-
-#### Syntax
-
-`ip(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string, ip address |  | The expression to create a new IP address. |  |  |
-
-#### Returns
-
-The data type of the returned value is `ip`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
+ip(expression)
+```
+
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string, ip address | yes | | Value to convert to an IP address. |
+
+**Returns:** `ip`. `null` for an invalid address (e.g. `"317.0.0.1"`).
+
+```dql
 data record(value = "127.0.0.1"),
-     record(value = "2001:0db8:0000:0000:0000:8a2e:0370:7334"),
-     record(value = "2001:db8::8a2e:370:7334"),
      record(value = "::1"),
      record(value = "317.0.0.1") // invalid IPv4
-| fieldsAdd ip(value)
-
+| fieldsAdd ip(value)   // -> 127.0.0.1, ::0001, null
 ```
-
-Query result:
-
-| value |  | ip(value) |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `127.0.0.1` |  | `127.0.0.1` |  | `2001:0db8:0000:0000:0000:8a2e:0370:7334` |  | `2001:0db8::8a2e:0370:7334` |  | `2001:db8::8a2e:370:7334` |
-| `2001:0db8::8a2e:0370:7334` |  | `::1` |  | `::0001` |  | `317.0.0.1` |  | *null* |
 
 ## ipIn
+Returns `true` if at least one IP address of the first argument is found in the following arguments; behaves like [`in()`](general-functions.md#in). Haystack entries may be CIDR ranges.
 
-This function returns a Boolean which indicates if at least one IP address of the first parameter can be found in the following ones - the same behavior as the in() function.
-
-#### Syntax
-
-`ipIn(needle_expressions, haystack_expressions...)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| needle_expressions |  | string, ip, array of string expressions/IP addresses |  | Represents the IP addresses that needs to be found in the haystack_expressions. |  |  |
-| haystack_expressions |  | string, ip, array of string expressions/ip addresses |  | The variable argument list where the needle_expressions should be found. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = "127.0.0.1", b = "127.0.0.1"),
-     record(a = "127.0.0.1", b = "127.0.0.1/8"),
-     record(a = "127.0.0.1/8", b = "127.0.0.1"),
-     record(a = "127.0.0.1/8", b = "127.0.0.1/16"),
-     record(a = array("127.0.0.1", "10.0.0.1"), b = "127.0.0.1"),
-     record(a = array("127.0.0.1", "10.0.0.1"), b = array("127.0.0.1/8", "10.0.0.2"))
-| fieldsAdd ipIn(a, b)
-
+ipIn(needle_expressions, haystack_expressions...)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| needle_expressions | string, ip, array of string expressions/IP addresses | yes | | Address(es) to look for. |
+| haystack_expressions | string, ip, array of string expressions/ip addresses | yes | | Variable list of addresses or CIDR ranges to search in. |
 
-| a |  | b |  | ipIn(a, b) |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `127.0.0.1` |  | `127.0.0.1` |  | `true` |  | `127.0.0.1` |  | `127.0.0.1/8` |  | `true` |
-| `127.0.0.1/8` |  | `127.0.0.1` |  | `false` |  | `127.0.0.1/8` |  | `127.0.0.1/16` |  | `false` |
-| `[127.0.0.1, 10.0.0.1]` |  | `127.0.0.1` |  | `true` |  | `[127.0.0.1, 10.0.0.1]` |  | `[127.0.0.1/8, 10.0.0.2]` |  | `true` |
+**Returns:** `boolean`.
 
-##### Example 2
+**Notes:**
+- String and `ip` values can be mixed in needle and haystack.
+- A CIDR range on the needle side does not match (see table).
 
+| a (needle) | b (haystack) | `ipIn(a, b)` |
+|---|---|---|
+| `"127.0.0.1"` | `"127.0.0.1/8"` | `true` |
+| `"127.0.0.1/8"` | `"127.0.0.1"` | `false` |
+| `"127.0.0.1/8"` | `"127.0.0.1/16"` | `false` |
+| `array("127.0.0.1", "10.0.0.1")` | `array("127.0.0.1/8", "10.0.0.2")` | `true` |
+
+```dql
+fetch logs
+| filter ipIn(client.ip, "10.0.0.0/8", "192.168.0.0/16")
 ```
-data record(a = ip("127.0.0.1"), b = ip("127.0.0.1")),
-     record(a = array(ip("127.0.0.1"), ip("10.0.0.1")), b = ip("127.0.0.1")),
-     record(a = array(ip("127.0.0.1"), ip("10.0.0.1")), b = array(ip("127.0.0.1"), ip("10.0.0.2")))
-| fieldsAdd ipIn(a, b)
-
-```
-
-Query result:
-
-| a |  | b |  | ipIn(a, b) |
-| --- | --- | --- | --- | --- |
-| `127.0.0.1` |  | `127.0.0.1` |  | `true` |
-| `[127.0.0.1, 10.0.0.1]` |  | `127.0.0.1` |  | `true` |
-| `[127.0.0.1, 10.0.0.1]` |  | `[127.0.0.1, 10.0.0.2]` |  | `true` |
-
-##### Example 3
-
-```
-data record(a = ip("127.0.0.1"), b = "127.0.0.1/8"),
-     record(a = array("127.0.0.1", ip("10.0.0.1")), b = "127.0.0.1"),
-     record(a = array("127.0.0.1", ip("10.0.0.1")), b = array("127.0.0.1/8", ip("10.0.0.2")))
-| fieldsAdd ipIn(a, b)
-
-```
-
-Query result:
-
-| a |  | b |  | ipIn(a, b) |
-| --- | --- | --- | --- | --- |
-| `127.0.0.1` |  | `127.0.0.1/8` |  | `true` |
-| `[127.0.0.1, 10.0.0.1]` |  | `127.0.0.1` |  | `true` |
-| `[127.0.0.1, 10.0.0.1]` |  | `[127.0.0.1/8, 10.0.0.2]` |  | `true` |
+(field name `client.ip` is illustrative.)
 
 ## ipIsLinkLocal
+Checks whether an IP address is link-local.
 
-Checks if an IP address is a link-local IP address.
-
-#### Syntax
-
-`ipIsLinkLocal(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string, ip address |  | The expression to check if it is a particular type of IP address. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = "169.254.0.0"),
-     record(a = "169.254.255.255"),
-     record(a = "169.255.0.0")
-| fieldsAdd ipIsLinkLocal(a)
-
+ipIsLinkLocal(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string, ip address | yes | | Address to check. |
 
-| a |  | ipIsLinkLocal(a) |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `169.254.0.0` |  | `true` |  | `169.254.255.255` |  | `true` |  | `169.255.0.0` |  | `false` |
+**Returns:** `boolean`. Examples: `169.254.0.0` -> `true`, `169.254.255.255` -> `true`, `169.255.0.0` -> `false`.
 
 ## ipIsLoopback
+Checks whether an IP address is a loopback address.
 
-Checks if an IP address is a loopback IP address.
-
-#### Syntax
-
-`ipIsLoopback(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string, ip address |  | The expression to check if it is a particular type of IP address. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = "127.0.0.1"),
-     record(a = "10.0.0.1"),
-     record(a = "::1")
-| fieldsAdd ipIsLoopback(a)
-
+ipIsLoopback(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string, ip address | yes | | Address to check. |
 
-| a |  | ipIsLoopback(a) |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `127.0.0.1` |  | `true` |  | `10.0.0.1` |  | `false` |  | `::1` |  | `true` |
+**Returns:** `boolean`. Examples: `127.0.0.1` -> `true`, `::1` -> `true`, `10.0.0.1` -> `false`.
 
 ## ipIsPrivate
+Checks whether an IP address is private.
 
-Checks if an IP address is a private IP address.
-
-#### Syntax
-
-`ipIsPrivate(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string, ip address |  | The expression to check if it is a particular type of IP address. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = "127.0.0.1"),
-     record(a = "10.0.0.1"),
-     record(a = "::1"),
-     record(a = "172.16.1.1"),
-     record(a = "1.2.3.4")
-| fieldsAdd ipIsPrivate(a)
-
+ipIsPrivate(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string, ip address | yes | | Address to check. |
 
-| a |  | ipIsPrivate(a) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `127.0.0.1` |  | `false` |  | `10.0.0.1` |  | `true` |  | `::1` |  | `false` |  | `172.16.1.1` |  | `true` |  | `1.2.3.4` |  | `false` |
+**Returns:** `boolean`. Examples: `10.0.0.1` -> `true`, `172.16.1.1` -> `true`, `127.0.0.1` -> `false`, `::1` -> `false`, `1.2.3.4` -> `false`.
+
+**Notes:**
+- Loopback addresses are not reported as private.
 
 ## ipIsPublic
+Checks whether an IP address is public.
 
-Checks if an IP address is a public IP address.
-
-#### Syntax
-
-`ipIsPublic(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string, ip address |  | The expression to check if it is a particular type of IP address. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = "1.2.3.4"),
-     record(a = "2001:0db8:0000:0000:0000:8a2e:0370:7334"),
-     record(a = "10.0.0.1"),
-     record(a = "::1")
-| fieldsAdd ipIsPublic(a)
-
+ipIsPublic(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string, ip address | yes | | Address to check. |
 
-| a |  | ipIsPublic(a) |  |  |  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `1.2.3.4` |  | `true` |  | `2001:0db8:0000:0000:0000:8a2e:0370:7334` |  | `true` |  | `10.0.0.1` |  | `false` |  | `::1` |  | `false` |
+**Returns:** `boolean`. Examples: `1.2.3.4` -> `true`, `2001:0db8:0000:0000:0000:8a2e:0370:7334` -> `true`, `10.0.0.1` -> `false`, `::1` -> `false`.
 
 ## ipMask
+Masks an IP address to the given number of leading bits; an optional separate bit count applies to IPv6 addresses.
 
-Masks an IP address with given bits (optional parameter for IPv6 addresses).
-
-#### Syntax
-
-`ipMask(expression, maskBits [, ipv6MaskBits])`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string, ip address |  | The expression to check if it is a particular type of IP address. |  |  |
-
-#### Returns
-
-The data type of the returned value is `ip`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = "127.1.2.3"),
-     record(a = "2001:0db8:0000:0000:0000:8a2e:0370:7334")
-| fieldsAdd ipMask(a, 8),
-            ipMask(a, 16, ipv6MaskBits: 32)
-
+ipMask(expression, maskBits [, ipv6MaskBits])
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string, ip address | yes | | Address to mask. |
+| maskBits | not documented (integer in examples) | yes | | Number of leading bits to keep. |
+| ipv6MaskBits | not documented (integer in examples) | no | not documented | Bits to keep for IPv6 addresses; passed as a named parameter. |
 
-| a |  | ipMask(a, 8) |  | ipMask(a, 16, ipv6MaskBits:32) |
-| --- | --- | --- | --- | --- |
-| `127.1.2.3` |  | `127.0.0.0` |  | `127.1.0.0` |
-| `2001:0db8:0000:0000:0000:8a2e:0370:7334` |  | `2000::0000` |  | `2001:0db8::0000` |
+**Returns:** `ip`.
+
+**Notes:**
+- Without `ipv6MaskBits`, `maskBits` is also applied to IPv6 addresses (per the example below).
+
+| a | `ipMask(a, 8)` | `ipMask(a, 16, ipv6MaskBits: 32)` |
+|---|---|---|
+| `127.1.2.3` | `127.0.0.0` | `127.1.0.0` |
+| `2001:0db8:0000:0000:0000:8a2e:0370:7334` | `2000::0000` | `2001:0db8::0000` |
+
+```dql
+fetch logs
+| summarize count(), by: {subnet = ipMask(client.ip, 24, ipv6MaskBits: 64)}
+```
+(field name `client.ip` is illustrative.)
 
 ## isIp
+Checks whether an expression is (or produces) a valid IPv4 or IPv6 address.
 
-Checks if an expression is an IPv4/v6 address.
-
-#### Syntax
-
-`isIp(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string, ip address |  | The expression to check if it contains/produces an IPv4/v6 address. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = "127.0.0.1"),
-     record(a = "127.0.0."),
-     record(a = toIp("127.0.0.1")),
-     record(a = "2001:0db8:0000:0000:0000:8a2e:0370:7334"),
-     record(a = toIp("2001:0db8:0000:0000:0000:8a2e:0370:7334")),
-     record(a = "2001:0db8:0000:0000:0000:8a2e:0370:")
-| fieldsAdd isIp(a)
-
+isIp(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string, ip address | yes | | Value to check. |
 
-| a |  | isIp(a) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `127.0.0.1` |  | `true` |  | `127.0.0.` |  | `false` |  | `127.0.0.1` |  | `true` |  | `2001:0db8:0000:0000:0000:8a2e:0370:7334` |  | `true` |  | `2001:0db8::8a2e:0370:7334` |  | `true` |  | `2001:0db8:0000:0000:0000:8a2e:0370:` |  | `false` |
+**Returns:** `boolean`. Examples: `"127.0.0.1"` -> `true`, `"127.0.0."` -> `false`, `toIp("2001:0db8:0000:0000:0000:8a2e:0370:7334")` -> `true`, `"2001:0db8:0000:0000:0000:8a2e:0370:"` -> `false`.
 
 ## isIpV4
+Checks whether an expression is a valid IPv4 address.
 
-Checks if an expression is an IPv4 address.
-
-#### Syntax
-
-`isIpV4(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string, ip address |  | The expression to check if it contains/produces an IPv4 address. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = "127.0.0.1"),
-     record(a = "127.0.0."),
-     record(a = toIp("127.0.0.1")),
-     record(a = "2001:0db8:0000:0000:0000:8a2e:0370:7334"),
-     record(a = toIp("2001:0db8:0000:0000:0000:8a2e:0370:7334")),
-     record(a = "2001:0db8:0000:0000:0000:8a2e:0370:")
-| fieldsAdd isIpV4(a)
-
+isIpV4(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string, ip address | yes | | Value to check. |
 
-| a |  | isIpV4(a) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `127.0.0.1` |  | `true` |  | `127.0.0.` |  | `false` |  | `127.0.0.1` |  | `true` |  | `2001:0db8:0000:0000:0000:8a2e:0370:7334` |  | `false` |  | `2001:0db8::8a2e:0370:7334` |  | `false` |  | `2001:0db8:0000:0000:0000:8a2e:0370:` |  | `false` |
+**Returns:** `boolean`. `true` for `"127.0.0.1"` and `toIp("127.0.0.1")`; `false` for IPv6 and malformed values.
 
 ## isIpV6
+Checks whether an expression is a valid IPv6 address.
 
-Checks if an expression is an IPv6 address.
-
-#### Syntax
-
-`isIpV6(expression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |
-| --- | --- | --- | --- | --- | --- | --- |
-| expression |  | string, ip address |  | The expression to check if it contains/produces an IPv6 address. |  |  |
-
-#### Returns
-
-The data type of the returned value is `boolean`.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = "127.0.0.1"),
-     record(a = "127.0.0."),
-     record(a = toIp("127.0.0.1")),
-     record(a = "2001:0db8:0000:0000:0000:8a2e:0370:7334"),
-     record(a = toIp("2001:0db8:0000:0000:0000:8a2e:0370:7334")),
-     record(a = "2001:0db8:0000:0000:0000:8a2e:0370:")
-| fieldsAdd isIpV6(a)
-
+isIpV6(expression)
 ```
 
-Query result:
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| expression | string, ip address | yes | | Value to check. |
 
-| a |  | isIpV6(a) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `127.0.0.1` |  | `false` |  | `127.0.0.` |  | `false` |  | `127.0.0.1` |  | `false` |  | `2001:0db8:0000:0000:0000:8a2e:0370:7334` |  | `true` |  | `2001:0db8::8a2e:0370:7334` |  | `true` |  | `2001:0db8:0000:0000:0000:8a2e:0370:` |  | `false` |
+**Returns:** `boolean`. `true` for full or compressed IPv6 strings and IPv6 `ip` values; `false` for IPv4 and malformed values.
+
+```dql
+data record(a = "127.0.0.1"), record(a = "2001:0db8:0000:0000:0000:8a2e:0370:7334"), record(a = "127.0.0.")
+| fieldsAdd isIp(a), isIpV4(a), isIpV6(a)
+// -> (true, true, false), (true, false, true), (false, false, false)
+```
 
 ## IP address mathematical operations
+The `+` and `-` operators accept IP addresses:
 
--
+- IP address + numeric
+- IP address + IP address
+- IP address - numeric
+- IP address - IP address
 
-IP address + numeric
+The result is an `ip` value. The arithmetic operator type tables also list numeric + IP (long or double on the left) as producing `ip`; see [operators.md](../operators.md#arithmetic-operators).
 
--
-
-IP address + IP address
-
--
-
-IP address - numeric
-
--
-
-IP address - IP address
-
-#### Examples
-
-##### Example 1
-
-```
+```dql
 data record(a = toIp("127.0.0.10"), b = toIp("10.0.0.1"))
-| fieldsAdd a + b, a - b, a + 1, a - 1
-
+| fieldsAdd a + b,   // -> 137.0.0.11
+            a - b,   // -> 117.0.0.9
+            a + 1,   // -> 127.0.0.11
+            a - 1    // -> 127.0.0.9
 ```
 
-Query result:
+**Notes:**
+- Operate on `ip` values (use `toIp()` or `ip()`); string operands are not listed as supported for IP arithmetic.
+- Overflow/underflow behavior is not documented.
 
-| a |  | b |  | a + b |  | a - b |  | a + 1 |  | a - 1 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `127.0.0.10` |  | `10.0.0.1` |  | `137.0.0.11` |  | `117.0.0.9` |  | `127.0.0.11` |  | `127.0.0.9` |
+## Common mistakes
+
+- `filter client_ip ~ "10.0.*"` on an `ip`-typed field -> wildcard search never matches IP values; use `ipIn(client_ip, "10.0.0.0/8")`.
+- `ipIn("10.0.0.0/8", ip)` (CIDR as needle) -> put the address first and the CIDR range(s) after: `ipIn(ip, "10.0.0.0/8")`.
+- Assuming `ipIsPrivate` covers loopback -> `127.0.0.1` and `::1` return `false`; check `ipIsLoopback` separately.
+- `"10.0.0.1" + 1` on a string -> convert first: `toIp("10.0.0.1") + 1`.
+- Expecting `ip()` to fail the query on bad input -> it returns `null`; filter with `isIp()` first if needed.
+- Using `ipMask(a, 24)` on mixed IPv4/IPv6 data expecting /24 only for IPv4 -> IPv6 also gets 24 bits; pass `ipv6MaskBits:` explicitly.

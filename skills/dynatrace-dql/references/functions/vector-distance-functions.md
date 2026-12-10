@@ -1,151 +1,116 @@
-> Source: [https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/functions/vector-distance-functions](https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/functions/vector-distance-functions)
-
 # Vector distance functions
 
-## vectorL1Distance
+Use this file when you need to compare numeric arrays as vectors — typically embedding vectors — to find the records most similar to a given vector (lowest distance).
 
-Calculates the taxicab distance between numeric array expressions. It can be used to query embedding vectors that are most similar (for example, have the lowest distance) to a given vector.
+## Choosing between vector distance functions
 
-#### Syntax
+| Function | Metric | Identical vectors | Typical use |
+|---|---|---|---|
+| `vectorL1Distance` | Taxicab (Manhattan): sum of absolute differences | `0` | Sum of per-dimension differences. |
+| `vectorL2Distance` | Euclidean: straight-line distance | `0` | Sensitive to vector magnitude. |
+| `vectorCosineDistance` | Cosine distance (angle-based) | `0` | Compares direction only, ignores magnitude. |
+| `vectorInnerProductDistance` | Negative dot product | not `0` (e.g. `-5` for `[1, 2]`·`[1, 2]`) | More negative = more similar. |
 
-`vectorL1Distance(firstExpression, secondExpression)`
+For all four: lower = more similar, so `sort ... asc` and `limit` gives the nearest neighbors.
 
-#### Parameters
+**Shared signature and behavior**
+- Syntax: `functionName(firstExpression, secondExpression)`, both required `array` expressions.
+- **Returns:** `double`. Returns `null` when the arrays differ in length or contain non-numeric elements. Integer and floating-point arrays give the same result.
 
-| Parameter |  | Type |  | Description |  | Required |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| firstExpression |  | array |  | The first vector between which the distance should be computed |  |  |  | secondExpression |  | array |  | The second vector between which the distance should be computed |  |  |
+| Parameter | Type | Req. | Default | Description |
+|---|---|---|---|---|
+| firstExpression | array | yes | | First vector. |
+| secondExpression | array | yes | | Second vector. |
 
-#### Returns
+Shared example (append one of the functions):
 
-The data type of the returned value is `double`. Returns `null` for arrays of different lengths and arrays of other types.
-
-#### Examples
-
-##### Example 1
-
-```
-data record(a = array(1, 1, 1), b = array(1, 2, 3)),
-     record(a = array(1.0, 1.0, 1.0), b = array(1.0, 2.0, 3.0)),
-     record(a = array(1, 2), b = array(1, 2)),
-     record(a = array(1, 2), b = array(1, 2, 3)),
-     record(a = array(1, 2), b = array(1, "foo"))
-| fields a, b, vectorL1Distance(a, b)
-
-```
-
-Query result:
-
-| a |  | b |  | vectorL1Distance(a, b) |  | `[1, 1, 1]` |  | `[1, 2, 3]` |  | `3.00` |  | `[1.00, 1.00, 1.00]` |  | `[1.00, 2.00, 3.00]` |  | `3.00` |  | `[1, 2]` |  | `[1, 2]` |  | `0.00` |  | `[1, 2]` |  | `[1, 2, 3]` |  | *null* |  | `[1, 2]` |  | `[1, foo]` |  | *null* |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-## vectorL2Distance
-
-Calculates the Euclidean distance between numeric array expressions. It can be used to query embedding vectors that are most similar (for example, have the lowest distance) to a given vector.
-
-#### Syntax
-
-`vectorL2Distance(firstExpression, secondExpression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| firstExpression |  | array |  | The first vector between which the distance should be computed |  |  |  | secondExpression |  | array |  | The second vector between which the distance should be computed |  |  |
-
-#### Returns
-
-The data type of the returned value is `double`. Returns `null` for arrays of different lengths and arrays of other types.
-
-#### Examples
-
-##### Example 1
-
-```
+```dql
 data record(a = array(1, 1, 1), b = array(1, 2, 3)),
      record(a = array(1.0, 1.0, 1.0), b = array(1.0, 2.0, 3.0)),
      record(a = array(1, 2), b = array(1, 2)),
      record(a = array(1, 2), b = array(1, 2, 3)),
      record(a = array(1, 2), b = array(1, "foo"))
 | fields a, b, vectorL2Distance(a, b)
-
 ```
 
-Query result:
+| a | b | L1 | L2 | Cosine | InnerProduct |
+|---|---|---|---|---|---|
+| `[1, 1, 1]` | `[1, 2, 3]` | `3.00` | `2.24` | `0.07` | `-6.00` |
+| `[1.00, 1.00, 1.00]` | `[1.00, 2.00, 3.00]` | `3.00` | `2.24` | `0.07` | `-6.00` |
+| `[1, 2]` | `[1, 2]` | `0.00` | `0.00` | `0.00` | `-5.00` |
+| `[1, 2]` | `[1, 2, 3]` | null | null | null | null |
+| `[1, 2]` | `[1, "foo"]` | null | null | null | null |
 
-| a |  | b |  | vectorL2Distance(a, b) |  | `[1, 1, 1]` |  | `[1, 2, 3]` |  | `2.24` |  | `[1.00, 1.00, 1.00]` |  | `[1.00, 2.00, 3.00]` |  | `2.24` |  | `[1, 2]` |  | `[1, 2]` |  | `0.00` |  | `[1, 2]` |  | `[1, 2, 3]` |  | *null* |  | `[1, 2]` |  | `[1, foo]` |  | *null* |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+## vectorL1Distance
+
+Taxicab (L1) distance between two numeric arrays.
+
+**Syntax**
+```
+vectorL1Distance(firstExpression, secondExpression)
+```
+
+**Returns:** `double`; `null` for arrays of different lengths or non-numeric arrays.
+
+```dql
+data record(a = array(1, 1, 1), b = array(1, 2, 3))
+| fields a, b, vectorL1Distance(a, b)   // -> 3.00
+```
+
+## vectorL2Distance
+
+Euclidean (L2) distance between two numeric arrays.
+
+**Syntax**
+```
+vectorL2Distance(firstExpression, secondExpression)
+```
+
+**Returns:** `double`; `null` for arrays of different lengths or non-numeric arrays.
+
+```dql
+data record(a = array(1, 1, 1), b = array(1, 2, 3))
+| fields a, b, vectorL2Distance(a, b)   // -> 2.24
+```
 
 ## vectorCosineDistance
 
-Calculates the cosine distance between numeric array expressions. It can be used to query embedding vectors that are most similar (for example, have the lowest distance) to a given vector.
+Cosine distance between two numeric arrays.
 
-#### Syntax
-
-`vectorCosineDistance(firstExpression, secondExpression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| firstExpression |  | array |  | The first vector between which the distance should be computed |  |  |  | secondExpression |  | array |  | The second vector between which the distance should be computed |  |  |
-
-#### Returns
-
-The data type of the returned value is `double`. Returns `null` for arrays of different lengths and arrays of other types.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = array(1, 1, 1), b = array(1, 2, 3)),
-     record(a = array(1.0, 1.0, 1.0), b = array(1.0, 2.0, 3.0)),
-     record(a = array(1, 2), b = array(1, 2)),
-     record(a = array(1, 2), b = array(1, 2, 3)),
-     record(a = array(1, 2), b = array(1, "foo"))
-| fields a, b, vectorCosineDistance(a, b)
-
+vectorCosineDistance(firstExpression, secondExpression)
 ```
 
-Query result:
+**Returns:** `double`; `null` for arrays of different lengths or non-numeric arrays.
 
-| a |  | b |  | vectorCosineDistance(a, b) |  | `[1, 1, 1]` |  | `[1, 2, 3]` |  | `0.07` |  | `[1.00, 1.00, 1.00]` |  | `[1.00, 2.00, 3.00]` |  | `0.07` |  | `[1, 2]` |  | `[1, 2]` |  | `0.00` |  | `[1, 2]` |  | `[1, 2, 3]` |  | *null* |  | `[1, 2]` |  | `[1, foo]` |  | *null* |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+```dql
+data record(a = array(1, 1, 1), b = array(1, 2, 3))
+| fields a, b, vectorCosineDistance(a, b)   // -> 0.07
+```
 
 ## vectorInnerProductDistance
 
-Calculates the negative dot product between numeric array expressions. It can be used to query embedding vectors that are most similar to a given vector.
+Negative dot product of two numeric arrays.
 
-#### Syntax
-
-`vectorInnerProductDistance(firstExpression, secondExpression)`
-
-#### Parameters
-
-| Parameter |  | Type |  | Description |  | Required |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| firstExpression |  | array |  | The first vector between which the distance should be computed |  |  |  | secondExpression |  | array |  | The second vector between which the distance should be computed |  |  |
-
-#### Returns
-
-The data type of the returned value is `double`. Returns `null` for arrays of different lengths and arrays of other types.
-
-#### Examples
-
-##### Example 1
-
+**Syntax**
 ```
-data record(a = array(1, 1, 1), b = array(1, 2, 3)),
-     record(a = array(1.0, 1.0, 1.0), b = array(1.0, 2.0, 3.0)),
-     record(a = array(1, 2), b = array(1, 2)),
-     record(a = array(1, 2), b = array(1, 2, 3)),
-     record(a = array(1, 2), b = array(1, "foo"))
-| fields a, b, vectorInnerProductDistance(a, b)
-
+vectorInnerProductDistance(firstExpression, secondExpression)
 ```
 
-Query result:
+**Returns:** `double`; `null` for arrays of different lengths or non-numeric arrays.
 
-| a |  | b |  | vectorInnerProductDistance(a, b) |  | `[1, 1, 1]` |  | `[1, 2, 3]` |  | `-6.00` |  | `[1.00, 1.00, 1.00]` |  | `[1.00, 2.00, 3.00]` |  | `-6.00` |  | `[1, 2]` |  | `[1, 2]` |  | `-5.00` |  | `[1, 2]` |  | `[1, 2, 3]` |  | *null* |  | `[1, 2]` |  | `[1, foo]` |  | *null* |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+**Notes:** the result is negative for positively aligned vectors and is not `0` for identical vectors; only relative ordering is meaningful.
+
+```dql
+data record(a = array(1, 1, 1), b = array(1, 2, 3))
+| fields a, b, vectorInnerProductDistance(a, b)   // -> -6.00
+```
+
+## Common mistakes
+
+- Comparing vectors of different dimensions -> the result is `null`; ensure both arrays have the same length.
+- Arrays containing strings or other non-numeric values (e.g. embeddings stored as strings) -> `null`; convert elements to numbers first.
+- Sorting by distance descending to find the most similar -> lower distance means more similar; sort ascending.
+- Expecting `vectorInnerProductDistance` of identical vectors to be `0` -> it is the negative dot product (e.g. `-5.00` for `[1, 2]`).
+- Comparing distances from different functions against one threshold -> each metric has its own scale.
