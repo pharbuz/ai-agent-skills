@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dynatrace Workflows"
+  short_description: "Design, review, and troubleshoot Dynatrace Workflows (AutomationEngine)"
+  default_prompt: "Use $dt-workflows to design a Dynatrace workflow that notifies my team in Slack when a production problem opens, including the trigger, tasks, permissions, and the workflow JSON."
