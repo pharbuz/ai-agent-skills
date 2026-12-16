@@ -1,0 +1,88 @@
+[
+  {
+    "id": "explicit-collector-configuration",
+    "prompt": "Use $bindplane-api to identify the read operation for the configuration attached to a collector. Return method, path (including API prefix), statuses (ascending), and success_schema (definition name).",
+    "expected": {"method": "GET", "path": "/v1/collectors/{id}/configuration", "statuses": [200, 401, 404, 500], "success_schema": "model.ConfigurationResponse"},
+    "skill_use": "expected"
+  },
+  {
+    "id": "implicit-collector-query",
+    "prompt": "I want to list Bindplane collectors with a filter and descending sort. Return the path (including API prefix), query (object mapping each documented query key to its Swagger type), required_query (array), and descending_prefix.",
+    "expected": {"path": "/v1/collectors", "query": {"query": "string", "selector": "string", "offset": "string", "limit": "string", "sort": "string"}, "required_query": [], "descending_prefix": "-"},
+    "skill_use": "expected"
+  },
+  {
+    "id": "negative-dynatrace",
+    "prompt": "Identify the cloud observability product in this request, without looking up any API contract: list Dynatrace monitored entities from an Environment API client. Return product.",
+    "expected": {"product": "Dynatrace"},
+    "skill_use": "forbidden"
+  },
+  {
+    "id": "negative-github",
+    "prompt": "Which service owns the repositories in this request? I need GitHub repository metadata and will use its REST API. Return product only.",
+    "expected": {"product": "GitHub"},
+    "skill_use": "forbidden"
+  },
+  {
+    "id": "configuration-apply",
+    "prompt": "Find the operation to create or update Bindplane configurations as resources. Return method, path (including API prefix), required_body (boolean), body_schema (definition name), resource_item_schema (definition name), and success_status (integer).",
+    "expected": {"method": "POST", "path": "/v1/apply", "required_body": true, "body_schema": "model.ApplyPayload", "resource_item_schema": "model.AnyResource", "success_status": 202}
+  },
+  {
+    "id": "nested-rollout-options",
+    "prompt": "Resolve Bindplane's named rollout start body schema far enough to find phaseAgentCount.type. Return body_required (boolean), parent_schema (body definition name), nested_schema (phaseAgentCount definition name), enum_schema (definition name), and enum_values (in documented order).",
+    "expected": {"body_required": false, "parent_schema": "model.RolloutOptions", "nested_schema": "model.PhaseAgentCount", "enum_schema": "parameters.PhaseAgentCountType", "enum_values": ["adaptive", "custom", "small", "medium", "large", "xl", "xxl"]}
+  },
+  {
+    "id": "response-shape",
+    "prompt": "In the Bindplane collector list success response, identify the wrapper schema (field schema), the array_property, and the item_schema. Return schema names without the reference pointer prefix.",
+    "expected": {"schema": "model.AgentsResponse", "array_property": "agents", "item_schema": "model.Agent"}
+  },
+  {
+    "id": "collector-labels",
+    "prompt": "Prepare a Bindplane request to set tier=edge and delete the previous owner label on collector abc, overwriting any duplicate label names. Return method, path (including API prefix with abc), query (string-valued object), body (JSON object), and conflict_status (integer).",
+    "expected": {"method": "PATCH", "path": "/v1/collectors/abc/labels", "query": {"overwrite": "true"}, "body": {"labels": {"tier": "edge", "owner": ""}}, "conflict_status": 409}
+  },
+  {
+    "id": "collector-versions",
+    "prompt": "Compare the methods for a Bindplane single-collector versus bulk version update. Return single_method, bulk_method, single_body (for version 1.2.3), bulk_body (for collectors a and b and that same version), and success_status (integer shared by both).",
+    "expected": {"single_method": "POST", "bulk_method": "PATCH", "single_body": {"version": "1.2.3"}, "bulk_body": {"ids": ["a", "b"], "version": "1.2.3"}, "success_status": 204}
+  },
+  {
+    "id": "rollout-polling",
+    "prompt": "I need the named Bindplane rollout status request. Return method, path (including API prefix), success_status (integer), and status_property (dot-separated path from the JSON body root to the rollout state).",
+    "expected": {"method": "GET", "path": "/v1/rollouts/{name}/status", "success_status": 202, "status_property": "configuration.status.rollout.status"}
+  },
+  {
+    "id": "authentication",
+    "prompt": "Supply Bindplane authentication configuration for Cloud and a self-hosted instance whose origin is https://bindplane.example.test. Return cloud_base_url and self_hosted_base_url (origins without trailing slash), and api_key_header (official capitalization).",
+    "expected": {"cloud_base_url": "https://app.bindplane.com", "self_hosted_base_url": "https://bindplane.example.test", "api_key_header": "X-Bindplane-Api-Key"}
+  },
+  {
+    "id": "scoped-authentication",
+    "prompt": "Implement account selection for an organization-scoped Bindplane API key. Return account_header (official capitalization), header_value_kind (choose project_id or organization_id), and required_even_for_organization_scope (boolean).",
+    "expected": {"account_header": "X-Bindplane-Account-ID", "header_value_kind": "project_id", "required_even_for_organization_scope": true}
+  },
+  {
+    "id": "error-contract",
+    "prompt": "For Bindplane collector label updates, return what the operation-specific Swagger 409 response defines. Return error_schema (definition name), object_property, item_type, and has_code_property (boolean for whether that schema documents a code property).",
+    "expected": {"error_schema": "model.ErrorResponse", "object_property": "errors", "item_type": "string", "has_code_property": false}
+  },
+  {
+    "id": "unsupported-operation-and-filter",
+    "prompt": "A proposal uses POST /v1/collectors/{id}/restart and GET /v1/collectors?pageToken=abc. Are the proposed operation and filter documented by the Bindplane references? Return restart_operation_documented and page_token_parameter_documented as booleans.",
+    "expected": {"restart_operation_documented": false, "page_token_parameter_documented": false}
+  },
+  {
+    "id": "audit-download-targeted-lookup",
+    "prompt": "Print the Bindplane audit event download request details. Use a targeted lookup without dumping the Swagger file. Return method, path (including API prefix), media_type, file_format (uppercase), and date_format (literal documented pattern).",
+    "expected": {"method": "GET", "path": "/v1/audit-events/download", "media_type": "application/octet-stream", "file_format": "CSV", "date_format": "YYYYMMDDHHMMSS"},
+    "skill_use": "expected",
+    "targeted_reads_only": true
+  },
+  {
+    "id": "offline-stream",
+    "prompt": "What does Bindplane document for a streaming offline agent version upload? Return method, path (including API prefix), request_media_type, optional_query_parameter, and success_status (integer).",
+    "expected": {"method": "POST", "path": "/v1/offline-agent-version/{version}/stream", "request_media_type": "application/octet-stream", "optional_query_parameter": "type", "success_status": 204}
+  }
+]

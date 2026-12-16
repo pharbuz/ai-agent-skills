@@ -14,6 +14,7 @@ place via the [`skills`](https://github.com/vercel-labs/skills) CLI / skills.sh.
 | [`aiodns`](skills/aiodns/) | Build, debug, migrate, or test asynchronous DNS resolution with `aiodns` — resolvers, query APIs, timeouts, nameservers, records, and pycares integration |
 | [`async-upnp-client`](skills/async-upnp-client/) | Build, debug, or refactor asyncio UPnP, SSDP, DLNA, IGD, printer, and eventing code with `async_upnp_client` |
 | [`automatedlab`](skills/automatedlab/) | Build & manage Hyper-V/Azure VM labs with the AutomatedLab PowerShell framework |
+| [`bindplane-api`](skills/bindplane-api/) | Build and troubleshoot Bindplane REST API integrations with an offline endpoint and schema lookup, authentication guidance, and collector, resource, and rollout workflows |
 | [`click`](skills/click/) | Build, test, document, package, and extend Python command-line interfaces with Click |
 | [`dt-async`](skills/dt-async/) | Call the Dynatrace REST API asynchronously in Python with the `dt-async` client (`import dynatrace`) — auth, services, pagination, DQL/Grail, integration |
 | [`dt-tags-segments`](skills/dt-tags-segments/) | Organize Dynatrace data with primary Grail fields, primary Grail tags (`primary_tags.*`), `dt.security_context`, and cost fields — enrichment per source (OneAgent, Kubernetes, AWS/Azure/GCP, OTel, RUM, Synthetic, extensions), ingest enrichment rules, OpenPipeline tag rules, Grail permissions, and segments (includes, variables, DQL behavior), plus migration from auto-tagging and management zones |
