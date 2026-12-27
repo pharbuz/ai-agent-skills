@@ -1,0 +1,5 @@
+<mj-section padding="24px 0">
+  <mj-column>
+    <mj-image src="https://example.com/logo.png" alt="Example Shop" width="140px" />
+  </mj-column>
+</mj-section>

@@ -1,0 +1,11 @@
+<mjml>
+  <mj-head>
+    <mj-attributes>
+      <mj-all font-family="Arial, Helvetica, sans-serif" />
+      <mj-text font-size="16px" line-height="1.5" color="#1f2933" />
+      <mj-button background-color="#0b5fff" border-radius="6px" font-size="16px" />
+      <mj-class name="heading" font-size="24px" font-weight="700" />
+      <mj-class name="muted" font-size="12px" color="#52606d" />
+    </mj-attributes>
+  </mj-head>
+</mjml>

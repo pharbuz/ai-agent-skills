@@ -1,0 +1,31 @@
+<mjml lang="en" dir="ltr">
+  <mj-head>
+    <mj-title>Order confirmation</mj-title>
+    <mj-preview>Thanks {{ customer }}, we received your order.</mj-preview>
+    <mj-include path="partials/theme.mjml" />
+  </mj-head>
+  <mj-body background-color="#f4f6f8">
+    <mj-include path="partials/header.mjml" />
+    <mj-section background-color="#ffffff">
+      <mj-column>
+        <mj-text mj-class="heading">Thank you, {{ customer }}</mj-text>
+        <mj-text>We are preparing your order.</mj-text>
+        <mj-table>
+          <tr>
+            <th scope="col" style="text-align:left;padding:8px 0;">Item</th>
+            <th scope="col" style="text-align:right;padding:8px 0;">Price</th>
+          </tr>
+          {% for item in items %}
+          <tr>
+            <td style="padding:8px 0;">{{ item.name }}</td>
+            <td style="text-align:right;padding:8px 0;">{{ item.price }}</td>
+          </tr>
+          {% endfor %}
+        </mj-table>
+        <mj-callout accent-color="#0b5fff">Delivery takes <b>two days</b>.</mj-callout>
+        <mj-button href="{{ order_url }}">View your order</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-include path="partials/footer.mjml" />
+  </mj-body>
+</mjml>

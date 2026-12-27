@@ -33,6 +33,7 @@ place via the [`skills`](https://github.com/vercel-labs/skills) CLI / skills.sh.
 | [`hvac`](skills/hvac/) | Talk to HashiCorp Vault from Python with the `hvac` client (`import hvac`) — client setup, auth methods, secrets engines, system backend, and error handling |
 | [`jaeger-legacy`](skills/jaeger-legacy/) | Build, configure, instrument, test, and troubleshoot legacy Jaeger Java Client 0.32.x integrations using OpenTracing |
 | [`keycloak-themes`](skills/keycloak-themes/) | Create, customize, and deploy Keycloak themes for login, account, admin, email, and welcome pages |
+| [`mjml-dotnet`](skills/mjml-dotnet/) | Build, validate, and troubleshoot responsive MJML emails in C#/.NET with Mjml.Net — rendering API, strict validation, includes and safe file loaders, data merging (Liquid/Razor), inline CSS post processors, custom components, full component reference, testing, and differences from Node MJML |
 | [`next-themes`](skills/next-themes/) | Add, configure, debug, or refactor theme switching with `next-themes` in React and Next.js apps |
 | [`opensearch-py`](skills/opensearch-py/) | Build, debug, test, or migrate Python code using the official OpenSearch client package `opensearch-py` (`import opensearchpy`) |
 | [`pyroute2`](skills/pyroute2/) | Build, debug, or refactor Python Linux networking code with `pyroute2` — netlink, routes, links, namespaces, NDB, IPRoute, and WireGuard |

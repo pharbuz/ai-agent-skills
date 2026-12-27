@@ -1,0 +1,4 @@
+interface:
+  display_name: "MJML for .NET"
+  short_description: "Render responsive MJML emails in C#/.NET with Mjml.Net"
+  default_prompt: "Use $mjml-dotnet to add an MJML order confirmation email to my ASP.NET Core app, with strict validation, shared partials, safe data merging, and tests."

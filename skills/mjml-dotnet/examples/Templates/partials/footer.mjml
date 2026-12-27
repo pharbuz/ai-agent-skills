@@ -1,0 +1,5 @@
+<mj-section>
+  <mj-column>
+    <mj-text mj-class="muted" align="center">Example Shop, 1 Main Street, Springfield</mj-text>
+  </mj-column>
+</mj-section>
