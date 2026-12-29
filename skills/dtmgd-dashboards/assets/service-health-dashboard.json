@@ -1,0 +1,823 @@
+{
+  "dashboardMetadata": {
+    "name": "Application health - REPLACE_APPLICATION_NAME",
+    "shared": false,
+    "owner": "REPLACE_OWNER",
+    "dashboardFilter": {
+      "timeframe": "-2h",
+      "managementZone": {
+        "id": "REPLACE_MANAGEMENT_ZONE_ID",
+        "name": "REPLACE_MANAGEMENT_ZONE_NAME"
+      }
+    },
+    "tags": [
+      "service-health"
+    ],
+    "hasConsistentColors": false
+  },
+  "tiles": [
+    {
+      "name": "Markdown",
+      "nameSize": null,
+      "tileType": "MARKDOWN",
+      "configured": true,
+      "bounds": {
+        "top": 0,
+        "left": 0,
+        "width": 1216,
+        "height": 114
+      },
+      "tileFilter": {
+        "timeframe": null,
+        "managementZone": null
+      },
+      "isAutoRefreshDisabled": false,
+      "markdown": "## Application health\nScope: management zone set as the dashboard default.\n\nRead left to right: status, then trends, then the services causing them. Thresholds are examples; align them with your SLOs."
+    },
+    {
+      "name": "Status now",
+      "nameSize": null,
+      "tileType": "HEADER",
+      "configured": true,
+      "bounds": {
+        "top": 114,
+        "left": 0,
+        "width": 1216,
+        "height": 38
+      },
+      "tileFilter": {
+        "timeframe": null,
+        "managementZone": null
+      },
+      "isAutoRefreshDisabled": false
+    },
+    {
+      "name": "Open problems",
+      "nameSize": null,
+      "tileType": "OPEN_PROBLEMS",
+      "configured": true,
+      "bounds": {
+        "top": 152,
+        "left": 0,
+        "width": 304,
+        "height": 152
+      },
+      "tileFilter": {
+        "timeframe": null,
+        "managementZone": null
+      },
+      "isAutoRefreshDisabled": false,
+      "entitySelector": null,
+      "problemSelector": null,
+      "useBackgroundColor": true
+    },
+    {
+      "name": "Service health",
+      "nameSize": null,
+      "tileType": "SERVICES",
+      "configured": true,
+      "bounds": {
+        "top": 304,
+        "left": 0,
+        "width": 304,
+        "height": 152
+      },
+      "tileFilter": {
+        "timeframe": null,
+        "managementZone": null
+      },
+      "isAutoRefreshDisabled": false,
+      "chartVisible": true,
+      "filterConfig": {
+        "type": "SERVICE",
+        "customName": "Service health",
+        "defaultName": "Service health",
+        "chartConfig": {
+          "legendShown": true,
+          "type": "TIMESERIES",
+          "series": [],
+          "resultMetadata": {}
+        },
+        "filtersPerEntityType": {}
+      }
+    },
+    {
+      "name": "Failure rate",
+      "nameSize": null,
+      "tileType": "DATA_EXPLORER",
+      "configured": true,
+      "bounds": {
+        "top": 152,
+        "left": 304,
+        "width": 304,
+        "height": 304
+      },
+      "tileFilter": {
+        "timeframe": null,
+        "managementZone": null
+      },
+      "isAutoRefreshDisabled": false,
+      "customName": "Failure rate",
+      "queries": [
+        {
+          "id": "A",
+          "metric": null,
+          "metricSelector": "((builtin:service.errors.server.count:splitBy():value:default(0))/(builtin:service.requestCount.server:splitBy():value))*(100)",
+          "spaceAggregation": "AUTO",
+          "timeAggregation": "DEFAULT",
+          "splitBy": [],
+          "filterBy": null,
+          "rate": "NONE",
+          "enabled": true
+        }
+      ],
+      "visualConfig": {
+        "type": "SINGLE_VALUE",
+        "global": {},
+        "rules": [
+          {
+            "matcher": "A:",
+            "unitTransform": "%",
+            "valueFormat": "0.00",
+            "properties": {
+              "color": "DEFAULT",
+              "seriesType": null,
+              "alias": "Failure rate"
+            },
+            "seriesOverrides": []
+          }
+        ],
+        "axes": {
+          "xAxis": {
+            "displayName": "",
+            "visible": true
+          },
+          "yAxes": []
+        },
+        "heatmapSettings": {
+          "yAxis": "VALUE"
+        },
+        "thresholds": [
+          {
+            "axisTarget": "LEFT",
+            "queryId": "A",
+            "visible": true,
+            "rules": [
+              {
+                "value": 0,
+                "color": "#7dc540"
+              },
+              {
+                "value": 1,
+                "color": "#f5d30f"
+              },
+              {
+                "value": 5,
+                "color": "#dc172a"
+              }
+            ]
+          }
+        ],
+        "singleValueSettings": {
+          "showTrend": true,
+          "showSparkLine": true,
+          "linkTileColorToThreshold": true
+        }
+      },
+      "queriesSettings": {
+        "resolution": ""
+      },
+      "metricExpressions": [
+        "resolution=Inf&(((builtin:service.errors.server.count:splitBy():value:default(0))/(builtin:service.requestCount.server:splitBy():value))*(100)):limit(100):names",
+        "resolution=null&(((builtin:service.errors.server.count:splitBy():value:default(0))/(builtin:service.requestCount.server:splitBy():value))*(100))"
+      ]
+    },
+    {
+      "name": "Response time (p90)",
+      "nameSize": null,
+      "tileType": "DATA_EXPLORER",
+      "configured": true,
+      "bounds": {
+        "top": 152,
+        "left": 608,
+        "width": 304,
+        "height": 304
+      },
+      "tileFilter": {
+        "timeframe": null,
+        "managementZone": null
+      },
+      "isAutoRefreshDisabled": false,
+      "customName": "Response time (p90)",
+      "queries": [
+        {
+          "id": "A",
+          "metric": null,
+          "metricSelector": "builtin:service.response.server:splitBy():percentile(90)",
+          "spaceAggregation": "AUTO",
+          "timeAggregation": "DEFAULT",
+          "splitBy": [],
+          "filterBy": null,
+          "rate": "NONE",
+          "enabled": true
+        }
+      ],
+      "visualConfig": {
+        "type": "SINGLE_VALUE",
+        "global": {},
+        "rules": [
+          {
+            "matcher": "A:",
+            "unitTransform": "MilliSecond",
+            "valueFormat": "0",
+            "properties": {
+              "color": "DEFAULT",
+              "seriesType": null,
+              "alias": "Response time p90"
+            },
+            "seriesOverrides": []
+          }
+        ],
+        "axes": {
+          "xAxis": {
+            "displayName": "",
+            "visible": true
+          },
+          "yAxes": []
+        },
+        "heatmapSettings": {
+          "yAxis": "VALUE"
+        },
+        "thresholds": [
+          {
+            "axisTarget": "LEFT",
+            "queryId": "A",
+            "visible": true,
+            "rules": [
+              {
+                "value": 0,
+                "color": "#7dc540"
+              },
+              {
+                "value": 500,
+                "color": "#f5d30f"
+              },
+              {
+                "value": 1000,
+                "color": "#dc172a"
+              }
+            ]
+          }
+        ],
+        "singleValueSettings": {
+          "showTrend": true,
+          "showSparkLine": true,
+          "linkTileColorToThreshold": true
+        }
+      },
+      "queriesSettings": {
+        "resolution": ""
+      },
+      "metricExpressions": [
+        "resolution=Inf&(builtin:service.response.server:splitBy():percentile(90)):limit(100):names",
+        "resolution=null&(builtin:service.response.server:splitBy():percentile(90))"
+      ]
+    },
+    {
+      "name": "Throughput",
+      "nameSize": null,
+      "tileType": "DATA_EXPLORER",
+      "configured": true,
+      "bounds": {
+        "top": 152,
+        "left": 912,
+        "width": 304,
+        "height": 304
+      },
+      "tileFilter": {
+        "timeframe": null,
+        "managementZone": null
+      },
+      "isAutoRefreshDisabled": false,
+      "customName": "Throughput",
+      "queries": [
+        {
+          "id": "A",
+          "metric": null,
+          "metricSelector": "builtin:service.requestCount.server:splitBy():value:rate(1m)",
+          "spaceAggregation": "AUTO",
+          "timeAggregation": "DEFAULT",
+          "splitBy": [],
+          "filterBy": null,
+          "rate": "NONE",
+          "enabled": true
+        }
+      ],
+      "visualConfig": {
+        "type": "SINGLE_VALUE",
+        "global": {},
+        "rules": [
+          {
+            "matcher": "A:",
+            "unitTransform": "auto",
+            "valueFormat": "auto",
+            "properties": {
+              "color": "DEFAULT",
+              "seriesType": null,
+              "alias": "Requests per minute"
+            },
+            "seriesOverrides": []
+          }
+        ],
+        "axes": {
+          "xAxis": {
+            "displayName": "",
+            "visible": true
+          },
+          "yAxes": []
+        },
+        "heatmapSettings": {
+          "yAxis": "VALUE"
+        },
+        "thresholds": [],
+        "singleValueSettings": {
+          "showTrend": true,
+          "showSparkLine": true,
+          "linkTileColorToThreshold": false
+        }
+      },
+      "queriesSettings": {
+        "resolution": ""
+      },
+      "metricExpressions": [
+        "resolution=Inf&(builtin:service.requestCount.server:splitBy():value:rate(1m)):limit(100):names",
+        "resolution=null&(builtin:service.requestCount.server:splitBy():value:rate(1m))"
+      ]
+    },
+    {
+      "name": "Trends",
+      "nameSize": null,
+      "tileType": "HEADER",
+      "configured": true,
+      "bounds": {
+        "top": 456,
+        "left": 0,
+        "width": 1216,
+        "height": 38
+      },
+      "tileFilter": {
+        "timeframe": null,
+        "managementZone": null
+      },
+      "isAutoRefreshDisabled": false
+    },
+    {
+      "name": "Response time: median and p90",
+      "nameSize": null,
+      "tileType": "DATA_EXPLORER",
+      "configured": true,
+      "bounds": {
+        "top": 494,
+        "left": 0,
+        "width": 608,
+        "height": 304
+      },
+      "tileFilter": {
+        "timeframe": null,
+        "managementZone": null
+      },
+      "isAutoRefreshDisabled": false,
+      "customName": "Response time: median and p90",
+      "queries": [
+        {
+          "id": "A",
+          "metric": null,
+          "metricSelector": "builtin:service.response.server:splitBy():median",
+          "spaceAggregation": "AUTO",
+          "timeAggregation": "DEFAULT",
+          "splitBy": [],
+          "filterBy": null,
+          "rate": "NONE",
+          "enabled": true
+        },
+        {
+          "id": "B",
+          "metric": null,
+          "metricSelector": "builtin:service.response.server:splitBy():percentile(90)",
+          "spaceAggregation": "AUTO",
+          "timeAggregation": "DEFAULT",
+          "splitBy": [],
+          "filterBy": null,
+          "rate": "NONE",
+          "enabled": true
+        }
+      ],
+      "visualConfig": {
+        "type": "GRAPH_CHART",
+        "global": {},
+        "rules": [
+          {
+            "matcher": "A:",
+            "unitTransform": "MilliSecond",
+            "valueFormat": "0",
+            "properties": {
+              "color": "DEFAULT",
+              "seriesType": "LINE",
+              "alias": "Median"
+            },
+            "seriesOverrides": []
+          },
+          {
+            "matcher": "B:",
+            "unitTransform": "MilliSecond",
+            "valueFormat": "0",
+            "properties": {
+              "color": "DEFAULT",
+              "seriesType": "LINE",
+              "alias": "p90"
+            },
+            "seriesOverrides": []
+          }
+        ],
+        "axes": {
+          "xAxis": {
+            "displayName": "",
+            "visible": true
+          },
+          "yAxes": [
+            {
+              "displayName": "",
+              "visible": true,
+              "min": "AUTO",
+              "max": "AUTO",
+              "position": "LEFT",
+              "queryIds": [
+                "A",
+                "B"
+              ],
+              "defaultAxis": true
+            }
+          ]
+        },
+        "heatmapSettings": {
+          "yAxis": "VALUE"
+        },
+        "thresholds": [],
+        "graphChartSettings": {
+          "connectNulls": false
+        }
+      },
+      "queriesSettings": {
+        "resolution": ""
+      },
+      "metricExpressions": [
+        "resolution=null&(builtin:service.response.server:splitBy():median):limit(100):names,(builtin:service.response.server:splitBy():percentile(90)):limit(100):names"
+      ]
+    },
+    {
+      "name": "Requests and server-side errors",
+      "nameSize": null,
+      "tileType": "DATA_EXPLORER",
+      "configured": true,
+      "bounds": {
+        "top": 494,
+        "left": 608,
+        "width": 608,
+        "height": 304
+      },
+      "tileFilter": {
+        "timeframe": null,
+        "managementZone": null
+      },
+      "isAutoRefreshDisabled": false,
+      "customName": "Requests and server-side errors",
+      "queries": [
+        {
+          "id": "A",
+          "metric": null,
+          "metricSelector": "builtin:service.requestCount.server:splitBy():value",
+          "spaceAggregation": "AUTO",
+          "timeAggregation": "DEFAULT",
+          "splitBy": [],
+          "filterBy": null,
+          "rate": "NONE",
+          "enabled": true
+        },
+        {
+          "id": "B",
+          "metric": null,
+          "metricSelector": "builtin:service.errors.server.count:splitBy():value:default(0)",
+          "spaceAggregation": "AUTO",
+          "timeAggregation": "DEFAULT",
+          "splitBy": [],
+          "filterBy": null,
+          "rate": "NONE",
+          "enabled": true
+        }
+      ],
+      "visualConfig": {
+        "type": "GRAPH_CHART",
+        "global": {},
+        "rules": [
+          {
+            "matcher": "A:",
+            "unitTransform": "auto",
+            "valueFormat": "auto",
+            "properties": {
+              "color": "DEFAULT",
+              "seriesType": "COLUMN",
+              "alias": "Requests"
+            },
+            "seriesOverrides": []
+          },
+          {
+            "matcher": "B:",
+            "unitTransform": "auto",
+            "valueFormat": "auto",
+            "properties": {
+              "color": "DEFAULT",
+              "seriesType": "LINE",
+              "alias": "Server-side errors"
+            },
+            "seriesOverrides": []
+          }
+        ],
+        "axes": {
+          "xAxis": {
+            "displayName": "",
+            "visible": true
+          },
+          "yAxes": [
+            {
+              "displayName": "",
+              "visible": true,
+              "min": "AUTO",
+              "max": "AUTO",
+              "position": "LEFT",
+              "queryIds": [
+                "A"
+              ],
+              "defaultAxis": true
+            },
+            {
+              "displayName": "",
+              "visible": true,
+              "min": "AUTO",
+              "max": "AUTO",
+              "position": "RIGHT",
+              "queryIds": [
+                "B"
+              ],
+              "defaultAxis": true
+            }
+          ]
+        },
+        "heatmapSettings": {
+          "yAxis": "VALUE"
+        },
+        "thresholds": [],
+        "graphChartSettings": {
+          "connectNulls": false
+        }
+      },
+      "queriesSettings": {
+        "resolution": ""
+      },
+      "metricExpressions": [
+        "resolution=null&(builtin:service.requestCount.server:splitBy():value):limit(100):names,(builtin:service.errors.server.count:splitBy():value:default(0)):limit(100):names"
+      ]
+    },
+    {
+      "name": "Which service is responsible?",
+      "nameSize": null,
+      "tileType": "HEADER",
+      "configured": true,
+      "bounds": {
+        "top": 798,
+        "left": 0,
+        "width": 1216,
+        "height": 38
+      },
+      "tileFilter": {
+        "timeframe": null,
+        "managementZone": null
+      },
+      "isAutoRefreshDisabled": false
+    },
+    {
+      "name": "Slowest services (p90)",
+      "nameSize": null,
+      "tileType": "DATA_EXPLORER",
+      "configured": true,
+      "bounds": {
+        "top": 836,
+        "left": 0,
+        "width": 418,
+        "height": 304
+      },
+      "tileFilter": {
+        "timeframe": null,
+        "managementZone": null
+      },
+      "isAutoRefreshDisabled": false,
+      "customName": "Slowest services (p90)",
+      "queries": [
+        {
+          "id": "A",
+          "metric": null,
+          "metricSelector": "builtin:service.response.server:splitBy(\"dt.entity.service\"):percentile(90):sort(value(percentile(90),descending)):limit(10)",
+          "spaceAggregation": "AUTO",
+          "timeAggregation": "DEFAULT",
+          "splitBy": [],
+          "filterBy": null,
+          "rate": "NONE",
+          "enabled": true
+        }
+      ],
+      "visualConfig": {
+        "type": "TOP_LIST",
+        "global": {},
+        "rules": [
+          {
+            "matcher": "A:",
+            "unitTransform": "MilliSecond",
+            "valueFormat": "0",
+            "properties": {
+              "color": "DEFAULT",
+              "seriesType": null,
+              "alias": "Response time p90"
+            },
+            "seriesOverrides": []
+          }
+        ],
+        "axes": {
+          "xAxis": {
+            "displayName": "",
+            "visible": true
+          },
+          "yAxes": []
+        },
+        "heatmapSettings": {
+          "yAxis": "VALUE"
+        },
+        "thresholds": []
+      },
+      "queriesSettings": {
+        "resolution": ""
+      },
+      "metricExpressions": [
+        "resolution=Inf&(builtin:service.response.server:splitBy(\"dt.entity.service\"):percentile(90):sort(value(percentile(90),descending)):limit(10)):limit(100):names"
+      ]
+    },
+    {
+      "name": "Highest failure rate",
+      "nameSize": null,
+      "tileType": "DATA_EXPLORER",
+      "configured": true,
+      "bounds": {
+        "top": 836,
+        "left": 418,
+        "width": 418,
+        "height": 304
+      },
+      "tileFilter": {
+        "timeframe": null,
+        "managementZone": null
+      },
+      "isAutoRefreshDisabled": false,
+      "customName": "Highest failure rate",
+      "queries": [
+        {
+          "id": "A",
+          "metric": null,
+          "metricSelector": "((builtin:service.errors.server.count:splitBy(\"dt.entity.service\"):value:default(0))/(builtin:service.requestCount.server:splitBy(\"dt.entity.service\"):value)*(100)):sort(value(avg,descending)):limit(10)",
+          "spaceAggregation": "AUTO",
+          "timeAggregation": "DEFAULT",
+          "splitBy": [],
+          "filterBy": null,
+          "rate": "NONE",
+          "enabled": true
+        }
+      ],
+      "visualConfig": {
+        "type": "TOP_LIST",
+        "global": {},
+        "rules": [
+          {
+            "matcher": "A:",
+            "unitTransform": "%",
+            "valueFormat": "0.00",
+            "properties": {
+              "color": "DEFAULT",
+              "seriesType": null,
+              "alias": "Failure rate"
+            },
+            "seriesOverrides": []
+          }
+        ],
+        "axes": {
+          "xAxis": {
+            "displayName": "",
+            "visible": true
+          },
+          "yAxes": []
+        },
+        "heatmapSettings": {
+          "yAxis": "VALUE"
+        },
+        "thresholds": [
+          {
+            "axisTarget": "LEFT",
+            "queryId": "A",
+            "visible": true,
+            "rules": [
+              {
+                "value": 0,
+                "color": "#7dc540"
+              },
+              {
+                "value": 1,
+                "color": "#f5d30f"
+              },
+              {
+                "value": 5,
+                "color": "#dc172a"
+              }
+            ]
+          }
+        ]
+      },
+      "queriesSettings": {
+        "resolution": ""
+      },
+      "metricExpressions": [
+        "resolution=Inf&(((builtin:service.errors.server.count:splitBy(\"dt.entity.service\"):value:default(0))/(builtin:service.requestCount.server:splitBy(\"dt.entity.service\"):value)*(100)):sort(value(avg,descending)):limit(10)):limit(100):names"
+      ]
+    },
+    {
+      "name": "Busiest services",
+      "nameSize": null,
+      "tileType": "DATA_EXPLORER",
+      "configured": true,
+      "bounds": {
+        "top": 836,
+        "left": 836,
+        "width": 380,
+        "height": 304
+      },
+      "tileFilter": {
+        "timeframe": null,
+        "managementZone": null
+      },
+      "isAutoRefreshDisabled": false,
+      "customName": "Busiest services",
+      "queries": [
+        {
+          "id": "A",
+          "metric": null,
+          "metricSelector": "builtin:service.requestCount.server:splitBy(\"dt.entity.service\"):value:sort(value(sum,descending)):limit(10)",
+          "spaceAggregation": "AUTO",
+          "timeAggregation": "DEFAULT",
+          "splitBy": [],
+          "filterBy": null,
+          "rate": "NONE",
+          "enabled": true
+        }
+      ],
+      "visualConfig": {
+        "type": "TOP_LIST",
+        "global": {},
+        "rules": [
+          {
+            "matcher": "A:",
+            "unitTransform": "auto",
+            "valueFormat": "auto",
+            "properties": {
+              "color": "DEFAULT",
+              "seriesType": null,
+              "alias": "Requests"
+            },
+            "seriesOverrides": []
+          }
+        ],
+        "axes": {
+          "xAxis": {
+            "displayName": "",
+            "visible": true
+          },
+          "yAxes": []
+        },
+        "heatmapSettings": {
+          "yAxis": "VALUE"
+        },
+        "thresholds": []
+      },
+      "queriesSettings": {
+        "resolution": ""
+      },
+      "metricExpressions": [
+        "resolution=Inf&(builtin:service.requestCount.server:splitBy(\"dt.entity.service\"):value:sort(value(sum,descending)):limit(10)):limit(100):names"
+      ]
+    }
+  ]
+}

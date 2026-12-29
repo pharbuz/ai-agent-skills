@@ -1,0 +1,2466 @@
+{
+    "_comment": "Condensed from the Dynatrace Managed Configuration API v1 OpenAPI document (dashboards). Regenerate from your own cluster if it differs; see references/sources.md.",
+    "tileModels": {
+        "DATA_EXPLORER": "DataExplorerTile",
+        "CUSTOM_CHARTING": "CustomChartingTile",
+        "DTAQL": "UserSessionQueryTile",
+        "MARKDOWN": "MarkdownTile",
+        "IMAGE": "ImageTile",
+        "HOSTS": "FilterableEntityTile",
+        "APPLICATIONS": "FilterableEntityTile",
+        "SERVICES": "FilterableEntityTile",
+        "DATABASES_OVERVIEW": "FilterableEntityTile",
+        "SYNTHETIC_TESTS": "FilterableEntityTile",
+        "APPLICATION_WORLDMAP": "AssignedEntitiesWithMetricTile",
+        "RESOURCES": "AssignedEntitiesWithMetricTile",
+        "THIRD_PARTY_MOST_ACTIVE": "AssignedEntitiesWithMetricTile",
+        "UEM_CONVERSIONS_PER_GOAL": "AssignedEntitiesWithMetricTile",
+        "HOST": "AssignedEntitiesWithMetricTile",
+        "PROCESS_GROUPS_ONE": "AssignedEntitiesWithMetricTile",
+        "SYNTHETIC_SINGLE_WEBCHECK": "SyntheticSingleWebcheckTile",
+        "APPLICATION": "AssignedEntitiesTile",
+        "VIRTUALIZATION": "AssignedEntitiesTile",
+        "AWS": "AssignedEntitiesTile",
+        "SERVICE_VERSATILE": "AssignedEntitiesTile",
+        "SESSION_METRICS": "AssignedEntitiesTile",
+        "USERS": "AssignedEntitiesTile",
+        "UEM_KEY_USER_ACTIONS": "AssignedEntitiesTile",
+        "BOUNCE_RATE": "AssignedEntitiesTile",
+        "UEM_CONVERSIONS_OVERALL": "AssignedEntitiesTile",
+        "UEM_JSERRORS_OVERALL": "AssignedEntitiesTile",
+        "MOBILE_APPLICATION": "AssignedEntitiesTile",
+        "SYNTHETIC_SINGLE_EXT_TEST": "AssignedEntitiesTile",
+        "SYNTHETIC_HTTP_MONITOR": "AssignedEntitiesTile",
+        "DATABASE": "AssignedEntitiesTile",
+        "CUSTOM_APPLICATION": "AssignedEntitiesTile",
+        "APPLICATION_METHOD": "AssignedEntitiesTile",
+        "LOG_ANALYTICS": "AssignedEntitiesTile",
+        "OPENSTACK": "AssignedEntitiesTile",
+        "OPENSTACK_PROJECT": "AssignedEntitiesTile",
+        "OPENSTACK_AV_ZONE": "AssignedEntitiesTile",
+        "DEVICE_APPLICATION_METHOD": "AssignedEntitiesTile",
+        "DEM_KEY_USER_ACTION": "AssignedEntitiesTile",
+        "SLO": "AssignedEntitiesWithMetricTile",
+        "SCALABLE_LIST": "ScalableListTile",
+        "HEADER": "Tile",
+        "OPEN_PROBLEMS": "ProblemTile",
+        "PURE_MODEL": "Tile",
+        "DOCKER": "Tile",
+        "NETWORK_MEDIUM": "Tile",
+        "APPLICATIONS_MOST_ACTIVE": "Tile",
+        "NETWORK": "Tile",
+        "UEM_ACTIVE_SESSIONS": "Tile",
+        "DCRUM_SERVICES": "Tile"
+    },
+    "schemas": {
+        "Dashboard": {
+            "required": [
+                "dashboardMetadata",
+                "tiles"
+            ],
+            "properties": {
+                "dashboardMetadata": {
+                    "ref": "DashboardMetadata"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "metadata": {
+                    "ref": "ConfigurationMetadata"
+                },
+                "tiles": {
+                    "array": {
+                        "ref": "Tile"
+                    }
+                }
+            }
+        },
+        "DashboardSharing": {
+            "required": [
+                "id",
+                "permissions",
+                "publicAccess"
+            ],
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "permissions": {
+                    "array": {
+                        "ref": "DashboardSharePermissions"
+                    }
+                },
+                "preset": {
+                    "type": "boolean"
+                },
+                "publicAccess": {
+                    "ref": "DashboardAnonymousAccess"
+                }
+            }
+        },
+        "AssignedEntitiesTile": {
+            "required": [
+                "assignedEntities",
+                "bounds",
+                "name",
+                "tileType"
+            ],
+            "properties": {
+                "bounds": {
+                    "ref": "TileBounds"
+                },
+                "configured": {
+                    "type": "boolean"
+                },
+                "isAutoRefreshDisabled": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "nameSize": {
+                    "type": "string",
+                    "enum": [
+                        "small",
+                        "medium",
+                        "large"
+                    ]
+                },
+                "tileFilter": {
+                    "ref": "TileFilter"
+                },
+                "tileType": {
+                    "type": "string",
+                    "enum": [
+                        "APPLICATION",
+                        "APPLICATIONS",
+                        "APPLICATIONS_MOST_ACTIVE",
+                        "APPLICATION_METHOD",
+                        "APPLICATION_WORLDMAP",
+                        "AWS",
+                        "BOUNCE_RATE",
+                        "CUSTOM_APPLICATION",
+                        "CUSTOM_CHARTING",
+                        "DATABASE",
+                        "DATABASES_OVERVIEW",
+                        "DATA_EXPLORER",
+                        "DCRUM_SERVICES",
+                        "DEM_KEY_USER_ACTION",
+                        "DEVICE_APPLICATION_METHOD",
+                        "DOCKER",
+                        "DTAQL",
+                        "HEADER",
+                        "HOST",
+                        "HOSTS",
+                        "IMAGE",
+                        "LOG_ANALYTICS",
+                        "MARKDOWN",
+                        "MOBILE_APPLICATION",
+                        "NETWORK",
+                        "NETWORK_MEDIUM",
+                        "OPENSTACK",
+                        "OPENSTACK_AV_ZONE",
+                        "OPENSTACK_PROJECT",
+                        "OPEN_PROBLEMS",
+                        "PROCESS_GROUPS_ONE",
+                        "PURE_MODEL",
+                        "RESOURCES",
+                        "SCALABLE_LIST",
+                        "SERVICES",
+                        "SERVICE_VERSATILE",
+                        "SESSION_METRICS",
+                        "SLO",
+                        "SYNTHETIC_HTTP_MONITOR",
+                        "SYNTHETIC_SINGLE_EXT_TEST",
+                        "SYNTHETIC_SINGLE_WEBCHECK",
+                        "SYNTHETIC_TESTS",
+                        "THIRD_PARTY_MOST_ACTIVE",
+                        "UEM_ACTIVE_SESSIONS",
+                        "UEM_CONVERSIONS_OVERALL",
+                        "UEM_CONVERSIONS_PER_GOAL",
+                        "UEM_JSERRORS_OVERALL",
+                        "UEM_KEY_USER_ACTIONS",
+                        "USERS",
+                        "VIRTUALIZATION"
+                    ]
+                },
+                "assignedEntities": {
+                    "array": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "AssignedEntitiesWithMetricTile": {
+            "required": [
+                "assignedEntities",
+                "bounds",
+                "name",
+                "tileType"
+            ],
+            "properties": {
+                "bounds": {
+                    "ref": "TileBounds"
+                },
+                "configured": {
+                    "type": "boolean"
+                },
+                "isAutoRefreshDisabled": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "nameSize": {
+                    "type": "string",
+                    "enum": [
+                        "small",
+                        "medium",
+                        "large"
+                    ]
+                },
+                "tileFilter": {
+                    "ref": "TileFilter"
+                },
+                "tileType": {
+                    "type": "string",
+                    "enum": [
+                        "APPLICATION",
+                        "APPLICATIONS",
+                        "APPLICATIONS_MOST_ACTIVE",
+                        "APPLICATION_METHOD",
+                        "APPLICATION_WORLDMAP",
+                        "AWS",
+                        "BOUNCE_RATE",
+                        "CUSTOM_APPLICATION",
+                        "CUSTOM_CHARTING",
+                        "DATABASE",
+                        "DATABASES_OVERVIEW",
+                        "DATA_EXPLORER",
+                        "DCRUM_SERVICES",
+                        "DEM_KEY_USER_ACTION",
+                        "DEVICE_APPLICATION_METHOD",
+                        "DOCKER",
+                        "DTAQL",
+                        "HEADER",
+                        "HOST",
+                        "HOSTS",
+                        "IMAGE",
+                        "LOG_ANALYTICS",
+                        "MARKDOWN",
+                        "MOBILE_APPLICATION",
+                        "NETWORK",
+                        "NETWORK_MEDIUM",
+                        "OPENSTACK",
+                        "OPENSTACK_AV_ZONE",
+                        "OPENSTACK_PROJECT",
+                        "OPEN_PROBLEMS",
+                        "PROCESS_GROUPS_ONE",
+                        "PURE_MODEL",
+                        "RESOURCES",
+                        "SCALABLE_LIST",
+                        "SERVICES",
+                        "SERVICE_VERSATILE",
+                        "SESSION_METRICS",
+                        "SLO",
+                        "SYNTHETIC_HTTP_MONITOR",
+                        "SYNTHETIC_SINGLE_EXT_TEST",
+                        "SYNTHETIC_SINGLE_WEBCHECK",
+                        "SYNTHETIC_TESTS",
+                        "THIRD_PARTY_MOST_ACTIVE",
+                        "UEM_ACTIVE_SESSIONS",
+                        "UEM_CONVERSIONS_OVERALL",
+                        "UEM_CONVERSIONS_PER_GOAL",
+                        "UEM_JSERRORS_OVERALL",
+                        "UEM_KEY_USER_ACTIONS",
+                        "USERS",
+                        "VIRTUALIZATION"
+                    ]
+                },
+                "assignedEntities": {
+                    "array": {
+                        "type": "string"
+                    }
+                },
+                "metric": {
+                    "type": "string"
+                }
+            }
+        },
+        "CustomChartingTile": {
+            "required": [
+                "bounds",
+                "name",
+                "tileType"
+            ],
+            "properties": {
+                "bounds": {
+                    "ref": "TileBounds"
+                },
+                "configured": {
+                    "type": "boolean"
+                },
+                "isAutoRefreshDisabled": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "nameSize": {
+                    "type": "string",
+                    "enum": [
+                        "small",
+                        "medium",
+                        "large"
+                    ]
+                },
+                "tileFilter": {
+                    "ref": "TileFilter"
+                },
+                "tileType": {
+                    "type": "string",
+                    "enum": [
+                        "APPLICATION",
+                        "APPLICATIONS",
+                        "APPLICATIONS_MOST_ACTIVE",
+                        "APPLICATION_METHOD",
+                        "APPLICATION_WORLDMAP",
+                        "AWS",
+                        "BOUNCE_RATE",
+                        "CUSTOM_APPLICATION",
+                        "CUSTOM_CHARTING",
+                        "DATABASE",
+                        "DATABASES_OVERVIEW",
+                        "DATA_EXPLORER",
+                        "DCRUM_SERVICES",
+                        "DEM_KEY_USER_ACTION",
+                        "DEVICE_APPLICATION_METHOD",
+                        "DOCKER",
+                        "DTAQL",
+                        "HEADER",
+                        "HOST",
+                        "HOSTS",
+                        "IMAGE",
+                        "LOG_ANALYTICS",
+                        "MARKDOWN",
+                        "MOBILE_APPLICATION",
+                        "NETWORK",
+                        "NETWORK_MEDIUM",
+                        "OPENSTACK",
+                        "OPENSTACK_AV_ZONE",
+                        "OPENSTACK_PROJECT",
+                        "OPEN_PROBLEMS",
+                        "PROCESS_GROUPS_ONE",
+                        "PURE_MODEL",
+                        "RESOURCES",
+                        "SCALABLE_LIST",
+                        "SERVICES",
+                        "SERVICE_VERSATILE",
+                        "SESSION_METRICS",
+                        "SLO",
+                        "SYNTHETIC_HTTP_MONITOR",
+                        "SYNTHETIC_SINGLE_EXT_TEST",
+                        "SYNTHETIC_SINGLE_WEBCHECK",
+                        "SYNTHETIC_TESTS",
+                        "THIRD_PARTY_MOST_ACTIVE",
+                        "UEM_ACTIVE_SESSIONS",
+                        "UEM_CONVERSIONS_OVERALL",
+                        "UEM_CONVERSIONS_PER_GOAL",
+                        "UEM_JSERRORS_OVERALL",
+                        "UEM_KEY_USER_ACTIONS",
+                        "USERS",
+                        "VIRTUALIZATION"
+                    ]
+                },
+                "filterConfig": {
+                    "ref": "CustomFilterConfig"
+                }
+            }
+        },
+        "DataExplorerTile": {
+            "required": [
+                "bounds",
+                "name",
+                "queries",
+                "tileType",
+                "visualConfig"
+            ],
+            "properties": {
+                "bounds": {
+                    "ref": "TileBounds"
+                },
+                "configured": {
+                    "type": "boolean"
+                },
+                "isAutoRefreshDisabled": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "nameSize": {
+                    "type": "string",
+                    "enum": [
+                        "small",
+                        "medium",
+                        "large"
+                    ]
+                },
+                "tileFilter": {
+                    "ref": "TileFilter"
+                },
+                "tileType": {
+                    "type": "string",
+                    "enum": [
+                        "APPLICATION",
+                        "APPLICATIONS",
+                        "APPLICATIONS_MOST_ACTIVE",
+                        "APPLICATION_METHOD",
+                        "APPLICATION_WORLDMAP",
+                        "AWS",
+                        "BOUNCE_RATE",
+                        "CUSTOM_APPLICATION",
+                        "CUSTOM_CHARTING",
+                        "DATABASE",
+                        "DATABASES_OVERVIEW",
+                        "DATA_EXPLORER",
+                        "DCRUM_SERVICES",
+                        "DEM_KEY_USER_ACTION",
+                        "DEVICE_APPLICATION_METHOD",
+                        "DOCKER",
+                        "DTAQL",
+                        "HEADER",
+                        "HOST",
+                        "HOSTS",
+                        "IMAGE",
+                        "LOG_ANALYTICS",
+                        "MARKDOWN",
+                        "MOBILE_APPLICATION",
+                        "NETWORK",
+                        "NETWORK_MEDIUM",
+                        "OPENSTACK",
+                        "OPENSTACK_AV_ZONE",
+                        "OPENSTACK_PROJECT",
+                        "OPEN_PROBLEMS",
+                        "PROCESS_GROUPS_ONE",
+                        "PURE_MODEL",
+                        "RESOURCES",
+                        "SCALABLE_LIST",
+                        "SERVICES",
+                        "SERVICE_VERSATILE",
+                        "SESSION_METRICS",
+                        "SLO",
+                        "SYNTHETIC_HTTP_MONITOR",
+                        "SYNTHETIC_SINGLE_EXT_TEST",
+                        "SYNTHETIC_SINGLE_WEBCHECK",
+                        "SYNTHETIC_TESTS",
+                        "THIRD_PARTY_MOST_ACTIVE",
+                        "UEM_ACTIVE_SESSIONS",
+                        "UEM_CONVERSIONS_OVERALL",
+                        "UEM_CONVERSIONS_PER_GOAL",
+                        "UEM_JSERRORS_OVERALL",
+                        "UEM_KEY_USER_ACTIONS",
+                        "USERS",
+                        "VIRTUALIZATION"
+                    ]
+                },
+                "customName": {
+                    "type": "string"
+                },
+                "metricExpressions": {
+                    "array": {
+                        "type": "string"
+                    }
+                },
+                "queries": {
+                    "array": {
+                        "ref": "DataExplorerQuery"
+                    }
+                },
+                "queriesSettings": {
+                    "ref": "DataExplorerQuerySettings"
+                },
+                "visualConfig": {
+                    "ref": "VisualizationConfiguration"
+                }
+            }
+        },
+        "FilterableEntityTile": {
+            "required": [
+                "bounds",
+                "name",
+                "tileType"
+            ],
+            "properties": {
+                "bounds": {
+                    "ref": "TileBounds"
+                },
+                "configured": {
+                    "type": "boolean"
+                },
+                "isAutoRefreshDisabled": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "nameSize": {
+                    "type": "string",
+                    "enum": [
+                        "small",
+                        "medium",
+                        "large"
+                    ]
+                },
+                "tileFilter": {
+                    "ref": "TileFilter"
+                },
+                "tileType": {
+                    "type": "string",
+                    "enum": [
+                        "APPLICATION",
+                        "APPLICATIONS",
+                        "APPLICATIONS_MOST_ACTIVE",
+                        "APPLICATION_METHOD",
+                        "APPLICATION_WORLDMAP",
+                        "AWS",
+                        "BOUNCE_RATE",
+                        "CUSTOM_APPLICATION",
+                        "CUSTOM_CHARTING",
+                        "DATABASE",
+                        "DATABASES_OVERVIEW",
+                        "DATA_EXPLORER",
+                        "DCRUM_SERVICES",
+                        "DEM_KEY_USER_ACTION",
+                        "DEVICE_APPLICATION_METHOD",
+                        "DOCKER",
+                        "DTAQL",
+                        "HEADER",
+                        "HOST",
+                        "HOSTS",
+                        "IMAGE",
+                        "LOG_ANALYTICS",
+                        "MARKDOWN",
+                        "MOBILE_APPLICATION",
+                        "NETWORK",
+                        "NETWORK_MEDIUM",
+                        "OPENSTACK",
+                        "OPENSTACK_AV_ZONE",
+                        "OPENSTACK_PROJECT",
+                        "OPEN_PROBLEMS",
+                        "PROCESS_GROUPS_ONE",
+                        "PURE_MODEL",
+                        "RESOURCES",
+                        "SCALABLE_LIST",
+                        "SERVICES",
+                        "SERVICE_VERSATILE",
+                        "SESSION_METRICS",
+                        "SLO",
+                        "SYNTHETIC_HTTP_MONITOR",
+                        "SYNTHETIC_SINGLE_EXT_TEST",
+                        "SYNTHETIC_SINGLE_WEBCHECK",
+                        "SYNTHETIC_TESTS",
+                        "THIRD_PARTY_MOST_ACTIVE",
+                        "UEM_ACTIVE_SESSIONS",
+                        "UEM_CONVERSIONS_OVERALL",
+                        "UEM_CONVERSIONS_PER_GOAL",
+                        "UEM_JSERRORS_OVERALL",
+                        "UEM_KEY_USER_ACTIONS",
+                        "USERS",
+                        "VIRTUALIZATION"
+                    ]
+                },
+                "chartVisible": {
+                    "type": "boolean"
+                },
+                "filterConfig": {
+                    "ref": "CustomFilterConfig"
+                }
+            }
+        },
+        "ImageTile": {
+            "required": [
+                "bounds",
+                "image",
+                "name",
+                "tileType"
+            ],
+            "properties": {
+                "bounds": {
+                    "ref": "TileBounds"
+                },
+                "configured": {
+                    "type": "boolean"
+                },
+                "isAutoRefreshDisabled": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "nameSize": {
+                    "type": "string",
+                    "enum": [
+                        "small",
+                        "medium",
+                        "large"
+                    ]
+                },
+                "tileFilter": {
+                    "ref": "TileFilter"
+                },
+                "tileType": {
+                    "type": "string",
+                    "enum": [
+                        "APPLICATION",
+                        "APPLICATIONS",
+                        "APPLICATIONS_MOST_ACTIVE",
+                        "APPLICATION_METHOD",
+                        "APPLICATION_WORLDMAP",
+                        "AWS",
+                        "BOUNCE_RATE",
+                        "CUSTOM_APPLICATION",
+                        "CUSTOM_CHARTING",
+                        "DATABASE",
+                        "DATABASES_OVERVIEW",
+                        "DATA_EXPLORER",
+                        "DCRUM_SERVICES",
+                        "DEM_KEY_USER_ACTION",
+                        "DEVICE_APPLICATION_METHOD",
+                        "DOCKER",
+                        "DTAQL",
+                        "HEADER",
+                        "HOST",
+                        "HOSTS",
+                        "IMAGE",
+                        "LOG_ANALYTICS",
+                        "MARKDOWN",
+                        "MOBILE_APPLICATION",
+                        "NETWORK",
+                        "NETWORK_MEDIUM",
+                        "OPENSTACK",
+                        "OPENSTACK_AV_ZONE",
+                        "OPENSTACK_PROJECT",
+                        "OPEN_PROBLEMS",
+                        "PROCESS_GROUPS_ONE",
+                        "PURE_MODEL",
+                        "RESOURCES",
+                        "SCALABLE_LIST",
+                        "SERVICES",
+                        "SERVICE_VERSATILE",
+                        "SESSION_METRICS",
+                        "SLO",
+                        "SYNTHETIC_HTTP_MONITOR",
+                        "SYNTHETIC_SINGLE_EXT_TEST",
+                        "SYNTHETIC_SINGLE_WEBCHECK",
+                        "SYNTHETIC_TESTS",
+                        "THIRD_PARTY_MOST_ACTIVE",
+                        "UEM_ACTIVE_SESSIONS",
+                        "UEM_CONVERSIONS_OVERALL",
+                        "UEM_CONVERSIONS_PER_GOAL",
+                        "UEM_JSERRORS_OVERALL",
+                        "UEM_KEY_USER_ACTIONS",
+                        "USERS",
+                        "VIRTUALIZATION"
+                    ]
+                },
+                "image": {
+                    "type": "string",
+                    "maxLength": 250000
+                }
+            }
+        },
+        "MarkdownTile": {
+            "required": [
+                "bounds",
+                "markdown",
+                "name",
+                "tileType"
+            ],
+            "properties": {
+                "bounds": {
+                    "ref": "TileBounds"
+                },
+                "configured": {
+                    "type": "boolean"
+                },
+                "isAutoRefreshDisabled": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "nameSize": {
+                    "type": "string",
+                    "enum": [
+                        "small",
+                        "medium",
+                        "large"
+                    ]
+                },
+                "tileFilter": {
+                    "ref": "TileFilter"
+                },
+                "tileType": {
+                    "type": "string",
+                    "enum": [
+                        "APPLICATION",
+                        "APPLICATIONS",
+                        "APPLICATIONS_MOST_ACTIVE",
+                        "APPLICATION_METHOD",
+                        "APPLICATION_WORLDMAP",
+                        "AWS",
+                        "BOUNCE_RATE",
+                        "CUSTOM_APPLICATION",
+                        "CUSTOM_CHARTING",
+                        "DATABASE",
+                        "DATABASES_OVERVIEW",
+                        "DATA_EXPLORER",
+                        "DCRUM_SERVICES",
+                        "DEM_KEY_USER_ACTION",
+                        "DEVICE_APPLICATION_METHOD",
+                        "DOCKER",
+                        "DTAQL",
+                        "HEADER",
+                        "HOST",
+                        "HOSTS",
+                        "IMAGE",
+                        "LOG_ANALYTICS",
+                        "MARKDOWN",
+                        "MOBILE_APPLICATION",
+                        "NETWORK",
+                        "NETWORK_MEDIUM",
+                        "OPENSTACK",
+                        "OPENSTACK_AV_ZONE",
+                        "OPENSTACK_PROJECT",
+                        "OPEN_PROBLEMS",
+                        "PROCESS_GROUPS_ONE",
+                        "PURE_MODEL",
+                        "RESOURCES",
+                        "SCALABLE_LIST",
+                        "SERVICES",
+                        "SERVICE_VERSATILE",
+                        "SESSION_METRICS",
+                        "SLO",
+                        "SYNTHETIC_HTTP_MONITOR",
+                        "SYNTHETIC_SINGLE_EXT_TEST",
+                        "SYNTHETIC_SINGLE_WEBCHECK",
+                        "SYNTHETIC_TESTS",
+                        "THIRD_PARTY_MOST_ACTIVE",
+                        "UEM_ACTIVE_SESSIONS",
+                        "UEM_CONVERSIONS_OVERALL",
+                        "UEM_CONVERSIONS_PER_GOAL",
+                        "UEM_JSERRORS_OVERALL",
+                        "UEM_KEY_USER_ACTIONS",
+                        "USERS",
+                        "VIRTUALIZATION"
+                    ]
+                },
+                "markdown": {
+                    "type": "string"
+                }
+            }
+        },
+        "ProblemTile": {
+            "required": [
+                "bounds",
+                "name",
+                "tileType"
+            ],
+            "properties": {
+                "bounds": {
+                    "ref": "TileBounds"
+                },
+                "configured": {
+                    "type": "boolean"
+                },
+                "isAutoRefreshDisabled": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "nameSize": {
+                    "type": "string",
+                    "enum": [
+                        "small",
+                        "medium",
+                        "large"
+                    ]
+                },
+                "tileFilter": {
+                    "ref": "TileFilter"
+                },
+                "tileType": {
+                    "type": "string",
+                    "enum": [
+                        "APPLICATION",
+                        "APPLICATIONS",
+                        "APPLICATIONS_MOST_ACTIVE",
+                        "APPLICATION_METHOD",
+                        "APPLICATION_WORLDMAP",
+                        "AWS",
+                        "BOUNCE_RATE",
+                        "CUSTOM_APPLICATION",
+                        "CUSTOM_CHARTING",
+                        "DATABASE",
+                        "DATABASES_OVERVIEW",
+                        "DATA_EXPLORER",
+                        "DCRUM_SERVICES",
+                        "DEM_KEY_USER_ACTION",
+                        "DEVICE_APPLICATION_METHOD",
+                        "DOCKER",
+                        "DTAQL",
+                        "HEADER",
+                        "HOST",
+                        "HOSTS",
+                        "IMAGE",
+                        "LOG_ANALYTICS",
+                        "MARKDOWN",
+                        "MOBILE_APPLICATION",
+                        "NETWORK",
+                        "NETWORK_MEDIUM",
+                        "OPENSTACK",
+                        "OPENSTACK_AV_ZONE",
+                        "OPENSTACK_PROJECT",
+                        "OPEN_PROBLEMS",
+                        "PROCESS_GROUPS_ONE",
+                        "PURE_MODEL",
+                        "RESOURCES",
+                        "SCALABLE_LIST",
+                        "SERVICES",
+                        "SERVICE_VERSATILE",
+                        "SESSION_METRICS",
+                        "SLO",
+                        "SYNTHETIC_HTTP_MONITOR",
+                        "SYNTHETIC_SINGLE_EXT_TEST",
+                        "SYNTHETIC_SINGLE_WEBCHECK",
+                        "SYNTHETIC_TESTS",
+                        "THIRD_PARTY_MOST_ACTIVE",
+                        "UEM_ACTIVE_SESSIONS",
+                        "UEM_CONVERSIONS_OVERALL",
+                        "UEM_CONVERSIONS_PER_GOAL",
+                        "UEM_JSERRORS_OVERALL",
+                        "UEM_KEY_USER_ACTIONS",
+                        "USERS",
+                        "VIRTUALIZATION"
+                    ]
+                },
+                "entitySelector": {
+                    "type": "string"
+                },
+                "problemSelector": {
+                    "type": "string"
+                },
+                "useBackgroundColor": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "ScalableListTile": {
+            "required": [
+                "bounds",
+                "name",
+                "tileType"
+            ],
+            "properties": {
+                "bounds": {
+                    "ref": "TileBounds"
+                },
+                "configured": {
+                    "type": "boolean"
+                },
+                "isAutoRefreshDisabled": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "nameSize": {
+                    "type": "string",
+                    "enum": [
+                        "small",
+                        "medium",
+                        "large"
+                    ]
+                },
+                "tileFilter": {
+                    "ref": "TileFilter"
+                },
+                "tileType": {
+                    "type": "string",
+                    "enum": [
+                        "APPLICATION",
+                        "APPLICATIONS",
+                        "APPLICATIONS_MOST_ACTIVE",
+                        "APPLICATION_METHOD",
+                        "APPLICATION_WORLDMAP",
+                        "AWS",
+                        "BOUNCE_RATE",
+                        "CUSTOM_APPLICATION",
+                        "CUSTOM_CHARTING",
+                        "DATABASE",
+                        "DATABASES_OVERVIEW",
+                        "DATA_EXPLORER",
+                        "DCRUM_SERVICES",
+                        "DEM_KEY_USER_ACTION",
+                        "DEVICE_APPLICATION_METHOD",
+                        "DOCKER",
+                        "DTAQL",
+                        "HEADER",
+                        "HOST",
+                        "HOSTS",
+                        "IMAGE",
+                        "LOG_ANALYTICS",
+                        "MARKDOWN",
+                        "MOBILE_APPLICATION",
+                        "NETWORK",
+                        "NETWORK_MEDIUM",
+                        "OPENSTACK",
+                        "OPENSTACK_AV_ZONE",
+                        "OPENSTACK_PROJECT",
+                        "OPEN_PROBLEMS",
+                        "PROCESS_GROUPS_ONE",
+                        "PURE_MODEL",
+                        "RESOURCES",
+                        "SCALABLE_LIST",
+                        "SERVICES",
+                        "SERVICE_VERSATILE",
+                        "SESSION_METRICS",
+                        "SLO",
+                        "SYNTHETIC_HTTP_MONITOR",
+                        "SYNTHETIC_SINGLE_EXT_TEST",
+                        "SYNTHETIC_SINGLE_WEBCHECK",
+                        "SYNTHETIC_TESTS",
+                        "THIRD_PARTY_MOST_ACTIVE",
+                        "UEM_ACTIVE_SESSIONS",
+                        "UEM_CONVERSIONS_OVERALL",
+                        "UEM_CONVERSIONS_PER_GOAL",
+                        "UEM_JSERRORS_OVERALL",
+                        "UEM_KEY_USER_ACTIONS",
+                        "USERS",
+                        "VIRTUALIZATION"
+                    ]
+                },
+                "chartVisible": {
+                    "type": "boolean"
+                },
+                "customFilterId": {
+                    "type": "string"
+                },
+                "entitySpecificTileType": {
+                    "type": "string",
+                    "enum": [
+                        "APPLICATION",
+                        "APPLICATIONS",
+                        "APPLICATIONS_MOST_ACTIVE",
+                        "APPLICATION_WORLDMAP",
+                        "AWS",
+                        "BOUNCE_RATE",
+                        "CUSTOM_APPLICATION",
+                        "CUSTOM_CHARTING",
+                        "DATABASE",
+                        "DATABASES_OVERVIEW",
+                        "DATA_EXPLORER",
+                        "DCRUM_SERVICES",
+                        "DEM_KEY_USER_ACTION",
+                        "DTAQL",
+                        "HEADER",
+                        "HOST",
+                        "HOSTS",
+                        "IMAGE",
+                        "LOGS_EVENTS_QUERY",
+                        "LOG_ANALYTICS",
+                        "LOG_QUERY",
+                        "MARKDOWN",
+                        "MOBILE_APPLICATION",
+                        "NETWORK",
+                        "NETWORK_MEDIUM",
+                        "OPEN_PROBLEMS",
+                        "PROCESS_GROUPS_ONE",
+                        "PURE_MODEL",
+                        "RESOURCES",
+                        "SCALABLE_LIST",
+                        "SERVICES",
+                        "SERVICE_VERSATILE",
+                        "SESSION_METRICS",
+                        "SLO",
+                        "SYNTHETIC_HTTP_MONITOR",
+                        "SYNTHETIC_SINGLE_EXT_TEST",
+                        "SYNTHETIC_SINGLE_WEBCHECK",
+                        "SYNTHETIC_TESTS",
+                        "THIRD_PARTY_MOST_ACTIVE",
+                        "UEM_ACTIVE_SESSIONS",
+                        "UEM_CONVERSIONS_OVERALL",
+                        "UEM_CONVERSIONS_PER_GOAL",
+                        "UEM_JSERRORS_OVERALL",
+                        "UEM_KEY_USER_ACTIONS",
+                        "USERS",
+                        "VIRTUALIZATION"
+                    ]
+                }
+            }
+        },
+        "SyntheticSingleWebcheckTile": {
+            "required": [
+                "assignedEntities",
+                "bounds",
+                "name",
+                "tileType"
+            ],
+            "properties": {
+                "bounds": {
+                    "ref": "TileBounds"
+                },
+                "configured": {
+                    "type": "boolean"
+                },
+                "isAutoRefreshDisabled": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "nameSize": {
+                    "type": "string",
+                    "enum": [
+                        "small",
+                        "medium",
+                        "large"
+                    ]
+                },
+                "tileFilter": {
+                    "ref": "TileFilter"
+                },
+                "tileType": {
+                    "type": "string",
+                    "enum": [
+                        "APPLICATION",
+                        "APPLICATIONS",
+                        "APPLICATIONS_MOST_ACTIVE",
+                        "APPLICATION_METHOD",
+                        "APPLICATION_WORLDMAP",
+                        "AWS",
+                        "BOUNCE_RATE",
+                        "CUSTOM_APPLICATION",
+                        "CUSTOM_CHARTING",
+                        "DATABASE",
+                        "DATABASES_OVERVIEW",
+                        "DATA_EXPLORER",
+                        "DCRUM_SERVICES",
+                        "DEM_KEY_USER_ACTION",
+                        "DEVICE_APPLICATION_METHOD",
+                        "DOCKER",
+                        "DTAQL",
+                        "HEADER",
+                        "HOST",
+                        "HOSTS",
+                        "IMAGE",
+                        "LOG_ANALYTICS",
+                        "MARKDOWN",
+                        "MOBILE_APPLICATION",
+                        "NETWORK",
+                        "NETWORK_MEDIUM",
+                        "OPENSTACK",
+                        "OPENSTACK_AV_ZONE",
+                        "OPENSTACK_PROJECT",
+                        "OPEN_PROBLEMS",
+                        "PROCESS_GROUPS_ONE",
+                        "PURE_MODEL",
+                        "RESOURCES",
+                        "SCALABLE_LIST",
+                        "SERVICES",
+                        "SERVICE_VERSATILE",
+                        "SESSION_METRICS",
+                        "SLO",
+                        "SYNTHETIC_HTTP_MONITOR",
+                        "SYNTHETIC_SINGLE_EXT_TEST",
+                        "SYNTHETIC_SINGLE_WEBCHECK",
+                        "SYNTHETIC_TESTS",
+                        "THIRD_PARTY_MOST_ACTIVE",
+                        "UEM_ACTIVE_SESSIONS",
+                        "UEM_CONVERSIONS_OVERALL",
+                        "UEM_CONVERSIONS_PER_GOAL",
+                        "UEM_JSERRORS_OVERALL",
+                        "UEM_KEY_USER_ACTIONS",
+                        "USERS",
+                        "VIRTUALIZATION"
+                    ]
+                },
+                "assignedEntities": {
+                    "array": {
+                        "type": "string"
+                    }
+                },
+                "excludeMaintenanceWindows": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "Tile": {
+            "required": [
+                "bounds",
+                "name",
+                "tileType"
+            ],
+            "properties": {
+                "bounds": {
+                    "ref": "TileBounds"
+                },
+                "configured": {
+                    "type": "boolean"
+                },
+                "isAutoRefreshDisabled": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "nameSize": {
+                    "type": "string",
+                    "enum": [
+                        "small",
+                        "medium",
+                        "large"
+                    ]
+                },
+                "tileFilter": {
+                    "ref": "TileFilter"
+                },
+                "tileType": {
+                    "type": "string",
+                    "enum": [
+                        "APPLICATION",
+                        "APPLICATIONS",
+                        "APPLICATIONS_MOST_ACTIVE",
+                        "APPLICATION_METHOD",
+                        "APPLICATION_WORLDMAP",
+                        "AWS",
+                        "BOUNCE_RATE",
+                        "CUSTOM_APPLICATION",
+                        "CUSTOM_CHARTING",
+                        "DATABASE",
+                        "DATABASES_OVERVIEW",
+                        "DATA_EXPLORER",
+                        "DCRUM_SERVICES",
+                        "DEM_KEY_USER_ACTION",
+                        "DEVICE_APPLICATION_METHOD",
+                        "DOCKER",
+                        "DTAQL",
+                        "HEADER",
+                        "HOST",
+                        "HOSTS",
+                        "IMAGE",
+                        "LOG_ANALYTICS",
+                        "MARKDOWN",
+                        "MOBILE_APPLICATION",
+                        "NETWORK",
+                        "NETWORK_MEDIUM",
+                        "OPENSTACK",
+                        "OPENSTACK_AV_ZONE",
+                        "OPENSTACK_PROJECT",
+                        "OPEN_PROBLEMS",
+                        "PROCESS_GROUPS_ONE",
+                        "PURE_MODEL",
+                        "RESOURCES",
+                        "SCALABLE_LIST",
+                        "SERVICES",
+                        "SERVICE_VERSATILE",
+                        "SESSION_METRICS",
+                        "SLO",
+                        "SYNTHETIC_HTTP_MONITOR",
+                        "SYNTHETIC_SINGLE_EXT_TEST",
+                        "SYNTHETIC_SINGLE_WEBCHECK",
+                        "SYNTHETIC_TESTS",
+                        "THIRD_PARTY_MOST_ACTIVE",
+                        "UEM_ACTIVE_SESSIONS",
+                        "UEM_CONVERSIONS_OVERALL",
+                        "UEM_CONVERSIONS_PER_GOAL",
+                        "UEM_JSERRORS_OVERALL",
+                        "UEM_KEY_USER_ACTIONS",
+                        "USERS",
+                        "VIRTUALIZATION"
+                    ]
+                }
+            }
+        },
+        "UserSessionQueryTile": {
+            "required": [
+                "bounds",
+                "customName",
+                "name",
+                "query",
+                "tileType",
+                "type"
+            ],
+            "properties": {
+                "bounds": {
+                    "ref": "TileBounds"
+                },
+                "configured": {
+                    "type": "boolean"
+                },
+                "isAutoRefreshDisabled": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "nameSize": {
+                    "type": "string",
+                    "enum": [
+                        "small",
+                        "medium",
+                        "large"
+                    ]
+                },
+                "tileFilter": {
+                    "ref": "TileFilter"
+                },
+                "tileType": {
+                    "type": "string",
+                    "enum": [
+                        "APPLICATION",
+                        "APPLICATIONS",
+                        "APPLICATIONS_MOST_ACTIVE",
+                        "APPLICATION_METHOD",
+                        "APPLICATION_WORLDMAP",
+                        "AWS",
+                        "BOUNCE_RATE",
+                        "CUSTOM_APPLICATION",
+                        "CUSTOM_CHARTING",
+                        "DATABASE",
+                        "DATABASES_OVERVIEW",
+                        "DATA_EXPLORER",
+                        "DCRUM_SERVICES",
+                        "DEM_KEY_USER_ACTION",
+                        "DEVICE_APPLICATION_METHOD",
+                        "DOCKER",
+                        "DTAQL",
+                        "HEADER",
+                        "HOST",
+                        "HOSTS",
+                        "IMAGE",
+                        "LOG_ANALYTICS",
+                        "MARKDOWN",
+                        "MOBILE_APPLICATION",
+                        "NETWORK",
+                        "NETWORK_MEDIUM",
+                        "OPENSTACK",
+                        "OPENSTACK_AV_ZONE",
+                        "OPENSTACK_PROJECT",
+                        "OPEN_PROBLEMS",
+                        "PROCESS_GROUPS_ONE",
+                        "PURE_MODEL",
+                        "RESOURCES",
+                        "SCALABLE_LIST",
+                        "SERVICES",
+                        "SERVICE_VERSATILE",
+                        "SESSION_METRICS",
+                        "SLO",
+                        "SYNTHETIC_HTTP_MONITOR",
+                        "SYNTHETIC_SINGLE_EXT_TEST",
+                        "SYNTHETIC_SINGLE_WEBCHECK",
+                        "SYNTHETIC_TESTS",
+                        "THIRD_PARTY_MOST_ACTIVE",
+                        "UEM_ACTIVE_SESSIONS",
+                        "UEM_CONVERSIONS_OVERALL",
+                        "UEM_CONVERSIONS_PER_GOAL",
+                        "UEM_JSERRORS_OVERALL",
+                        "UEM_KEY_USER_ACTIONS",
+                        "USERS",
+                        "VIRTUALIZATION"
+                    ]
+                },
+                "customName": {
+                    "type": "string"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "query": {
+                    "type": "string"
+                },
+                "timeFrameShift": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "COLUMN_CHART",
+                        "FUNNEL",
+                        "LINE_CHART",
+                        "NOT_CONFIGURED",
+                        "PIE_CHART",
+                        "SINGLE_VALUE",
+                        "TABLE"
+                    ]
+                },
+                "visualizationConfig": {
+                    "ref": "UserSessionQueryTileConfiguration"
+                }
+            }
+        },
+        "DashboardMetadata": {
+            "required": [
+                "name",
+                "owner"
+            ],
+            "properties": {
+                "dashboardFilter": {
+                    "ref": "DashboardFilter"
+                },
+                "dynamicFilters": {
+                    "ref": "DynamicFilters"
+                },
+                "hasConsistentColors": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "owner": {
+                    "type": "string"
+                },
+                "preset": {
+                    "type": "boolean"
+                },
+                "shared": {
+                    "type": "boolean"
+                },
+                "tags": {
+                    "array": {
+                        "type": "string"
+                    }
+                },
+                "tilesNameSize": {
+                    "type": "string",
+                    "enum": [
+                        "small",
+                        "medium",
+                        "large"
+                    ]
+                }
+            }
+        },
+        "ConfigurationMetadata": {
+            "required": [],
+            "properties": {
+                "clusterVersion": {
+                    "type": "string"
+                },
+                "configurationVersions": {
+                    "array": {
+                        "type": "integer"
+                    }
+                },
+                "currentConfigurationVersions": {
+                    "array": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "DashboardSharePermissions": {
+            "required": [
+                "permission",
+                "type"
+            ],
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "permission": {
+                    "type": "string",
+                    "enum": [
+                        "EDIT",
+                        "VIEW"
+                    ]
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "ALL",
+                        "GROUP",
+                        "USER"
+                    ]
+                }
+            }
+        },
+        "DashboardAnonymousAccess": {
+            "required": [
+                "managementZoneIds"
+            ],
+            "properties": {
+                "managementZoneIds": {
+                    "array": {
+                        "type": "string"
+                    }
+                },
+                "urls": {
+                    "map": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "TileBounds": {
+            "required": [],
+            "properties": {
+                "height": {
+                    "type": "integer"
+                },
+                "left": {
+                    "type": "integer"
+                },
+                "top": {
+                    "type": "integer"
+                },
+                "width": {
+                    "type": "integer"
+                }
+            }
+        },
+        "TileFilter": {
+            "required": [],
+            "properties": {
+                "managementZone": {
+                    "ref": "EntityShortRepresentation"
+                },
+                "timeframe": {
+                    "type": "string"
+                }
+            }
+        },
+        "CustomFilterConfig": {
+            "required": [
+                "chartConfig",
+                "customName",
+                "defaultName",
+                "filtersPerEntityType",
+                "type"
+            ],
+            "properties": {
+                "chartConfig": {
+                    "ref": "CustomFilterChartConfig"
+                },
+                "customName": {
+                    "type": "string"
+                },
+                "defaultName": {
+                    "type": "string"
+                },
+                "filtersPerEntityType": {
+                    "map": {
+                        "map": {
+                            "array": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "ALB",
+                        "APPLICATION",
+                        "APPLICATION_METHOD",
+                        "APPMON",
+                        "ASG",
+                        "AWS_CREDENTIALS",
+                        "AWS_CUSTOM_SERVICE",
+                        "AWS_LAMBDA_FUNCTION",
+                        "CLOUD_APPLICATION",
+                        "CLOUD_APPLICATION_INSTANCE",
+                        "CLOUD_APPLICATION_NAMESPACE",
+                        "CONTAINER_GROUP_INSTANCE",
+                        "CUSTOM_APPLICATION",
+                        "CUSTOM_DEVICES",
+                        "CUSTOM_SERVICES",
+                        "DATABASE",
+                        "DATABASE_KEY_REQUEST",
+                        "DCRUM_APPLICATION",
+                        "DCRUM_ENTITY",
+                        "DYNAMO_DB",
+                        "EBS",
+                        "EC2",
+                        "ELB",
+                        "ENVIRONMENT",
+                        "ESXI",
+                        "EXTERNAL_SYNTHETIC_TEST",
+                        "GLOBAL_BACKGROUND_ACTIVITY",
+                        "HOST",
+                        "IOT",
+                        "KUBERNETES_CLUSTER",
+                        "KUBERNETES_NODE",
+                        "MDA_SERVICE",
+                        "MIXED",
+                        "MOBILE_APPLICATION",
+                        "MONITORED_ENTITY",
+                        "NLB",
+                        "PG_BACKGROUND_ACTIVITY",
+                        "PROBLEM",
+                        "PROCESS_GROUP_INSTANCE",
+                        "RDS",
+                        "REMOTE_PLUGIN",
+                        "SERVICE",
+                        "SERVICE_KEY_REQUEST",
+                        "SYNTHETIC_BROWSER_MONITOR",
+                        "SYNTHETIC_HTTPCHECK",
+                        "SYNTHETIC_HTTPCHECK_STEP",
+                        "SYNTHETIC_LOCATION",
+                        "SYNTHETIC_TEST",
+                        "SYNTHETIC_TEST_STEP",
+                        "UI_ENTITY",
+                        "VIRTUAL_MACHINE",
+                        "WEB_CHECK"
+                    ]
+                }
+            }
+        },
+        "DataExplorerQuery": {
+            "required": [
+                "enabled",
+                "filterBy",
+                "id",
+                "metric",
+                "spaceAggregation",
+                "splitBy",
+                "timeAggregation"
+            ],
+            "properties": {
+                "defaultValue": {
+                    "type": "number"
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "filterBy": {
+                    "ref": "DataExplorerFilter"
+                },
+                "foldTransformation": {
+                    "type": "string",
+                    "enum": [
+                        "LAST_VALUE",
+                        "TOTAL"
+                    ]
+                },
+                "generatedMetricSelector": {
+                    "type": "string"
+                },
+                "histogram": {
+                    "type": "boolean"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "metric": {
+                    "type": "string"
+                },
+                "metricSelector": {
+                    "type": "string"
+                },
+                "rate": {
+                    "type": "string",
+                    "enum": [
+                        "HOUR",
+                        "MINUTE",
+                        "MONTH",
+                        "NONE",
+                        "SECOND",
+                        "WEEK",
+                        "YEAR"
+                    ]
+                },
+                "sortBy": {
+                    "type": "string",
+                    "enum": [
+                        "ASC",
+                        "DESC"
+                    ]
+                },
+                "sortByDimension": {
+                    "type": "string"
+                },
+                "spaceAggregation": {
+                    "type": "string",
+                    "enum": [
+                        "AUTO",
+                        "AVG",
+                        "COUNT",
+                        "MAX",
+                        "MEDIAN",
+                        "MIN",
+                        "PERCENTILE_10",
+                        "PERCENTILE_75",
+                        "PERCENTILE_90",
+                        "SUM",
+                        "VALUE"
+                    ]
+                },
+                "splitBy": {
+                    "array": {
+                        "type": "string"
+                    }
+                },
+                "timeAggregation": {
+                    "type": "string",
+                    "enum": [
+                        "AVG",
+                        "COUNT",
+                        "DEFAULT",
+                        "MAX",
+                        "MEDIAN",
+                        "MIN",
+                        "SUM",
+                        "VALUE"
+                    ]
+                },
+                "timeShift": {
+                    "ref": "DataExplorerTimeShift"
+                }
+            }
+        },
+        "DataExplorerQuerySettings": {
+            "required": [],
+            "properties": {
+                "foldAggregation": {
+                    "type": "string",
+                    "enum": [
+                        "AUTO",
+                        "AVG",
+                        "COUNT",
+                        "MAX",
+                        "MEDIAN",
+                        "MIN",
+                        "PERCENTILE_10",
+                        "PERCENTILE_75",
+                        "PERCENTILE_90",
+                        "SUM",
+                        "VALUE"
+                    ]
+                },
+                "foldTransformation": {
+                    "type": "string",
+                    "enum": [
+                        "LAST_VALUE",
+                        "TOTAL"
+                    ]
+                },
+                "globalLimitQueryId": {
+                    "type": "string"
+                },
+                "resolution": {
+                    "type": "string"
+                }
+            }
+        },
+        "VisualizationConfiguration": {
+            "required": [
+                "rules",
+                "type"
+            ],
+            "properties": {
+                "axes": {
+                    "ref": "Axes"
+                },
+                "global": {
+                    "ref": "VisualizationGlobalProperties"
+                },
+                "graphChartSettings": {
+                    "ref": "GraphChartSettings"
+                },
+                "heatmapSettings": {
+                    "ref": "HeatmapSettings"
+                },
+                "honeycombSettings": {
+                    "ref": "HoneycombSettings"
+                },
+                "rules": {
+                    "array": {
+                        "ref": "VisualizationRule"
+                    }
+                },
+                "singleValueSettings": {
+                    "ref": "SingleValueSettings"
+                },
+                "tableSettings": {
+                    "ref": "TableSettings"
+                },
+                "thresholds": {
+                    "array": {
+                        "ref": "VisualizationThreshold"
+                    }
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "GRAPH_CHART",
+                        "HEATMAP",
+                        "HISTOGRAM",
+                        "HONEYCOMB",
+                        "PIE_CHART",
+                        "SINGLE_VALUE",
+                        "STACKED_AREA",
+                        "STACKED_COLUMN",
+                        "TABLE",
+                        "TOP_LIST"
+                    ]
+                }
+            }
+        },
+        "UserSessionQueryTileConfiguration": {
+            "required": [],
+            "properties": {
+                "hasAxisBucketing": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "DashboardFilter": {
+            "required": [],
+            "properties": {
+                "managementZone": {
+                    "ref": "EntityShortRepresentation"
+                },
+                "timeframe": {
+                    "type": "string"
+                }
+            }
+        },
+        "DynamicFilters": {
+            "required": [
+                "filters",
+                "genericTagFilters"
+            ],
+            "properties": {
+                "filters": {
+                    "array": {
+                        "type": "string"
+                    }
+                },
+                "genericTagFilters": {
+                    "array": {
+                        "ref": "DashboardGenericTagFilter"
+                    }
+                }
+            }
+        },
+        "EntityShortRepresentation": {
+            "required": [
+                "id"
+            ],
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "CustomFilterChartConfig": {
+            "required": [
+                "resultMetadata",
+                "series",
+                "type"
+            ],
+            "properties": {
+                "axisLimits": {
+                    "map": {
+                        "type": "number"
+                    }
+                },
+                "leftAxisCustomUnit": {
+                    "type": "string",
+                    "enum": [
+                        "Ampere",
+                        "Billion",
+                        "Bit",
+                        "BitPerHour",
+                        "BitPerMinute",
+                        "BitPerSecond",
+                        "Byte",
+                        "BytePerHour",
+                        "BytePerMinute",
+                        "BytePerSecond",
+                        "Cores",
+                        "Count",
+                        "Day",
+                        "DecibelMilliWatt",
+                        "GibiByte",
+                        "GibiBytePerHour",
+                        "GibiBytePerMinute",
+                        "GibiBytePerSecond",
+                        "Giga",
+                        "GigaByte",
+                        "GigaBytePerHour",
+                        "GigaBytePerMinute",
+                        "GigaBytePerSecond",
+                        "Hertz",
+                        "Hour",
+                        "KibiByte",
+                        "KibiBytePerHour",
+                        "KibiBytePerMinute",
+                        "KibiBytePerSecond",
+                        "Kilo",
+                        "KiloByte",
+                        "KiloBytePerHour",
+                        "KiloBytePerMinute",
+                        "KiloBytePerSecond",
+                        "KiloMetrePerHour",
+                        "MSU",
+                        "MebiByte",
+                        "MebiBytePerHour",
+                        "MebiBytePerMinute",
+                        "MebiBytePerSecond",
+                        "Mega",
+                        "MegaByte",
+                        "MegaBytePerHour",
+                        "MegaBytePerMinute",
+                        "MegaBytePerSecond",
+                        "MetrePerHour",
+                        "MetrePerSecond",
+                        "MicroSecond",
+                        "MilliCores",
+                        "MilliSecond",
+                        "MilliSecondPerMinute",
+                        "Million",
+                        "Minute",
+                        "Month",
+                        "NanoSecond",
+                        "NanoSecondPerMinute",
+                        "NotApplicable",
+                        "PerHour",
+                        "PerMinute",
+                        "PerSecond",
+                        "Percent",
+                        "Pixel",
+                        "Promille",
+                        "Ratio",
+                        "Second",
+                        "State",
+                        "Trillion",
+                        "Unspecified",
+                        "Volt",
+                        "Watt",
+                        "Week",
+                        "Year"
+                    ]
+                },
+                "legendShown": {
+                    "type": "boolean"
+                },
+                "resultMetadata": {
+                    "map": {
+                        "ref": "CustomChartingItemMetadataConfig"
+                    }
+                },
+                "rightAxisCustomUnit": {
+                    "type": "string",
+                    "enum": [
+                        "Ampere",
+                        "Billion",
+                        "Bit",
+                        "BitPerHour",
+                        "BitPerMinute",
+                        "BitPerSecond",
+                        "Byte",
+                        "BytePerHour",
+                        "BytePerMinute",
+                        "BytePerSecond",
+                        "Cores",
+                        "Count",
+                        "Day",
+                        "DecibelMilliWatt",
+                        "GibiByte",
+                        "GibiBytePerHour",
+                        "GibiBytePerMinute",
+                        "GibiBytePerSecond",
+                        "Giga",
+                        "GigaByte",
+                        "GigaBytePerHour",
+                        "GigaBytePerMinute",
+                        "GigaBytePerSecond",
+                        "Hertz",
+                        "Hour",
+                        "KibiByte",
+                        "KibiBytePerHour",
+                        "KibiBytePerMinute",
+                        "KibiBytePerSecond",
+                        "Kilo",
+                        "KiloByte",
+                        "KiloBytePerHour",
+                        "KiloBytePerMinute",
+                        "KiloBytePerSecond",
+                        "KiloMetrePerHour",
+                        "MSU",
+                        "MebiByte",
+                        "MebiBytePerHour",
+                        "MebiBytePerMinute",
+                        "MebiBytePerSecond",
+                        "Mega",
+                        "MegaByte",
+                        "MegaBytePerHour",
+                        "MegaBytePerMinute",
+                        "MegaBytePerSecond",
+                        "MetrePerHour",
+                        "MetrePerSecond",
+                        "MicroSecond",
+                        "MilliCores",
+                        "MilliSecond",
+                        "MilliSecondPerMinute",
+                        "Million",
+                        "Minute",
+                        "Month",
+                        "NanoSecond",
+                        "NanoSecondPerMinute",
+                        "NotApplicable",
+                        "PerHour",
+                        "PerMinute",
+                        "PerSecond",
+                        "Percent",
+                        "Pixel",
+                        "Promille",
+                        "Ratio",
+                        "Second",
+                        "State",
+                        "Trillion",
+                        "Unspecified",
+                        "Volt",
+                        "Watt",
+                        "Week",
+                        "Year"
+                    ]
+                },
+                "series": {
+                    "array": {
+                        "ref": "CustomFilterChartSeriesConfig"
+                    }
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "PIE",
+                        "SINGLE_VALUE",
+                        "TIMESERIES",
+                        "TOP_LIST"
+                    ]
+                }
+            }
+        },
+        "DataExplorerFilter": {
+            "required": [],
+            "properties": {
+                "criteria": {
+                    "array": {
+                        "ref": "DexpFilterCriterion"
+                    }
+                },
+                "entityAttribute": {
+                    "type": "string"
+                },
+                "filter": {
+                    "type": "string"
+                },
+                "filterOperator": {
+                    "type": "string",
+                    "enum": [
+                        "AND",
+                        "NOT",
+                        "OR"
+                    ]
+                },
+                "filterType": {
+                    "type": "string",
+                    "enum": [
+                        "DIMENSION",
+                        "ENTITY_ATTRIBUTE",
+                        "ID",
+                        "NAME",
+                        "TAG"
+                    ]
+                },
+                "globalEntity": {
+                    "type": "string"
+                },
+                "nestedFilters": {
+                    "array": {
+                        "ref": "DataExplorerFilter"
+                    }
+                },
+                "relationship": {
+                    "ref": "DexpFilterRelationship"
+                }
+            }
+        },
+        "DataExplorerTimeShift": {
+            "required": [],
+            "properties": {
+                "factor": {
+                    "type": "integer"
+                },
+                "unit": {
+                    "type": "string",
+                    "enum": [
+                        "DAY",
+                        "HOUR",
+                        "MINUTE",
+                        "SECOND",
+                        "WEEK"
+                    ]
+                }
+            }
+        },
+        "Axes": {
+            "required": [
+                "xAxis",
+                "yAxes"
+            ],
+            "properties": {
+                "xAxis": {
+                    "ref": "Axis"
+                },
+                "yAxes": {
+                    "array": {
+                        "ref": "YAxis"
+                    }
+                }
+            }
+        },
+        "VisualizationGlobalProperties": {
+            "required": [],
+            "properties": {
+                "hasTrendline": {
+                    "type": "boolean"
+                },
+                "hideLegend": {
+                    "type": "boolean"
+                },
+                "seriesType": {
+                    "type": "string",
+                    "enum": [
+                        "AREA",
+                        "COLUMN",
+                        "LINE",
+                        "STACKED_AREA",
+                        "STACKED_COLUMN"
+                    ]
+                },
+                "theme": {
+                    "type": "string",
+                    "enum": [
+                        "BLUE",
+                        "DEFAULT",
+                        "GRAY",
+                        "GREEN",
+                        "ORANGE",
+                        "PURPLE",
+                        "RED",
+                        "ROYALBLUE",
+                        "TURQUOISE",
+                        "YELLOW"
+                    ]
+                },
+                "threshold": {
+                    "ref": "VisualizationThreshold"
+                }
+            }
+        },
+        "GraphChartSettings": {
+            "required": [],
+            "properties": {
+                "connectNulls": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "HeatmapSettings": {
+            "required": [
+                "yAxis"
+            ],
+            "properties": {
+                "showLabels": {
+                    "type": "boolean"
+                },
+                "xAxisBuckets": {
+                    "type": "integer"
+                },
+                "yAxis": {
+                    "type": "string",
+                    "enum": [
+                        "DIMENSIONS",
+                        "VALUE"
+                    ]
+                },
+                "yAxisBuckets": {
+                    "type": "integer"
+                }
+            }
+        },
+        "HoneycombSettings": {
+            "required": [],
+            "properties": {
+                "showHive": {
+                    "type": "boolean"
+                },
+                "showLabels": {
+                    "type": "boolean"
+                },
+                "showLegend": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "VisualizationRule": {
+            "required": [
+                "matcher",
+                "properties"
+            ],
+            "properties": {
+                "matcher": {
+                    "type": "string"
+                },
+                "properties": {
+                    "ref": "VisualizationProperties"
+                },
+                "seriesOverrides": {
+                    "array": {
+                        "ref": "VisualizationSerieOverride"
+                    }
+                },
+                "unitTransform": {
+                    "type": "string"
+                },
+                "valueFormat": {
+                    "type": "string"
+                }
+            }
+        },
+        "SingleValueSettings": {
+            "required": [],
+            "properties": {
+                "linkTileColorToThreshold": {
+                    "type": "boolean"
+                },
+                "showSparkLine": {
+                    "type": "boolean"
+                },
+                "showTrend": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "TableSettings": {
+            "required": [],
+            "properties": {
+                "hiddenColumns": {
+                    "array": {
+                        "type": "string"
+                    }
+                },
+                "isThresholdBackgroundAppliedToCell": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "VisualizationThreshold": {
+            "required": [
+                "rules"
+            ],
+            "properties": {
+                "axisTarget": {
+                    "type": "string",
+                    "enum": [
+                        "LEFT",
+                        "RIGHT"
+                    ]
+                },
+                "columnId": {
+                    "type": "string"
+                },
+                "queryId": {
+                    "type": "string"
+                },
+                "rules": {
+                    "array": {
+                        "ref": "VisualizationThresholdRule"
+                    }
+                },
+                "visible": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "DashboardGenericTagFilter": {
+            "required": [
+                "entityTypes"
+            ],
+            "properties": {
+                "displayName": {
+                    "type": "string"
+                },
+                "entityTypes": {
+                    "array": {
+                        "type": "string"
+                    }
+                },
+                "suggestionsFromEntityType": {
+                    "type": "string"
+                },
+                "tagKey": {
+                    "type": "string"
+                }
+            }
+        },
+        "CustomChartingItemMetadataConfig": {
+            "required": [
+                "customColor"
+            ],
+            "properties": {
+                "customColor": {
+                    "type": "string"
+                },
+                "lastModified": {
+                    "type": "integer"
+                }
+            }
+        },
+        "CustomFilterChartSeriesConfig": {
+            "required": [
+                "aggregation",
+                "dimensions",
+                "entityType",
+                "metric",
+                "type"
+            ],
+            "properties": {
+                "aggregation": {
+                    "type": "string",
+                    "enum": [
+                        "AVG",
+                        "COUNT",
+                        "DISTINCT",
+                        "FASTEST10PERCENT",
+                        "MAX",
+                        "MEDIAN",
+                        "MIN",
+                        "NONE",
+                        "OF_INTEREST_RATIO",
+                        "OTHER_RATIO",
+                        "PERCENTILE",
+                        "PER_MIN",
+                        "SLOWEST10PERCENT",
+                        "SLOWEST5PERCENT",
+                        "SUM",
+                        "SUM_DIMENSIONS"
+                    ]
+                },
+                "aggregationRate": {
+                    "type": "string",
+                    "enum": [
+                        "HOUR",
+                        "MINUTE",
+                        "SECOND",
+                        "TOTAL"
+                    ]
+                },
+                "dimensions": {
+                    "array": {
+                        "ref": "CustomFilterChartSeriesDimensionConfig"
+                    }
+                },
+                "entityType": {
+                    "type": "string"
+                },
+                "metric": {
+                    "type": "string"
+                },
+                "percentile": {
+                    "type": "integer"
+                },
+                "sortAscending": {
+                    "type": "boolean"
+                },
+                "sortColumn": {
+                    "type": "boolean"
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "AREA",
+                        "BAR",
+                        "LINE"
+                    ]
+                }
+            }
+        },
+        "DexpFilterCriterion": {
+            "required": [
+                "value"
+            ],
+            "properties": {
+                "evaluator": {
+                    "type": "string",
+                    "enum": [
+                        "EQ",
+                        "IN",
+                        "NE",
+                        "PREFIX"
+                    ]
+                },
+                "matchExactly": {
+                    "type": "boolean"
+                },
+                "value": {
+                    "type": "string"
+                }
+            }
+        },
+        "DexpFilterRelationship": {
+            "required": [],
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "targetEntity": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "fromRelationship",
+                        "toRelationship"
+                    ]
+                }
+            }
+        },
+        "Axis": {
+            "required": [],
+            "properties": {
+                "displayName": {
+                    "type": "string"
+                },
+                "visible": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "YAxis": {
+            "required": [
+                "max",
+                "min",
+                "position",
+                "queryIds"
+            ],
+            "properties": {
+                "defaultAxis": {
+                    "type": "boolean"
+                },
+                "displayName": {
+                    "type": "string"
+                },
+                "max": {
+                    "type": "string"
+                },
+                "min": {
+                    "type": "string"
+                },
+                "position": {
+                    "type": "string",
+                    "enum": [
+                        "LEFT",
+                        "RIGHT"
+                    ]
+                },
+                "queryIds": {
+                    "array": {
+                        "type": "string"
+                    }
+                },
+                "visible": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "VisualizationProperties": {
+            "required": [],
+            "properties": {
+                "alias": {
+                    "type": "string"
+                },
+                "color": {
+                    "type": "string"
+                },
+                "seriesType": {
+                    "type": "string",
+                    "enum": [
+                        "AREA",
+                        "COLUMN",
+                        "LINE",
+                        "STACKED_AREA",
+                        "STACKED_COLUMN"
+                    ]
+                }
+            }
+        },
+        "VisualizationSerieOverride": {
+            "required": [
+                "color",
+                "name"
+            ],
+            "properties": {
+                "color": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "VisualizationThresholdRule": {
+            "required": [
+                "color"
+            ],
+            "properties": {
+                "color": {
+                    "type": "string"
+                },
+                "value": {
+                    "type": "number"
+                }
+            }
+        },
+        "CustomFilterChartSeriesDimensionConfig": {
+            "required": [
+                "id",
+                "values"
+            ],
+            "properties": {
+                "entityDimension": {
+                    "type": "boolean"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "values": {
+                    "array": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    }
+}

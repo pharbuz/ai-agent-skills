@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dynatrace Managed Dashboards"
+  short_description: "Design, generate, review, and validate Dynatrace Managed (Classic) dashboards"
+  default_prompt: "Use $dtmgd-dashboards to create a Dynatrace Managed dashboard that shows service health, response time, throughput, and errors for one management zone, and validate the JSON."

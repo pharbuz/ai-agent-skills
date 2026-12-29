@@ -1,0 +1,112 @@
+{
+  "dashboardMetadata": {
+    "name": "Minimal dashboard",
+    "shared": false,
+    "owner": "REPLACE_OWNER",
+    "dashboardFilter": {
+      "timeframe": "-2h",
+      "managementZone": null
+    },
+    "tags": [],
+    "hasConsistentColors": false
+  },
+  "tiles": [
+    {
+      "name": "Service overview",
+      "nameSize": null,
+      "tileType": "HEADER",
+      "configured": true,
+      "bounds": {
+        "top": 0,
+        "left": 0,
+        "width": 608,
+        "height": 38
+      },
+      "tileFilter": {
+        "timeframe": null,
+        "managementZone": null
+      },
+      "isAutoRefreshDisabled": false
+    },
+    {
+      "name": "Response time by service (p90)",
+      "nameSize": null,
+      "tileType": "DATA_EXPLORER",
+      "configured": true,
+      "bounds": {
+        "top": 38,
+        "left": 0,
+        "width": 608,
+        "height": 304
+      },
+      "tileFilter": {
+        "timeframe": null,
+        "managementZone": null
+      },
+      "isAutoRefreshDisabled": false,
+      "customName": "Response time by service (p90)",
+      "queries": [
+        {
+          "id": "A",
+          "metric": null,
+          "metricSelector": "builtin:service.response.time:splitBy(\"dt.entity.service\"):percentile(90):sort(value(percentile(90),descending)):limit(10)",
+          "spaceAggregation": "AUTO",
+          "timeAggregation": "DEFAULT",
+          "splitBy": [],
+          "filterBy": null,
+          "rate": "NONE",
+          "enabled": true
+        }
+      ],
+      "visualConfig": {
+        "type": "GRAPH_CHART",
+        "global": {},
+        "rules": [
+          {
+            "matcher": "A:",
+            "unitTransform": "MilliSecond",
+            "valueFormat": "0",
+            "properties": {
+              "color": "DEFAULT",
+              "seriesType": "LINE",
+              "alias": "Response time p90"
+            },
+            "seriesOverrides": []
+          }
+        ],
+        "axes": {
+          "xAxis": {
+            "displayName": "",
+            "visible": true
+          },
+          "yAxes": [
+            {
+              "displayName": "",
+              "visible": true,
+              "min": "AUTO",
+              "max": "AUTO",
+              "position": "LEFT",
+              "queryIds": [
+                "A"
+              ],
+              "defaultAxis": true
+            }
+          ]
+        },
+        "heatmapSettings": {
+          "yAxis": "VALUE"
+        },
+        "thresholds": [],
+        "graphChartSettings": {
+          "connectNulls": false
+        }
+      },
+      "queriesSettings": {
+        "resolution": ""
+      },
+      "metricExpressions": [
+        "resolution=null&(builtin:service.response.time:splitBy(\"dt.entity.service\"):percentile(90):sort(value(percentile(90),descending)):limit(10)):limit(100):names"
+      ]
+    }
+  ]
+}

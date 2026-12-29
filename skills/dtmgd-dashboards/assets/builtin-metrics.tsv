@@ -1,0 +1,2251 @@
+# Built-in metrics of Dynatrace Managed, from the official catalogue (December 2026): key, unit, aggregations besides auto
+builtin:apps.custom.reportedErrorCount	Count	value
+builtin:apps.custom.sessionCount	Count	value
+builtin:apps.mobile.reportedErrorCount	Count	value
+builtin:apps.mobile.sessionCount	Count	value
+builtin:apps.mobile.sessionCount.sessionReplayStatus	Count	value
+builtin:apps.other.apdex.osAndGeo	-	value
+builtin:apps.other.apdex.osAndVersion	-	value
+builtin:apps.other.crashAffectedUsers.os	Count	value
+builtin:apps.other.crashAffectedUsers.osAndVersion-std	Count	value
+builtin:apps.other.crashAffectedUsersRate.os	Percent	value
+builtin:apps.other.crashCount.osAndGeo	Count	value
+builtin:apps.other.crashCount.osAndVersion	Count	value
+builtin:apps.other.crashCount.osAndVersion-std	Count	value
+builtin:apps.other.crashFreeUsersRate.os	Percent	value
+builtin:apps.other.keyUserActions.apdexValue.os	-	value
+builtin:apps.other.keyUserActions.count.osAndApdex	Count	value
+builtin:apps.other.keyUserActions.duration.os	Microsecond	avg,count,max,median,min,percentile,sum
+builtin:apps.other.keyUserActions.reportedErrorCount.os	Count	value
+builtin:apps.other.keyUserActions.requestCount.os	Count	value
+builtin:apps.other.keyUserActions.requestDuration.os	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.other.keyUserActions.requestErrorCount.os	Count	value
+builtin:apps.other.keyUserActions.requestErrorRate.os	Percent	value
+builtin:apps.other.newUsers.os	Count	value
+builtin:apps.other.requestCount.osAndProvider	Count	value
+builtin:apps.other.requestCount.osAndVersion	Count	value
+builtin:apps.other.requestErrorCount.osAndProvider	Count	value
+builtin:apps.other.requestErrorCount.osAndVersion	Count	value
+builtin:apps.other.requestErrorRate.osAndProvider	Percent	value
+builtin:apps.other.requestErrorRate.osAndVersion	Percent	value
+builtin:apps.other.requestTimes.osAndProvider	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.other.requestTimes.osAndVersion	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.other.sessionCount.agentVersionAndOs	Count	value
+builtin:apps.other.sessionCount.osAndCrashReportingLevel	Count	value
+builtin:apps.other.sessionCount.osAndDataCollectionLevel	Count	value
+builtin:apps.other.sessionCount.osAndGeo	Count	value
+builtin:apps.other.sessionCount.osAndVersion-std	Count	value
+builtin:apps.other.uaCount.geoAndApdex	Count	value
+builtin:apps.other.uaCount.osAndApdex	Count	value
+builtin:apps.other.uaCount.osAndVersion	Count	value
+builtin:apps.other.uaDuration.osAndVersion	Microsecond	avg,count,max,median,min,percentile,sum
+builtin:apps.other.userCount.osAndGeo	Count	value
+builtin:apps.other.userCount.osAndVersion-std	Count	value
+builtin:apps.web.action.affectedUas	Percent	value
+builtin:apps.web.action.apdex	-	avg
+builtin:apps.web.action.count.custom.browser	Count	value
+builtin:apps.web.action.count.load.browser	Count	value
+builtin:apps.web.action.count.xhr.browser	Count	value
+builtin:apps.web.action.countOfErrors	Count	value
+builtin:apps.web.action.countOfUserActionsWithErrors	Count	value
+builtin:apps.web.action.cumulativeLayoutShift.load.browser	-	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.cumulativeLayoutShift.load.userType	-	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.cumulativeLayoutShift.load.userType.geo	-	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.domInteractive.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.duration.custom.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.duration.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.duration.xhr.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.firstByte.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.firstByte.xhr.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.firstInputDelay.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.firstInputDelay.load.userType	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.firstInputDelay.load.userType.geo	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.jsErrorsDuringUa	Count	value
+builtin:apps.web.action.jsErrorsWithoutUa	Count	value
+builtin:apps.web.action.largestContentfulPaint.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.largestContentfulPaint.load.userType	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.largestContentfulPaint.load.userType.geo	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.loadEventEnd.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.loadEventStart.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.networkContribution.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.networkContribution.xhr	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.percentageOfUserActionsAffectedByErrors	Percent	value
+builtin:apps.web.action.responseEnd.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.responseEnd.xhr.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.serverContribution.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.serverContribution.xhr	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.speedIndex.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.visuallyComplete.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.action.visuallyComplete.xhr.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.actionCount.category	Count	value
+builtin:apps.web.actionCount.custom.browser	Count	value
+builtin:apps.web.actionCount.load.browser	Count	value
+builtin:apps.web.actionCount.summary	Count	value
+builtin:apps.web.actionCount.xhr.browser	Count	value
+builtin:apps.web.actionDuration.custom.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.actionDuration.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.actionDuration.xhr.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.actionsPerSession	Count	avg
+builtin:apps.web.activeSessions	Count	value
+builtin:apps.web.activeUsersEst	Count	value
+builtin:apps.web.affectedUas	Percent	value
+builtin:apps.web.apdex.userType	-	avg
+builtin:apps.web.apdex.userType.geoBig	-	avg
+builtin:apps.web.bouncedSessionRatio	Percent	value
+builtin:apps.web.conversionRate	Percent	value
+builtin:apps.web.converted	Count	value
+builtin:apps.web.countOfErrors	Count	value
+builtin:apps.web.countOfErrorsDuringUserActions	Count	value
+builtin:apps.web.countOfStandaloneErrors	Count	value
+builtin:apps.web.countOfUserActionsWithErrors	Count	value
+builtin:apps.web.cumulativeLayoutShift.load.browser	-	avg,count,max,median,min,percentile,sum
+builtin:apps.web.cumulativeLayoutShift.load.userType	-	avg,count,max,median,min,percentile,sum
+builtin:apps.web.cumulativeLayoutShift.load.userType.geo	-	avg,count,max,median,min,percentile,sum
+builtin:apps.web.domInteractive.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.endedSessions	Count	value
+builtin:apps.web.errorCountForDavis	Count	value
+builtin:apps.web.event.count.rageClick	Count	value
+builtin:apps.web.firstByte.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.firstByte.xhr.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.firstInputDelay.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.firstInputDelay.load.userType	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.firstInputDelay.load.userType.geo	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.interactionToNextPaint	Millisecond	count,max,median,min,percentile
+builtin:apps.web.jsErrorsDuringUa	Count	value
+builtin:apps.web.jsErrorsWithoutUa	Count	value
+builtin:apps.web.largestContentfulPaint.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.largestContentfulPaint.load.userType	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.largestContentfulPaint.load.userType.geo	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.loadEventEnd.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.loadEventStart.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.networkContribution.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.networkContribution.xhr	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.percentageOfUserActionsAffectedByErrors	Percent	value
+builtin:apps.web.responseEnd.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.responseEnd.xhr.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.serverContribution.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.serverContribution.xhr	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.sessionDuration	Microsecond	avg
+builtin:apps.web.speedIndex.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.startedSessions	Count	value
+builtin:apps.web.visuallyComplete.load.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:apps.web.visuallyComplete.xhr.browser	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:billing.apps.custom.sessionsWithoutReplayByApplication	Count	value
+builtin:billing.apps.custom.userActionPropertiesByDeviceApplication	Count	value
+builtin:billing.apps.mobile.sessionsWithReplayByApplication	Count	value
+builtin:billing.apps.mobile.sessionsWithoutReplayByApplication	Count	value
+builtin:billing.apps.mobile.userActionPropertiesByMobileApplication	Count	value
+builtin:billing.apps.web.sessionsWithReplayByApplication	Count	value
+builtin:billing.apps.web.sessionsWithoutReplayByApplication	Count	value
+builtin:billing.apps.web.userActionPropertiesByApplication	Count	value
+builtin:billing.custom_events_classic.usage	Count	value
+builtin:billing.custom_events_classic.usage_by_entity	Count	value
+builtin:billing.custom_events_classic.usage_by_event_info	Count	value
+builtin:billing.custom_metrics_classic.raw.usage_by_metric_key	Count	value
+builtin:billing.custom_metrics_classic.usage	Count	value
+builtin:billing.custom_metrics_classic.usage.foundation_and_discovery	Count	value
+builtin:billing.custom_metrics_classic.usage.fullstack_hosts	Count	value
+builtin:billing.custom_metrics_classic.usage.infrastructure_hosts	Count	value
+builtin:billing.custom_metrics_classic.usage.other	Count	value
+builtin:billing.custom_metrics_classic.usage.other_by_entity	Count	value
+builtin:billing.custom_traces_classic.usage	Count	value
+builtin:billing.custom_traces_classic.usage_by_entity	Count	value
+builtin:billing.custom_traces_classic.usage_by_span_type	Count	value
+builtin:billing.ddu.events.byDescription	-	value
+builtin:billing.ddu.events.byEntity	-	value
+builtin:billing.ddu.events.total	-	value
+builtin:billing.ddu.includedMetricDduPerHost	-	value
+builtin:billing.ddu.includedMetricPerHost	-	value
+builtin:billing.ddu.log.byDescription	-	value
+builtin:billing.ddu.log.byEntity	-	value
+builtin:billing.ddu.log.total	-	value
+builtin:billing.ddu.metrics.byEntity	-	value
+builtin:billing.ddu.metrics.byEntityRaw	-	value
+builtin:billing.ddu.metrics.byMetric	-	value
+builtin:billing.ddu.metrics.total	-	value
+builtin:billing.ddu.serverless.byDescription	-	value
+builtin:billing.ddu.serverless.byEntity	-	value
+builtin:billing.ddu.serverless.total	-	value
+builtin:billing.ddu.traces.byDescription	-	value
+builtin:billing.ddu.traces.byEntity	-	value
+builtin:billing.ddu.traces.total	-	value
+builtin:billing.events.business_events.ingest.usage	Byte	value
+builtin:billing.events.business_events.query.usage	Byte	value
+builtin:billing.events.business_events.retain.usage	Byte	avg,max,min
+builtin:billing.foundation_and_discovery.metric_data_points.ingested	Count	value
+builtin:billing.foundation_and_discovery.metric_data_points.ingested_by_host	Count	value
+builtin:billing.foundation_and_discovery.usage	Count	value
+builtin:billing.foundation_and_discovery.usage_per_host	Count	value
+builtin:billing.full_stack_monitoring.metric_data_points.included	Count	value
+builtin:billing.full_stack_monitoring.metric_data_points.included_used	Count	value
+builtin:billing.full_stack_monitoring.metric_data_points.ingested	Count	value
+builtin:billing.full_stack_monitoring.metric_data_points.ingested_by_host	Count	value
+builtin:billing.full_stack_monitoring.usage	GibiByte	value
+builtin:billing.full_stack_monitoring.usage_per_container	GibiByte	value
+builtin:billing.full_stack_monitoring.usage_per_host	GibiByte	value
+builtin:billing.infrastructure_monitoring.metric_data_points.included	Count	value
+builtin:billing.infrastructure_monitoring.metric_data_points.included_used	Count	value
+builtin:billing.infrastructure_monitoring.metric_data_points.ingested	Count	value
+builtin:billing.infrastructure_monitoring.metric_data_points.ingested_by_host	Count	value
+builtin:billing.infrastructure_monitoring.usage	Count	value
+builtin:billing.infrastructure_monitoring.usage_per_host	Count	value
+builtin:billing.kubernetes_monitoring.usage	Count	value
+builtin:billing.log.ingest.usage	Byte	value
+builtin:billing.log.query.usage	Byte	value
+builtin:billing.log.retain.usage	Byte	avg,max,min
+builtin:billing.log_monitoring_classic.usage	Count	value
+builtin:billing.log_monitoring_classic.usage_by_entity	Count	value
+builtin:billing.log_monitoring_classic.usage_by_log_path	Count	value
+builtin:billing.mainframe_monitoring.usage	MSU	value
+builtin:billing.real_user_monitoring.mobile.property.usage	Count	value
+builtin:billing.real_user_monitoring.mobile.property.usage_by_application	Count	value
+builtin:billing.real_user_monitoring.mobile.session.usage	Count	value
+builtin:billing.real_user_monitoring.mobile.session.usage_by_app	Count	value
+builtin:billing.real_user_monitoring.mobile.session_with_replay.usage	Count	value
+builtin:billing.real_user_monitoring.mobile.session_with_replay.usage_by_app	Count	value
+builtin:billing.real_user_monitoring.web.property.usage	Count	value
+builtin:billing.real_user_monitoring.web.property.usage_by_application	Count	value
+builtin:billing.real_user_monitoring.web.session.usage	Count	value
+builtin:billing.real_user_monitoring.web.session.usage_by_app	Count	value
+builtin:billing.real_user_monitoring.web.session_with_replay.usage	Count	value
+builtin:billing.real_user_monitoring.web.session_with_replay.usage_by_app	Count	value
+builtin:billing.runtime_application_protection.usage	GibiByte	value
+builtin:billing.runtime_application_protection.usage_per_host	GibiByte	value
+builtin:billing.runtime_vulnerability_analytics.usage	GibiByte	value
+builtin:billing.runtime_vulnerability_analytics.usage_per_host	GibiByte	value
+builtin:billing.serverless_functions_classic.usage	Count	value
+builtin:billing.serverless_functions_classic.usage_by_entity	Count	value
+builtin:billing.serverless_functions_classic.usage_by_function	Count	value
+builtin:billing.synthetic.actions	Count	value
+builtin:billing.synthetic.actions.usage	Count	value
+builtin:billing.synthetic.actions.usage_by_browser_monitor	Count	value
+builtin:billing.synthetic.external	Count	value
+builtin:billing.synthetic.external.usage	Count	value
+builtin:billing.synthetic.external.usage_by_third_party_monitor	Count	value
+builtin:billing.synthetic.requests	Count	value
+builtin:billing.synthetic.requests.usage	Count	value
+builtin:billing.synthetic.requests.usage_by_http_monitor	Count	value
+builtin:cloud.aws.alb.bytes	Count	value
+builtin:cloud.aws.alb.connections.active	Count	avg,max,min
+builtin:cloud.aws.alb.connections.new	Count	value
+builtin:cloud.aws.alb.errors.alb.http4xx	Count	value
+builtin:cloud.aws.alb.errors.alb.http5xx	Count	value
+builtin:cloud.aws.alb.errors.rejCon	Count	value
+builtin:cloud.aws.alb.errors.targConn	Count	value
+builtin:cloud.aws.alb.errors.target.http4xx	Count	value
+builtin:cloud.aws.alb.errors.target.http5xx	Count	value
+builtin:cloud.aws.alb.errors.tlsNeg	Count	value
+builtin:cloud.aws.alb.lcus	Count	value
+builtin:cloud.aws.alb.requests	Count	value
+builtin:cloud.aws.alb.respTime	Second	avg,max,min
+builtin:cloud.aws.asg.running	Count	avg,max,min
+builtin:cloud.aws.asg.stopped	Count	avg,max,min
+builtin:cloud.aws.asg.terminated	Count	avg,max,min
+builtin:cloud.aws.az.running	Count	avg,max,min
+builtin:cloud.aws.az.stopped	Count	avg,max,min
+builtin:cloud.aws.az.terminated	Count	avg,max,min
+builtin:cloud.aws.dynamo.capacityUnits.consumed.read	Count	value
+builtin:cloud.aws.dynamo.capacityUnits.consumed.write	Count	value
+builtin:cloud.aws.dynamo.capacityUnits.provisioned.read	Count	value
+builtin:cloud.aws.dynamo.capacityUnits.provisioned.write	Count	value
+builtin:cloud.aws.dynamo.capacityUnits.read	Percent	avg,max,min
+builtin:cloud.aws.dynamo.capacityUnits.write	Percent	avg,max,min
+builtin:cloud.aws.dynamo.errors.system	Count	value
+builtin:cloud.aws.dynamo.errors.user	Count	value
+builtin:cloud.aws.dynamo.requests.latency	Millisecond	avg,max,min
+builtin:cloud.aws.dynamo.requests.returnedItems	Count	value
+builtin:cloud.aws.dynamo.requests.throttled	Count	value
+builtin:cloud.aws.dynamo.tables	Count	avg,max,min
+builtin:cloud.aws.dynamo.throttledEvents.read	Count	value
+builtin:cloud.aws.dynamo.throttledEvents.write	Count	value
+builtin:cloud.aws.ebs.idleTime	Percent	avg,max,min
+builtin:cloud.aws.ebs.latency.read	Second	avg,max,min
+builtin:cloud.aws.ebs.latency.write	Second	avg,max,min
+builtin:cloud.aws.ebs.ops.consumed	Per second	value
+builtin:cloud.aws.ebs.ops.read	Per second	avg,max,min
+builtin:cloud.aws.ebs.ops.write	Per second	avg,max,min
+builtin:cloud.aws.ebs.queue	Count	avg,max,min
+builtin:cloud.aws.ebs.throughput.percent	Percent	avg,max,min
+builtin:cloud.aws.ebs.throughput.read	Per second	avg,max,min
+builtin:cloud.aws.ebs.throughput.write	Per second	avg,max,min
+builtin:cloud.aws.ec2.cpu.usage	Percent	avg,max,min
+builtin:cloud.aws.ec2.disk.readOps	Per second	avg,max,min
+builtin:cloud.aws.ec2.disk.readRate	kB/s	avg,max,min
+builtin:cloud.aws.ec2.disk.writeOps	Per second	avg,max,min
+builtin:cloud.aws.ec2.disk.writeRate	kB/s	avg,max,min
+builtin:cloud.aws.ec2.net.rx	Byte/second	avg,max,min
+builtin:cloud.aws.ec2.net.tx	Byte/second	avg,max,min
+builtin:cloud.aws.elb.errors.backend.connection	Count	value
+builtin:cloud.aws.elb.errors.backend.http2xx	Count	value
+builtin:cloud.aws.elb.errors.backend.http3xx	Count	value
+builtin:cloud.aws.elb.errors.backend.http4xx	Count	value
+builtin:cloud.aws.elb.errors.backend.http5xx	Count	value
+builtin:cloud.aws.elb.errors.elb.http4xx	Count	value
+builtin:cloud.aws.elb.errors.elb.http5xx	Count	value
+builtin:cloud.aws.elb.errors.frontend	Percent	avg,max,min
+builtin:cloud.aws.elb.hosts.healthy	Count	avg,max,min
+builtin:cloud.aws.elb.hosts.unhealthy	Count	avg,max,min
+builtin:cloud.aws.elb.latency	Second	avg,max,min
+builtin:cloud.aws.elb.reqCompl	Count	value
+builtin:cloud.aws.lambda.concExecutions	Count	avg,count,max,min,sum
+builtin:cloud.aws.lambda.duration	Millisecond	avg,count,max,min,sum
+builtin:cloud.aws.lambda.errors	Count	value
+builtin:cloud.aws.lambda.errorsRate	Percent	avg,max,min
+builtin:cloud.aws.lambda.invocations	Count	value
+builtin:cloud.aws.lambda.provConcExecutions	Count	value
+builtin:cloud.aws.lambda.provConcInvocations	Count	value
+builtin:cloud.aws.lambda.provConcSpilloverInvocations	Count	value
+builtin:cloud.aws.lambda.throttlers	Count	value
+builtin:cloud.aws.nlb.bytes	Count	value
+builtin:cloud.aws.nlb.flow.active	Count	avg,max,min
+builtin:cloud.aws.nlb.flow.new	Count	value
+builtin:cloud.aws.nlb.lcus	Count	value
+builtin:cloud.aws.nlb.tcp.reset.client	Count	value
+builtin:cloud.aws.nlb.tcp.reset.elb	Count	value
+builtin:cloud.aws.nlb.tcp.reset.target	Count	value
+builtin:cloud.aws.rds.connections	Count	avg,max,min
+builtin:cloud.aws.rds.cpu.usage	Percent	avg,max,min
+builtin:cloud.aws.rds.free	Percent	avg,max,min
+builtin:cloud.aws.rds.latency.read	Second	avg,max,min
+builtin:cloud.aws.rds.latency.write	Second	avg,max,min
+builtin:cloud.aws.rds.memory.freeable	Byte	avg,max,min
+builtin:cloud.aws.rds.memory.swap	Byte	avg,max,min
+builtin:cloud.aws.rds.net.rx	Byte/second	avg,max,min
+builtin:cloud.aws.rds.net.tx	Byte/second	avg,max,min
+builtin:cloud.aws.rds.ops.read	Per second	avg,max,min
+builtin:cloud.aws.rds.ops.write	Per second	avg,max,min
+builtin:cloud.aws.rds.restarts	Count	value
+builtin:cloud.aws.rds.throughput.read	Byte/second	avg,max,min
+builtin:cloud.aws.rds.throughput.write	Byte/second	avg,max,min
+builtin:cloud.azure.apiMgmt.capacity	Percent	avg,max,min
+builtin:cloud.azure.apiMgmt.duration	Millisecond	avg,max,min
+builtin:cloud.azure.apiMgmt.requests.failed	Count	avg,count,max,min,sum
+builtin:cloud.azure.apiMgmt.requests.other	Count	avg,count,max,min,sum
+builtin:cloud.azure.apiMgmt.requests.successful	Count	avg,count,max,min,sum
+builtin:cloud.azure.apiMgmt.requests.total	Count	avg,count,max,min,sum
+builtin:cloud.azure.apiMgmt.requests.unauth	Count	avg,count,max,min,sum
+builtin:cloud.azure.appGateway.backend.settings.pool.host.healthy	Count	avg,max,min
+builtin:cloud.azure.appGateway.backend.settings.pool.host.unhealthy	Count	avg,max,min
+builtin:cloud.azure.appGateway.backend.settings.traffic.requests.failed	Count	value
+builtin:cloud.azure.appGateway.backend.settings.traffic.requests.total	Count	value
+builtin:cloud.azure.appGateway.http.status.response	Count	value
+builtin:cloud.azure.appGateway.network.connections.count	Count	avg,max,min
+builtin:cloud.azure.appGateway.network.throughput	Byte/second	avg,max,min
+builtin:cloud.azure.appService.applicationQueue.requests	Count	avg,max,min
+builtin:cloud.azure.appService.functions.applicationQueue.requests	Count	avg,max,min
+builtin:cloud.azure.appService.functions.execution.count	Count	value
+builtin:cloud.azure.appService.functions.execution.unitsCount	Count	value
+builtin:cloud.azure.appService.functions.http.status.http5xx	Count	value
+builtin:cloud.azure.appService.functions.io.operations.other	Per second	avg,max,min
+builtin:cloud.azure.appService.functions.io.operations.read	Per second	avg,max,min
+builtin:cloud.azure.appService.functions.io.operations.write	Per second	avg,max,min
+builtin:cloud.azure.appService.functions.io.other	Byte/second	avg,max,min
+builtin:cloud.azure.appService.functions.io.read	Byte/second	avg,max,min
+builtin:cloud.azure.appService.functions.io.write	Byte/second	avg,max,min
+builtin:cloud.azure.appService.functions.traffic.bytesReceived	Byte	value
+builtin:cloud.azure.appService.functions.traffic.bytesSent	Byte	value
+builtin:cloud.azure.appService.http.status.http2xx	Count	value
+builtin:cloud.azure.appService.http.status.http403	Count	value
+builtin:cloud.azure.appService.http.status.http5xx	Count	value
+builtin:cloud.azure.appService.io.operations.other	Per second	avg,max,min
+builtin:cloud.azure.appService.io.operations.read	Per second	avg,max,min
+builtin:cloud.azure.appService.io.operations.write	Per second	avg,max,min
+builtin:cloud.azure.appService.io.other	Byte/second	avg,max,min
+builtin:cloud.azure.appService.io.read	Byte/second	avg,max,min
+builtin:cloud.azure.appService.io.write	Byte/second	avg,max,min
+builtin:cloud.azure.appService.response.avg	Second	avg,max,min
+builtin:cloud.azure.appService.traffic.bytesReceived	Byte	value
+builtin:cloud.azure.appService.traffic.bytesSent	Byte	value
+builtin:cloud.azure.appService.traffic.requests	Count	value
+builtin:cloud.azure.cosmos.availableStorage	Byte	avg,max,min
+builtin:cloud.azure.cosmos.dataUsage	Byte	avg,max,min
+builtin:cloud.azure.cosmos.documentCount	Count	avg,max,min
+builtin:cloud.azure.cosmos.documentQuota	Byte	avg,max,min
+builtin:cloud.azure.cosmos.indexUsage	Byte	avg,max,min
+builtin:cloud.azure.cosmos.metadataRequests	Count	avg,max,min
+builtin:cloud.azure.cosmos.normalizedRUConsumption	Percent	avg,max,min
+builtin:cloud.azure.cosmos.provisionedThroughput	Count	avg,max,min
+builtin:cloud.azure.cosmos.replicationLatency	Millisecond	avg,max,min
+builtin:cloud.azure.cosmos.requestUnits	Count	avg,max,min
+builtin:cloud.azure.cosmos.requests	Count	avg,max,min
+builtin:cloud.azure.cosmos.serviceAvailability	Percent	avg,max,min
+builtin:cloud.azure.eventHub.capture.backlog	Count	value
+builtin:cloud.azure.eventHub.capture.bytes	Byte	value
+builtin:cloud.azure.eventHub.capture.msg	Count	value
+builtin:cloud.azure.eventHub.errors.quotaExceeded	Count	value
+builtin:cloud.azure.eventHub.errors.server	Count	value
+builtin:cloud.azure.eventHub.errors.user	Count	value
+builtin:cloud.azure.eventHub.requests.incoming	Count	value
+builtin:cloud.azure.eventHub.requests.successful	Count	value
+builtin:cloud.azure.eventHub.requests.throttled	Count	value
+builtin:cloud.azure.eventHub.traffic.bytesIn	Byte/minute	value
+builtin:cloud.azure.eventHub.traffic.bytesOut	Byte	value
+builtin:cloud.azure.eventHub.traffic.msgIn	Count	value
+builtin:cloud.azure.eventHub.traffic.msgOut	Count	value
+builtin:cloud.azure.eventHubNamespace.connections.active	Count	avg,max,min
+builtin:cloud.azure.eventHubNamespace.connections.closed	Count	avg,max,min
+builtin:cloud.azure.eventHubNamespace.connections.opened	Count	avg,max,min
+builtin:cloud.azure.iotHub.command.abandoned	Count	value
+builtin:cloud.azure.iotHub.command.completed	Count	value
+builtin:cloud.azure.iotHub.command.rejected	Count	value
+builtin:cloud.azure.iotHub.device.connected	Count	avg,max,min
+builtin:cloud.azure.iotHub.device.dailyThroughputThrottling	Count	value
+builtin:cloud.azure.iotHub.device.dataUsage	Byte	avg,max,min
+builtin:cloud.azure.iotHub.device.registered	Count	avg,max,min
+builtin:cloud.azure.iotHub.eventHub.averageLatencyMs	Millisecond	avg,max,min
+builtin:cloud.azure.iotHub.eventHub.builtInEventHub.averageLatencyMs	Millisecond	avg,max,min
+builtin:cloud.azure.iotHub.eventHub.builtInEventHub.messages.delivered	Count	value
+builtin:cloud.azure.iotHub.eventHub.messages.delivered	Count	value
+builtin:cloud.azure.iotHub.messages.dropped	Count	value
+builtin:cloud.azure.iotHub.messages.invalidForAllEndpoints	Count	value
+builtin:cloud.azure.iotHub.messages.orphaned	Count	value
+builtin:cloud.azure.iotHub.messages.sendAttempts	Count	value
+builtin:cloud.azure.iotHub.messages.sent	Count	value
+builtin:cloud.azure.iotHub.messages.sentToFallback	Count	value
+builtin:cloud.azure.iotHub.serviceBus.queues.averageLatencyMs	Millisecond	avg,max,min
+builtin:cloud.azure.iotHub.serviceBus.queues.messagesDelivered	Count	value
+builtin:cloud.azure.iotHub.serviceBus.topics.averageLatencyMs	Millisecond	avg,max,min
+builtin:cloud.azure.iotHub.serviceBus.topics.messagesDelivered	Count	value
+builtin:cloud.azure.iotHub.storageEndpoints.avgLatencyMs	Millisecond	avg,max,min
+builtin:cloud.azure.iotHub.storageEndpoints.blobsWritten	Count	value
+builtin:cloud.azure.iotHub.storageEndpoints.bytesWritten	Byte	avg,max,min
+builtin:cloud.azure.iotHub.storageEndpoints.messageDelivered	Count	value
+builtin:cloud.azure.loadbalancer.availability.dipTcp	Percent	avg,max,min
+builtin:cloud.azure.loadbalancer.availability.dipUdp	Percent	avg,max,min
+builtin:cloud.azure.loadbalancer.availability.vip	Percent	avg,max,min
+builtin:cloud.azure.loadbalancer.snatConnection.est	Count	value
+builtin:cloud.azure.loadbalancer.snatConnection.pending	Count	value
+builtin:cloud.azure.loadbalancer.snatConnection.rej	Count	value
+builtin:cloud.azure.loadbalancer.traffic.byteIn	Byte	value
+builtin:cloud.azure.loadbalancer.traffic.byteOut	Byte	value
+builtin:cloud.azure.loadbalancer.traffic.packetIn	Count	value
+builtin:cloud.azure.loadbalancer.traffic.packetOut	Count	value
+builtin:cloud.azure.loadbalancer.traffic.packetSynIn	Count	value
+builtin:cloud.azure.loadbalancer.traffic.packetSynOut	Count	value
+builtin:cloud.azure.redis.cache.hits	Count	value
+builtin:cloud.azure.redis.cache.misses	Count	value
+builtin:cloud.azure.redis.cache.read	Byte/second	avg,max,min
+builtin:cloud.azure.redis.cache.write	Byte/second	avg,max,min
+builtin:cloud.azure.redis.commands.get	Count	value
+builtin:cloud.azure.redis.commands.set	Count	value
+builtin:cloud.azure.redis.commands.total	Count	value
+builtin:cloud.azure.redis.connected	Count	avg,max,min
+builtin:cloud.azure.redis.keys.evicted	Count	value
+builtin:cloud.azure.redis.keys.expired	Count	value
+builtin:cloud.azure.redis.keys.total	Count	avg,max,min
+builtin:cloud.azure.redis.load	Percent	avg,max,min
+builtin:cloud.azure.redis.memory.used	Byte	avg,max,min
+builtin:cloud.azure.redis.memory.usedRss	Byte	avg,max,min
+builtin:cloud.azure.redis.processorTime	Percent	avg,max,min
+builtin:cloud.azure.region.vms.initializing	Count	avg,max,min
+builtin:cloud.azure.region.vms.running	Count	avg,max,min
+builtin:cloud.azure.region.vms.stopped	Count	avg,max,min
+builtin:cloud.azure.serviceBus.namespace.connections.active	Count	avg,max,min
+builtin:cloud.azure.serviceBus.namespace.cpu	Percent	avg,max,min
+builtin:cloud.azure.serviceBus.namespace.errors.server	Count	value
+builtin:cloud.azure.serviceBus.namespace.errors.user	Count	value
+builtin:cloud.azure.serviceBus.namespace.memory	Percent	avg,max,min
+builtin:cloud.azure.serviceBus.namespace.messages.count	Count	avg,max,min
+builtin:cloud.azure.serviceBus.namespace.messages.countActive	Count	avg,max,min
+builtin:cloud.azure.serviceBus.namespace.messages.countDeadLettered	Count	avg,max,min
+builtin:cloud.azure.serviceBus.namespace.messages.countScheduled	Count	avg,max,min
+builtin:cloud.azure.serviceBus.namespace.messages.incoming	Count	value
+builtin:cloud.azure.serviceBus.namespace.messages.outgoing	Count	value
+builtin:cloud.azure.serviceBus.namespace.requests.incoming	Count	value
+builtin:cloud.azure.serviceBus.namespace.requests.successful	Count	value
+builtin:cloud.azure.serviceBus.namespace.requests.throttled	Count	value
+builtin:cloud.azure.serviceBus.namespace.size	Byte	avg,max,min
+builtin:cloud.azure.serviceBus.queue.errors.server	Count	value
+builtin:cloud.azure.serviceBus.queue.errors.user	Count	value
+builtin:cloud.azure.serviceBus.queue.messages.count	Count	avg,max,min
+builtin:cloud.azure.serviceBus.queue.messages.countActive	Count	avg,max,min
+builtin:cloud.azure.serviceBus.queue.messages.countDeadLettered	Count	avg,max,min
+builtin:cloud.azure.serviceBus.queue.messages.countScheduled	Count	avg,max,min
+builtin:cloud.azure.serviceBus.queue.messages.incoming	Count	value
+builtin:cloud.azure.serviceBus.queue.messages.outgoing	Count	value
+builtin:cloud.azure.serviceBus.queue.requests.incoming	Count	value
+builtin:cloud.azure.serviceBus.queue.requests.successful	Count	value
+builtin:cloud.azure.serviceBus.queue.requests.throttled	Count	value
+builtin:cloud.azure.serviceBus.queue.size	Byte	avg,max,min
+builtin:cloud.azure.serviceBus.topic.errors.server	Count	value
+builtin:cloud.azure.serviceBus.topic.errors.user	Count	value
+builtin:cloud.azure.serviceBus.topic.messages.count	Count	avg,max,min
+builtin:cloud.azure.serviceBus.topic.messages.countActive	Count	avg,max,min
+builtin:cloud.azure.serviceBus.topic.messages.countDeadLettered	Count	avg,max,min
+builtin:cloud.azure.serviceBus.topic.messages.countScheduled	Count	avg,max,min
+builtin:cloud.azure.serviceBus.topic.messages.incoming	Count	value
+builtin:cloud.azure.serviceBus.topic.messages.outgoing	Count	value
+builtin:cloud.azure.serviceBus.topic.requests.incoming	Count	value
+builtin:cloud.azure.serviceBus.topic.requests.successful	Count	value
+builtin:cloud.azure.serviceBus.topic.requests.throttled	Count	value
+builtin:cloud.azure.serviceBus.topic.size	Byte	avg,max,min
+builtin:cloud.azure.sqlDatabase.connections.blockedByFirewall	Count	value
+builtin:cloud.azure.sqlDatabase.connections.failed	Count	value
+builtin:cloud.azure.sqlDatabase.connections.successful	Count	value
+builtin:cloud.azure.sqlDatabase.cpuPercent	Percent	avg,max,min
+builtin:cloud.azure.sqlDatabase.deadlocks	Count	value
+builtin:cloud.azure.sqlDatabase.dtu.consumptionPerc	Percent	avg,max,min
+builtin:cloud.azure.sqlDatabase.dtu.limit.count	Count	avg,max,min
+builtin:cloud.azure.sqlDatabase.dtu.limit.used	Count	avg,max,min
+builtin:cloud.azure.sqlDatabase.io.dataRead	Percent	avg,max,min
+builtin:cloud.azure.sqlDatabase.io.logWrite	Percent	avg,max,min
+builtin:cloud.azure.sqlDatabase.sessions	Percent	avg,max,min
+builtin:cloud.azure.sqlDatabase.storage.percent	Percent	avg,max,min
+builtin:cloud.azure.sqlDatabase.storage.totalBytes	Byte	avg,max,min
+builtin:cloud.azure.sqlDatabase.storage.xtpPercent	Percent	avg,max,min
+builtin:cloud.azure.sqlDatabase.workers	Percent	avg,max,min
+builtin:cloud.azure.sqlElasticPool.cpuPercent	Percent	avg,max,min
+builtin:cloud.azure.sqlElasticPool.dtu.consumption	Percent	avg,max,min
+builtin:cloud.azure.sqlElasticPool.dtu.storage.limitBytes	Byte	avg,max,min
+builtin:cloud.azure.sqlElasticPool.dtu.storage.percent	Percent	avg,max,min
+builtin:cloud.azure.sqlElasticPool.dtu.storage.usedBytes	Byte	avg,max,min
+builtin:cloud.azure.sqlElasticPool.dtu.storage.xtpPercent	Percent	avg,max,min
+builtin:cloud.azure.sqlElasticPool.edtu.limit	Count	avg,max,min
+builtin:cloud.azure.sqlElasticPool.edtu.used	Count	avg,max,min
+builtin:cloud.azure.sqlElasticPool.io.dataRead	Percent	avg,max,min
+builtin:cloud.azure.sqlElasticPool.io.logWrite	Percent	avg,max,min
+builtin:cloud.azure.sqlElasticPool.sessions	Percent	avg,max,min
+builtin:cloud.azure.sqlElasticPool.workers	Percent	avg,max,min
+builtin:cloud.azure.storage.blob.capacity	Byte	avg,count,max,min,sum
+builtin:cloud.azure.storage.blob.containers	Count	avg,count,max,min,sum
+builtin:cloud.azure.storage.blob.entities	Count	avg,count,max,min,sum
+builtin:cloud.azure.storage.blob.transactions	Count	value
+builtin:cloud.azure.storage.blob.transactions.network.egress	Byte	value
+builtin:cloud.azure.storage.blob.transactions.network.ingress	Byte	value
+builtin:cloud.azure.storage.blob.transactions.network.latency.success.e2e	Millisecond	avg,max,min
+builtin:cloud.azure.storage.blob.transactions.network.latency.success.server	Millisecond	avg,max,min
+builtin:cloud.azure.storage.file.capacity	Byte	avg,count,max,min,sum
+builtin:cloud.azure.storage.file.containers	Count	avg,count,max,min,sum
+builtin:cloud.azure.storage.file.entities	Count	avg,count,max,min,sum
+builtin:cloud.azure.storage.file.transactions	Count	value
+builtin:cloud.azure.storage.file.transactions.network.egress	Byte	value
+builtin:cloud.azure.storage.file.transactions.network.ingress	Byte	value
+builtin:cloud.azure.storage.file.transactions.network.latency.success.e2e	Millisecond	avg,max,min
+builtin:cloud.azure.storage.file.transactions.network.latency.success.server	Millisecond	avg,max,min
+builtin:cloud.azure.storage.queue.capacity	Byte	avg,count,max,min,sum
+builtin:cloud.azure.storage.queue.containers	Count	avg,count,max,min,sum
+builtin:cloud.azure.storage.queue.entities	Count	avg,count,max,min,sum
+builtin:cloud.azure.storage.queue.transactions	Count	value
+builtin:cloud.azure.storage.queue.transactions.network.egress	Byte	value
+builtin:cloud.azure.storage.queue.transactions.network.ingress	Byte	value
+builtin:cloud.azure.storage.queue.transactions.network.latency.success.e2e	Millisecond	avg,max,min
+builtin:cloud.azure.storage.queue.transactions.network.latency.success.server	Millisecond	avg,max,min
+builtin:cloud.azure.storage.table.capacity	Byte	avg,count,max,min,sum
+builtin:cloud.azure.storage.table.containers	Count	avg,count,max,min,sum
+builtin:cloud.azure.storage.table.entities	Count	avg,count,max,min,sum
+builtin:cloud.azure.storage.table.transactions	Count	value
+builtin:cloud.azure.storage.table.transactions.network.egress	Byte	value
+builtin:cloud.azure.storage.table.transactions.network.ingress	Byte	value
+builtin:cloud.azure.storage.table.transactions.network.latency.success.server	Millisecond	avg,max,min
+builtin:cloud.azure.storage.table.transactions.network.latency.success.server.e2e	Millisecond	avg,max,min
+builtin:cloud.azure.vm.cpuUsage	Percent	avg,max,min
+builtin:cloud.azure.vm.disk.read	Byte	value
+builtin:cloud.azure.vm.disk.readOps	Per second	avg,max,min
+builtin:cloud.azure.vm.disk.write	Byte	value
+builtin:cloud.azure.vm.disk.writeOps	Per second	avg,max,min
+builtin:cloud.azure.vm.network.bytesIn	Byte	value
+builtin:cloud.azure.vm.network.bytesOut	Byte	value
+builtin:cloud.azure.vmScaleSet.cpuUsage	Percent	avg,max,min
+builtin:cloud.azure.vmScaleSet.disk.read	Byte	value
+builtin:cloud.azure.vmScaleSet.disk.readOps	Per second	avg,max,min
+builtin:cloud.azure.vmScaleSet.disk.write	Byte	value
+builtin:cloud.azure.vmScaleSet.disk.writeOps	Per second	avg,max,min
+builtin:cloud.azure.vmScaleSet.network.bytesIn	Byte	value
+builtin:cloud.azure.vmScaleSet.network.bytesOut	Byte	value
+builtin:cloud.azure.vmScaleSet.vms.initializing	Count	avg,max,min
+builtin:cloud.azure.vmScaleSet.vms.running	Count	avg,max,min
+builtin:cloud.azure.vmScaleSet.vms.stopped	Count	avg,max,min
+builtin:cloud.cloudfoundry.auctioneer.fetchDuration	Nanosecond	avg,max,min
+builtin:cloud.cloudfoundry.auctioneer.lprFailed	Count	value
+builtin:cloud.cloudfoundry.auctioneer.lprStarted	Count	value
+builtin:cloud.cloudfoundry.auctioneer.taskFailed	Count	value
+builtin:cloud.cloudfoundry.http.badGateways	Count	value
+builtin:cloud.cloudfoundry.http.latency	Millisecond	avg,max,min
+builtin:cloud.cloudfoundry.http.responses5xx	Count	value
+builtin:cloud.cloudfoundry.http.totalRequests	Count	value
+builtin:cloud.openstack.vm.cpu.usage	Percent	avg,max,min
+builtin:cloud.openstack.vm.disk.allocation	Byte	avg,max,min
+builtin:cloud.openstack.vm.disk.capacity	Byte	avg,max,min
+builtin:cloud.openstack.vm.memory.resident	Byte	avg,max,min
+builtin:cloud.openstack.vm.memory.usage	Byte	avg,max,min
+builtin:cloud.openstack.vm.net.rx	Byte/second	avg,max,min
+builtin:cloud.openstack.vm.net.tx	Byte/second	avg,max,min
+builtin:cloud.vmware.hypervisor.availability	Percent	avg
+builtin:cloud.vmware.hypervisor.cpu.usage	Percent	avg,max,min
+builtin:cloud.vmware.hypervisor.disk.usage	kB/s	avg,max,min
+builtin:cloud.vmware.hypervisor.hostdisk.commandsAborted	Count	value
+builtin:cloud.vmware.hypervisor.hostdisk.queueLatency	Millisecond	avg,max,min
+builtin:cloud.vmware.hypervisor.hostdisk.rIops	Per second	avg,max,min
+builtin:cloud.vmware.hypervisor.hostdisk.readLatency	Millisecond	avg,max,min
+builtin:cloud.vmware.hypervisor.hostdisk.readRate	kB/s	avg,max,min
+builtin:cloud.vmware.hypervisor.hostdisk.wIops	Per second	avg,max,min
+builtin:cloud.vmware.hypervisor.hostdisk.writeLatency	Millisecond	avg,max,min
+builtin:cloud.vmware.hypervisor.hostdisk.writeRate	kB/s	avg,max,min
+builtin:cloud.vmware.hypervisor.mem.compressionRate	Kibibyte/second	avg,max,min
+builtin:cloud.vmware.hypervisor.mem.consumed	Kibibyte	avg,max,min
+builtin:cloud.vmware.hypervisor.mem.decompressionRate	Kibibyte/second	avg,max,min
+builtin:cloud.vmware.hypervisor.mem.swapIn	Kibibyte/second	avg,max,min
+builtin:cloud.vmware.hypervisor.mem.swapOut	Kibibyte/second	avg,max,min
+builtin:cloud.vmware.hypervisor.net.rx	kB/s	avg,max,min
+builtin:cloud.vmware.hypervisor.net.tx	kB/s	avg,max,min
+builtin:cloud.vmware.hypervisor.nic.dataRx	kB/s	avg,max,min
+builtin:cloud.vmware.hypervisor.nic.dataTx	kB/s	avg,max,min
+builtin:cloud.vmware.hypervisor.nic.packetsRxDropped	Count	value
+builtin:cloud.vmware.hypervisor.nic.packetsTxDropped	Count	value
+builtin:cloud.vmware.hypervisor.vms.count	Count	avg,max,min
+builtin:cloud.vmware.hypervisor.vms.powerOff	Count	avg,max,min
+builtin:cloud.vmware.hypervisor.vms.suspended	Count	avg,max,min
+builtin:cloud.vmware.vm.cpu.readyPerc	Percent	avg,max,min
+builtin:cloud.vmware.vm.cpu.swapWait	Millisecond	value
+builtin:cloud.vmware.vm.cpu.usage	Count	avg,max,min
+builtin:cloud.vmware.vm.cpu.usagePerc	Percent	avg,max,min
+builtin:cloud.vmware.vm.disk.usage	kB/s	avg,max,min
+builtin:cloud.vmware.vm.mem.active	Kibibyte	avg,max,min
+builtin:cloud.vmware.vm.mem.compressionRate	Kibibyte/second	avg,max,min
+builtin:cloud.vmware.vm.mem.consumed	Kibibyte	avg,max,min
+builtin:cloud.vmware.vm.mem.decompressionRate	Kibibyte/second	avg,max,min
+builtin:cloud.vmware.vm.mem.swapIn	Kibibyte/second	avg,max,min
+builtin:cloud.vmware.vm.mem.swapOut	Kibibyte/second	avg,max,min
+builtin:cloud.vmware.vm.net.rx	kB/s	avg,max,min
+builtin:cloud.vmware.vm.net.tx	kB/s	avg,max,min
+builtin:containers.cpu.limit	Millicores	avg,max,min
+builtin:containers.cpu.logicalCores	Cores	avg,max,min
+builtin:containers.cpu.shares	Count	avg,max,min
+builtin:containers.cpu.throttledMilliCores	Millicores	avg,max,min
+builtin:containers.cpu.throttledTime	Nanosecond/minute	avg,max,min
+builtin:containers.cpu.usageMilliCores	Millicores	avg,max,min
+builtin:containers.cpu.usagePercent	Percent	avg,max,min
+builtin:containers.cpu.usageSystemMilliCores	Millicores	avg,max,min
+builtin:containers.cpu.usageSystemTime	Nanosecond/minute	avg,max,min
+builtin:containers.cpu.usageTime	Nanosecond/minute	avg,max,min
+builtin:containers.cpu.usageUserMilliCores	Millicores	avg,max,min
+builtin:containers.cpu.usageUserTime	Nanosecond/minute	avg,max,min
+builtin:containers.memory.cacheBytes	Byte	avg,max,min
+builtin:containers.memory.limitBytes	Byte	avg,max,min
+builtin:containers.memory.limitPercent	Percent	avg
+builtin:containers.memory.outOfMemoryKills	Count	value
+builtin:containers.memory.physicalTotalBytes	Byte	avg,max,min
+builtin:containers.memory.residentSetBytes	Byte	avg,max,min
+builtin:containers.memory.usagePercent	Percent	avg,max,min
+builtin:dashboards.viewCount	Count	value
+builtin:host.availability	Percent	avg
+builtin:host.availability.state	Count	value
+builtin:host.cpu.entConfig	Ratio	avg,max,min
+builtin:host.cpu.entc	Percent	avg,max,min
+builtin:host.cpu.gcpu.usage	Percent	avg,max,min
+builtin:host.cpu.idle	Percent	avg,max,min
+builtin:host.cpu.iowait	Percent	avg,max,min
+builtin:host.cpu.load	Ratio	avg,max,min
+builtin:host.cpu.load15m	Ratio	avg,max,min
+builtin:host.cpu.load5m	Ratio	avg,max,min
+builtin:host.cpu.msu.avg	MSU	avg,max,min
+builtin:host.cpu.msu.capacity	MSU	avg,max,min
+builtin:host.cpu.other	Percent	avg,max,min
+builtin:host.cpu.physc	Ratio	avg,max,min
+builtin:host.cpu.steal	Percent	avg,max,min
+builtin:host.cpu.system	Percent	avg,max,min
+builtin:host.cpu.usage	Percent	avg,max,min
+builtin:host.cpu.user	Percent	avg,max,min
+builtin:host.cpu.ziip.eligible	Second	avg,count,max,min,sum
+builtin:host.disk.avail	Byte	avg,max,min
+builtin:host.disk.bytesRead	Byte/second	avg,max,min
+builtin:host.disk.bytesWritten	Byte/second	avg,max,min
+builtin:host.disk.free	Percent	avg,max,min
+builtin:host.disk.inodesAvail	Percent	avg,max,min
+builtin:host.disk.inodesTotal	Count	avg,max,min
+builtin:host.disk.queueLength	Count	avg,max,min
+builtin:host.disk.readOps	Per second	avg,max,min
+builtin:host.disk.readTime	Millisecond	avg,count,max,min,sum
+builtin:host.disk.throughput.read	bit/s	avg,max,min
+builtin:host.disk.throughput.write	bit/s	avg,max,min
+builtin:host.disk.used	Byte	avg,max,min
+builtin:host.disk.usedPct	Percent	avg,max,min
+builtin:host.disk.utilTime	Percent	avg,max,min
+builtin:host.disk.writeOps	Per second	avg,max,min
+builtin:host.disk.writeTime	Millisecond	avg,count,max,min,sum
+builtin:host.dns.errorCount	Count	avg,count,max,min,sum
+builtin:host.dns.orphanCount	Count	avg,count,max,min,sum
+builtin:host.dns.queryCount	Count	avg,count,max,min,sum
+builtin:host.dns.queryTime	Millisecond	avg,count,max,min,sum
+builtin:host.dns.singleQueryTime	Millisecond	avg,max,min
+builtin:host.dns.singleQueryTimeByDnsIp	Millisecond	avg,max,min
+builtin:host.dns.singleQueryTimeByHost	Millisecond	avg,max,min
+builtin:host.handles.fileDescriptorsMax	Count	avg,max,min
+builtin:host.handles.fileDescriptorsUsed	Count	avg,max,min
+builtin:host.kernelThreads.blocked	Count	avg,max,min
+builtin:host.kernelThreads.ioEventWait	Count	avg,max,min
+builtin:host.kernelThreads.ioMessageWait	Count	avg,max,min
+builtin:host.kernelThreads.running	Count	avg,max,min
+builtin:host.mem.avail.bytes	Byte	avg,max,min
+builtin:host.mem.avail.pct	Percent	avg,max,min
+builtin:host.mem.avail.pfps	Per second	avg,max,min
+builtin:host.mem.kernel	Byte	avg,max,min
+builtin:host.mem.recl	Byte	avg,max,min
+builtin:host.mem.swap.avail	Byte	avg,max,min
+builtin:host.mem.swap.total	Byte	value
+builtin:host.mem.swap.used	Byte	avg,max,min
+builtin:host.mem.total	Byte	value
+builtin:host.mem.usage	Percent	avg,max,min
+builtin:host.mem.used	Byte	avg,max,min
+builtin:host.net.bytesRx	Byte/second	avg,max,min
+builtin:host.net.bytesTx	Byte/second	avg,max,min
+builtin:host.net.nic.bytesRx	Byte/second	avg,max,min
+builtin:host.net.nic.bytesTx	Byte/second	avg,max,min
+builtin:host.net.nic.connectivity	Percent	avg,max,min
+builtin:host.net.nic.linkUtilRx	Percent	avg,max,min
+builtin:host.net.nic.linkUtilTx	Percent	avg,max,min
+builtin:host.net.nic.packets.dropped	Per second	value
+builtin:host.net.nic.packets.droppedRx	Per second	avg,max,min
+builtin:host.net.nic.packets.droppedTx	Per second	avg,max,min
+builtin:host.net.nic.packets.errors	Per second	value
+builtin:host.net.nic.packets.errorsRx	Per second	avg,max,min
+builtin:host.net.nic.packets.errorsTx	Per second	avg,max,min
+builtin:host.net.nic.packets.rx	Per second	avg,max,min
+builtin:host.net.nic.packets.tx	Per second	avg,max,min
+builtin:host.net.nic.retransmission	Percent	avg,max,min
+builtin:host.net.nic.retransmissionIn	Percent	avg,max,min
+builtin:host.net.nic.retransmissionOut	Percent	avg,max,min
+builtin:host.net.nic.traffic	bit/s	value
+builtin:host.net.nic.trafficIn	bit/s	avg,max,min
+builtin:host.net.nic.trafficOut	bit/s	avg,max,min
+builtin:host.net.packets.rxBaseReceived	Per second	avg,max,min
+builtin:host.net.packets.rxBaseSent	Per second	avg,max,min
+builtin:host.net.packets.rxReceived	Per second	avg,max,min
+builtin:host.net.packets.rxSent	Per second	avg,max,min
+builtin:host.net.sessions.errRst	Per second	avg,max,min
+builtin:host.net.sessions.errTmout	Per second	avg,max,min
+builtin:host.net.sessions.local.errRst	Per second	avg,max,min
+builtin:host.net.sessions.local.errTmout	Per second	avg,max,min
+builtin:host.net.sessions.local.new	Per second	avg,max,min
+builtin:host.net.sessions.new	Per second	avg,max,min
+builtin:host.osProcessStats.osProcessCount	Count	avg,max,min
+builtin:host.osProcessStats.pgiCount	Count	avg,max,min
+builtin:host.osProcessStats.pgiReportedCount	Count	avg,max,min
+builtin:host.osService.availability	Count	avg,max,min
+builtin:host.remotePluginAgent.selfMonitoring.executionTime	Millisecond	value
+builtin:host.uptime	Second	avg,max,min
+builtin:host.zos.gcpu_time	Count	avg,count,max,min,sum
+builtin:host.zos.msu_hours	Count	avg,count,max,min,sum
+builtin:host.zos.ziip_time	Count	avg,count,max,min,sum
+builtin:host.zos.ziip_usage	Count	avg,count,max,min,sum
+builtin:kubernetes.cluster.readyz	-	avg,max,min
+builtin:kubernetes.container.oom_kills	Count	value
+builtin:kubernetes.container.restarts	Count	value
+builtin:kubernetes.containers	Count	avg,max,min
+builtin:kubernetes.events	Count	value
+builtin:kubernetes.node.conditions	Count	avg,max,min
+builtin:kubernetes.node.cpu_allocatable	Millicores	avg,max,min
+builtin:kubernetes.node.cpu_throttled	Millicores	avg,max,min
+builtin:kubernetes.node.cpu_usage	Millicores	avg,max,min
+builtin:kubernetes.node.limits_cpu	Millicores	avg,max,min
+builtin:kubernetes.node.limits_memory	Byte	avg,max,min
+builtin:kubernetes.node.memory_allocatable	Byte	avg,max,min
+builtin:kubernetes.node.memory_working_set	Byte	avg,max,min
+builtin:kubernetes.node.pods	Count	avg,max,min
+builtin:kubernetes.node.pods_allocatable	Count	avg,max,min
+builtin:kubernetes.node.requests_cpu	Millicores	avg,max,min
+builtin:kubernetes.node.requests_memory	Byte	avg,max,min
+builtin:kubernetes.nodes	Count	avg,max,min
+builtin:kubernetes.persistentvolumeclaim.available	Byte	avg,max,min
+builtin:kubernetes.persistentvolumeclaim.capacity	Byte	avg,max,min
+builtin:kubernetes.persistentvolumeclaim.used	Byte	avg,max,min
+builtin:kubernetes.pods	Count	avg,max,min
+builtin:kubernetes.resourcequota.limits_cpu	Millicores	avg,max,min
+builtin:kubernetes.resourcequota.limits_cpu_used	Millicores	avg,max,min
+builtin:kubernetes.resourcequota.limits_memory	Byte	avg,max,min
+builtin:kubernetes.resourcequota.limits_memory_used	Byte	avg,max,min
+builtin:kubernetes.resourcequota.pods	Count	avg,max,min
+builtin:kubernetes.resourcequota.pods_used	Count	avg,max,min
+builtin:kubernetes.resourcequota.requests_cpu	Millicores	avg,max,min
+builtin:kubernetes.resourcequota.requests_cpu_used	Millicores	avg,max,min
+builtin:kubernetes.resourcequota.requests_memory	Byte	avg,max,min
+builtin:kubernetes.resourcequota.requests_memory_used	Byte	avg,max,min
+builtin:kubernetes.workload.conditions	Count	avg,max,min
+builtin:kubernetes.workload.containers_desired	Count	avg,max,min
+builtin:kubernetes.workload.cpu_throttled	Millicores	avg,max,min
+builtin:kubernetes.workload.cpu_usage	Millicores	avg,max,min
+builtin:kubernetes.workload.limits_cpu	Millicores	avg,max,min
+builtin:kubernetes.workload.limits_memory	Byte	avg,max,min
+builtin:kubernetes.workload.memory_resident_set_size	Byte	avg,max,min
+builtin:kubernetes.workload.memory_working_set	Byte	avg,max,min
+builtin:kubernetes.workload.pods_desired	Count	avg,max,min
+builtin:kubernetes.workload.requests_cpu	Millicores	avg,max,min
+builtin:kubernetes.workload.requests_memory	Byte	avg,max,min
+builtin:kubernetes.workloads	Count	avg,max,min
+builtin:osservice.availability	Count	avg,count,max,min,sum
+builtin:pgi.availability	Percent	avg
+builtin:pgi.availability.state	Count	value
+builtin:process.bytesReceived	kB	avg,count,max,min,sum
+builtin:process.bytesSent	kB	avg,count,max,min,sum
+builtin:process.cpu	Percent	avg,count,max,min,sum
+builtin:process.memory	Byte	avg,count,max,min,sum
+builtin:queue.incoming_requests	Count	avg,count,max,min,sum
+builtin:queue.outgoing_requests	Count	avg,count,max,min,sum
+builtin:security.attack.new	Count	value
+builtin:security.securityProblem.muted.new.global	Count	value
+builtin:security.securityProblem.open.global	Count	avg,max,min
+builtin:security.securityProblem.open.managementZone	Count	avg,max,min
+builtin:security.securityProblem.open.new.global	Count	value
+builtin:security.securityProblem.open.new.managementZone	Count	value
+builtin:security.securityProblem.resolved.new.global	Count	value
+builtin:security.vulnerabilities.countAffectedEntities	Count	value
+builtin:security.vulnerabilities.global.countAffectedProcessGroups.all	Count	avg,max,min
+builtin:security.vulnerabilities.global.countAffectedProcessGroups.notMuted	Count	avg,max,min
+builtin:service.cpu.perRequest	Microsecond	avg,count,max,min,sum
+builtin:service.cpu.time	Microsecond	value
+builtin:service.dbChildCallCount	Count	value
+builtin:service.dbChildCallTime	Microsecond	value
+builtin:service.dbconnections.failure	Count	value
+builtin:service.dbconnections.failureRate	Percent	value
+builtin:service.dbconnections.success	Count	value
+builtin:service.dbconnections.successRate	Percent	value
+builtin:service.dbconnections.total	Count	value
+builtin:service.errors.client.count	Count	value
+builtin:service.errors.client.rate	Percent	avg
+builtin:service.errors.client.successCount	Count	value
+builtin:service.errors.fivexx.count	Count	value
+builtin:service.errors.fivexx.rate	Percent	avg
+builtin:service.errors.fivexx.successCount	Count	value
+builtin:service.errors.fourxx.count	Count	value
+builtin:service.errors.fourxx.rate	Percent	avg
+builtin:service.errors.fourxx.successCount	Count	value
+builtin:service.errors.server.count	Count	value
+builtin:service.errors.server.rate	Percent	avg
+builtin:service.errors.server.successCount	Count	value
+builtin:service.errors.total.count	Count	value
+builtin:service.errors.total.rate	Percent	avg
+builtin:service.errors.total.successCount	Count	value
+builtin:service.ioTime	Microsecond	value
+builtin:service.keyRequest.count.client	Count	value
+builtin:service.keyRequest.count.server	Count	value
+builtin:service.keyRequest.count.total	Count	value
+builtin:service.keyRequest.cpu.perRequest	Microsecond	avg,count,max,min,sum
+builtin:service.keyRequest.cpu.time	Microsecond	avg,count,max,min,sum
+builtin:service.keyRequest.dbChildCallCount	Count	value
+builtin:service.keyRequest.dbChildCallTime	Microsecond	value
+builtin:service.keyRequest.errors.client.count	Count	value
+builtin:service.keyRequest.errors.client.rate	Percent	avg
+builtin:service.keyRequest.errors.client.successCount	Count	value
+builtin:service.keyRequest.errors.fivexx.count	Count	value
+builtin:service.keyRequest.errors.fivexx.rate	Percent	avg
+builtin:service.keyRequest.errors.fivexx.successCount	Count	value
+builtin:service.keyRequest.errors.fourxx.count	Count	value
+builtin:service.keyRequest.errors.fourxx.rate	Percent	avg
+builtin:service.keyRequest.errors.fourxx.successCount	Count	value
+builtin:service.keyRequest.errors.server.count	Count	value
+builtin:service.keyRequest.errors.server.rate	Percent	avg
+builtin:service.keyRequest.errors.server.successCount	Count	value
+builtin:service.keyRequest.ioTime	Microsecond	value
+builtin:service.keyRequest.lockTime	Microsecond	value
+builtin:service.keyRequest.nonDbChildCallCount	Count	value
+builtin:service.keyRequest.nonDbChildCallTime	Microsecond	value
+builtin:service.keyRequest.response.client	Microsecond	avg,count,max,median,min,percentile,sum
+builtin:service.keyRequest.response.server	Microsecond	avg,count,max,median,min,percentile,sum
+builtin:service.keyRequest.response.time	Microsecond	avg,count,max,median,min,percentile,sum
+builtin:service.keyRequest.successes.server.rate	Percent	avg
+builtin:service.keyRequest.totalProcessingTime	Microsecond	avg,count,max,median,min,percentile,sum
+builtin:service.keyRequest.waitTime	Microsecond	value
+builtin:service.lockTime	Microsecond	value
+builtin:service.nonDbChildCallCount	Count	value
+builtin:service.nonDbChildCallTime	Microsecond	value
+builtin:service.request.count	Count	value
+builtin:service.request.count_chart	Count	value
+builtin:service.request.count_service_aggregation	Count	value
+builtin:service.request.failure_count	Count	value
+builtin:service.request.failure_count_chart	Count	value
+builtin:service.request.failure_count_service_aggregation	Count	value
+builtin:service.request.response_time	Millisecond	count,max,median,min,percentile
+builtin:service.request.response_time_chart	Millisecond	count,max,median,min,percentile
+builtin:service.request.response_time_service_aggregation	Millisecond	count,max,median,min,percentile
+builtin:service.request.service_mesh.count	Count	value
+builtin:service.request.service_mesh.count_service_aggregation	Count	value
+builtin:service.request.service_mesh.failure_count	Count	value
+builtin:service.request.service_mesh.failure_count_service_aggregation	Count	value
+builtin:service.request.service_mesh.response_time	Millisecond	count,max,median,min,percentile
+builtin:service.request.service_mesh.response_time_service_aggregation	Millisecond	count,max,median,min,percentile
+builtin:service.requestCount.client	Count	value
+builtin:service.requestCount.server	Count	value
+builtin:service.requestCount.total	Count	value
+builtin:service.response.client	Microsecond	avg,count,max,median,min,percentile,sum
+builtin:service.response.group.client	Microsecond	avg,count,max,median,min,percentile,sum
+builtin:service.response.group.server	Microsecond	avg,count,max,median,min,percentile,sum
+builtin:service.response.server	Microsecond	avg,count,max,median,min,percentile,sum
+builtin:service.response.time	Microsecond	avg,count,max,median,min,percentile,sum
+builtin:service.successes.server.rate	Percent	avg
+builtin:service.totalProcessingTime	Microsecond	avg,count,max,median,min,percentile,sum
+builtin:service.totalProcessingTime.group.totalProcessingTime	Microsecond	avg,count,max,median,min,percentile,sum
+builtin:service.waitTime	Microsecond	value
+builtin:synthetic.browser.actionDuration.custom	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.actionDuration.custom.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.actionDuration.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.actionDuration.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.actionDuration.xhr	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.actionDuration.xhr.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.availability	Count	avg,count,max,min,sum
+builtin:synthetic.browser.availability.location.total	Percent	avg
+builtin:synthetic.browser.availability.location.totalWoMaintenanceWindow	Percent	avg
+builtin:synthetic.browser.cumulativeLayoutShift.load	-	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.cumulativeLayoutShift.load.geo	-	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.domInteractive.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.domInteractive.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.duration	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.errorCodes	Count	value
+builtin:synthetic.browser.errorCodes.geo	Count	value
+builtin:synthetic.browser.event.actionDuration.custom	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.actionDuration.custom.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.event.actionDuration.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.actionDuration.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.event.actionDuration.xhr	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.actionDuration.xhr.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.event.cumulativeLayoutShift.load	-	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.cumulativeLayoutShift.load.geo	-	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.domInteractive.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.domInteractive.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.event.errorCodes	Count	value
+builtin:synthetic.browser.event.errorCodes.geo	Count	value
+builtin:synthetic.browser.event.failure	Count	value
+builtin:synthetic.browser.event.failure.geo	Count	value
+builtin:synthetic.browser.event.firstByte.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.firstByte.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.event.firstByte.xhr	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.firstByte.xhr.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.event.largestContentfulPaint.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.largestContentfulPaint.load.geo	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.loadEventEnd.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.loadEventEnd.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.event.loadEventStart.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.loadEventStart.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.event.networkContribution.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.networkContribution.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.event.networkContribution.xhr	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.networkContribution.xhr.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.event.responseEnd.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.responseEnd.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.event.responseEnd.xhr	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.responseEnd.xhr.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.event.serverContribution.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.serverContribution.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.event.serverContribution.xhr	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.serverContribution.xhr.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.event.speedIndex.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.speedIndex.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.event.success	Count	value
+builtin:synthetic.browser.event.success.geo	Count	value
+builtin:synthetic.browser.event.total	Count	value
+builtin:synthetic.browser.event.total.geo	Count	value
+builtin:synthetic.browser.event.totalDuration	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.totalDuration.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.event.visuallyComplete.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.visuallyComplete.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.event.visuallyComplete.xhr	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.event.visuallyComplete.xhr.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.failure	Count	value
+builtin:synthetic.browser.failure.geo	Count	value
+builtin:synthetic.browser.firstByte.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.firstByte.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.firstByte.xhr	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.firstByte.xhr.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.largestContentfulPaint.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.largestContentfulPaint.load.geo	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.loadEventEnd.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.loadEventEnd.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.loadEventStart.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.loadEventStart.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.networkContribution.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.networkContribution.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.networkContribution.xhr	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.networkContribution.xhr.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.responseEnd.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.responseEnd.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.responseEnd.xhr	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.responseEnd.xhr.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.serverContribution.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.serverContribution.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.serverContribution.xhr	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.serverContribution.xhr.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.speedIndex.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.speedIndex.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.step.duration	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.step.user_actions.duration	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.step.user_actions.total_duration	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.step.user_events.duration	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.step.user_events.total_duration	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.success	Count	value
+builtin:synthetic.browser.success.geo	Count	value
+builtin:synthetic.browser.total	Count	value
+builtin:synthetic.browser.total.geo	Count	value
+builtin:synthetic.browser.totalDuration	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.totalDuration.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.user_actions.duration	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.user_actions.total_duration	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.user_events.duration	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.user_events.total_duration	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.visuallyComplete.load	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.visuallyComplete.load.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.browser.visuallyComplete.xhr	Millisecond	avg,count,max,median,min,percentile,sum
+builtin:synthetic.browser.visuallyComplete.xhr.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.external.availability.location.total	Percent	avg
+builtin:synthetic.external.availability.location.totalWoMaintenanceWindow	Percent	avg
+builtin:synthetic.external.errorDetails	Count	value
+builtin:synthetic.external.errorDetails.geo	Count	value
+builtin:synthetic.external.quality	Percent	avg,max,min
+builtin:synthetic.external.quality.geo	Percent	avg,max,min
+builtin:synthetic.external.responseTime	Millisecond	avg,count,max,min,sum
+builtin:synthetic.external.responseTime.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.external.step.responseTime	Millisecond	avg,count,max,min,sum
+builtin:synthetic.external.step.responseTime.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.http.availability	Count	avg,count,max,min,sum
+builtin:synthetic.http.availability.location.total	Percent	avg
+builtin:synthetic.http.availability.location.totalWoMaintenanceWindow	Percent	avg
+builtin:synthetic.http.dns.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.http.duration.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.http.durationThreshold	Millisecond	avg,count,max,min,sum
+builtin:synthetic.http.execution.status	Count	value
+builtin:synthetic.http.request.dns.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.http.request.duration.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.http.request.durationThreshold	Millisecond	avg,count,max,min,sum
+builtin:synthetic.http.request.responseSize.geo	Byte	avg,count,max,min,sum
+builtin:synthetic.http.request.resultStatus	Count	avg,count,max,min,sum
+builtin:synthetic.http.request.statusCode	Count	value
+builtin:synthetic.http.request.tcpConnectTime.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.http.request.timeToFirstByte.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.http.request.tlsHandshakeTime.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.http.responseSize.geo	Byte	avg,count,max,min,sum
+builtin:synthetic.http.resultStatus	Count	avg,count,max,min,sum
+builtin:synthetic.http.statusCode	Count	value
+builtin:synthetic.http.tcpConnectTime.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.http.timeToFirstByte.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.http.tlsHandshakeTime.geo	Millisecond	avg,count,max,min,sum
+builtin:synthetic.location.healthStatus	Count	avg,count,max,min,sum
+builtin:synthetic.location.node.component.healthStatus	Count	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.availability	Count	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.availability.excludingMaintenanceWindows	Count	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.dns.resolutionTime	Millisecond	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.executionTime	Millisecond	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.executions	Count	value
+builtin:synthetic.multiProtocol.icmp.packetsReceived	Count	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.icmp.packetsSent	Count	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.icmp.requestExecutionTime	Millisecond	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.icmp.roundTripTime	Millisecond	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.icmp.successRate	Count	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.request.availability	Count	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.request.availability.excludingMaintenanceWindows	Count	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.request.executionTime	Millisecond	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.request.executions	Count	value
+builtin:synthetic.multiProtocol.step.availability	Count	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.step.availability.excludingMaintenanceWindows	Count	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.step.executionTime	Millisecond	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.step.executions	Count	value
+builtin:synthetic.multiProtocol.step.successRate	Count	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.successRate	Count	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.tcp.connectionTime	Millisecond	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.traceroute.hop.availability	Count	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.traceroute.hop.executions	Count	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.traceroute.hop.jitter	Millisecond	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.traceroute.hop.packetLoss	Percent	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.traceroute.hop.roundTripTime	Millisecond	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.traceroute.hopsCount	Count	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.traceroute.jitter	Millisecond	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.traceroute.packetLoss	Percent	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.traceroute.requestExecutionTime	Millisecond	avg,count,max,min,sum
+builtin:synthetic.multiProtocol.traceroute.roundTripTime	Millisecond	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.BlocksRead	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.BlocksRemoved	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.BlocksReplicated	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.BlocksTotal	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.BlocksVerified	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.BlocksWritten	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.BytesRead	Byte	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.BytesWritten	Byte	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.CacheCapacity	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.CacheUsed	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.Capacity	Byte	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.CapacityRemaining	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.CapacityTotal	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.CapacityUsed	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.CapacityUsedNonDFS	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.CorruptBlocks	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.DataNodeCacheCapacity	Byte	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.DataNodeCacheUsed	Byte	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.DfsUsed	Byte	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.EstimatedCapacityLostTotal	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.FilesAppended	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.FilesCreated	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.FilesDeleted	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.FilesRenamed	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.FilesTotal	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.NumBlocksCached	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.NumBlocksFailedToCache	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.NumBlocksFailedToUncache	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.NumDeadDataNodes	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.NumDecomDeadDataNodes	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.NumDecomLiveDataNodes	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.NumDecommissioningDataNodes	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.NumFailedVolumes	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.NumLiveDataNodes	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.NumStaleDataNodes	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.NumberOfMissingBlocks	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.PendingDeletionBlocks	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.PendingReplicationBlocks	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.Remaining	Byte	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.ScheduledReplicationBlocks	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.TotalLoad	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.UnderReplicatedBlocks	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.hdfs.VolumeFailuresTotal	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.AllocatedContainers	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.AllocatedGB	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.AllocatedMB	MB	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.AllocatedVCores	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.AppsCompleted	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.AppsFailed	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.AppsKilled	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.AppsPending	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.AppsRunning	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.AppsSubmitted	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.AvailableGB	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.AvailableMB	MB	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.AvailableVCores	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.ContainersCompleted	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.ContainersFailed	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.ContainersIniting	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.ContainersKilled	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.ContainersLaunched	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.ContainersRunning	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.JobsCompleted	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.JobsFailed	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.JobsKilled	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.JobsPreparing	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.JobsRunning	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.MapsCompleted	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.MapsFailed	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.MapsKilled	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.MapsRunning	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.MapsWaiting	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.NodeManagerAllocatedContainers	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.NumActiveNMs	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.NumDecommissionedNMs	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.NumLostNMs	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.NumRebootedNMs	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.NumUnhealthyNMs	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.PendingMB	MB	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.PendingVCores	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.ReducesCompleted	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.ReducesFailed	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.ReducesKilled	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.ReducesRunning	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.ReducesWaiting	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.ReservedMB	MB	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.ReservedVCores	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.ShuffleConnections	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.ShuffleOutputBytes	Byte	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.ShuffleOutputsFailed	Count	avg,count,max,min,sum
+builtin:tech.Hadoop.yarn.ShuffleOutputsOK	Count	avg,count,max,min,sum
+builtin:tech.activemq.AverageEnqueueTime	Count	avg,count,max,min,sum
+builtin:tech.activemq.AverageEnqueueTimeIncrease	Count	avg,count,max,min,sum
+builtin:tech.activemq.CurrentConnectionsCount	Count	avg,count,max,min,sum
+builtin:tech.activemq.DequeueCount	Count	avg,count,max,min,sum
+builtin:tech.activemq.DispatchCount	Count	avg,count,max,min,sum
+builtin:tech.activemq.EnqueueCount	Count	avg,count,max,min,sum
+builtin:tech.activemq.ExpiredCount	Count	avg,count,max,min,sum
+builtin:tech.activemq.InFlightCount	Count	avg,count,max,min,sum
+builtin:tech.activemq.MemoryPercentUsage	Count	avg,count,max,min,sum
+builtin:tech.activemq.QueueSize	Count	avg,count,max,min,sum
+builtin:tech.activemq.StorePercentUsage	Count	avg,count,max,min,sum
+builtin:tech.activemq.TempPercentUsage	Count	avg,count,max,min,sum
+builtin:tech.activemq.TotalConnectionsCount	Count	avg,count,max,min,sum
+builtin:tech.activemq.TotalConsumerCount	Count	avg,count,max,min,sum
+builtin:tech.activemq.TotalProducerCount	Count	avg,count,max,min,sum
+builtin:tech.cassandra.Compaction.BytesCompacted	Per second	avg,count,max,min,sum
+builtin:tech.cassandra.Compaction.CompletedTasks	Per second	avg,count,max,min,sum
+builtin:tech.cassandra.Compaction.PendingTasks	Per second	avg,count,max,min,sum
+builtin:tech.cassandra.KeyCache.Hit.Rate	Per second	avg,count,max,min,sum
+builtin:tech.cassandra.LiveSSTableCount	Count	avg,count,max,min,sum
+builtin:tech.cassandra.RangeSlice.Failure.MeanRate	Per second	avg,count,max,min,sum
+builtin:tech.cassandra.RangeSlice.Latency."95thPercentile"	Microsecond	avg,count,max,min,sum
+builtin:tech.cassandra.RangeSlice.Latency.OneMinuteRate	Per second	avg,count,max,min,sum
+builtin:tech.cassandra.RangeSlice.Timeout.MeanRate	Per second	avg,count,max,min,sum
+builtin:tech.cassandra.RangeSlice.Unavailable.MeanRate	Per second	avg,count,max,min,sum
+builtin:tech.cassandra.Read.Failure.MeanRate	Per second	avg,count,max,min,sum
+builtin:tech.cassandra.Read.Latency."95thPercentile"	Microsecond	avg,count,max,min,sum
+builtin:tech.cassandra.Read.Latency.OneMinuteRate	Per second	avg,count,max,min,sum
+builtin:tech.cassandra.Read.Timeout.MeanRate	Per second	avg,count,max,min,sum
+builtin:tech.cassandra.Read.Unavailable.MeanRate	Per second	avg,count,max,min,sum
+builtin:tech.cassandra.RowCache.Hit.Rate	Per second	avg,count,max,min,sum
+builtin:tech.cassandra.Storage.Exceptions	Count	avg,count,max,min,sum
+builtin:tech.cassandra.Storage.Load	Count	avg,count,max,min,sum
+builtin:tech.cassandra.Storage.TotalHints	Count	avg,count,max,min,sum
+builtin:tech.cassandra.ThreadPool.Request.Mutation.Pending.V2	Count	avg,count,max,min,sum
+builtin:tech.cassandra.ThreadPool.Request.Read.Pending.Fix	Count	avg,count,max,min,sum
+builtin:tech.cassandra.ThreadPool.Request.ReadRepair.Pending.Fix	Count	avg,count,max,min,sum
+builtin:tech.cassandra.Write.Failure.MeanRate	Per second	avg,count,max,min,sum
+builtin:tech.cassandra.Write.Latency."95thPercentile"	Microsecond	avg,count,max,min,sum
+builtin:tech.cassandra.Write.Latency.OneMinuteRate	Per second	avg,count,max,min,sum
+builtin:tech.cassandra.Write.Timeout.MeanRate	Per second	avg,count,max,min,sum
+builtin:tech.cassandra.Write.Unavailable.MeanRate	Per second	avg,count,max,min,sum
+builtin:tech.coredns.cache_hits_total	Count	avg,count,max,min,sum
+builtin:tech.coredns.cache_misses_total	Count	avg,count,max,min,sum
+builtin:tech.coredns.cache_size	Count	avg,count,max,min,sum
+builtin:tech.coredns.dns_request_count_total	Count	avg,count,max,min,sum
+builtin:tech.coredns.dns_request_duration_seconds_sum	Second	avg,count,max,min,sum
+builtin:tech.coredns.dns_request_size_bytes_sum	Byte	avg,count,max,min,sum
+builtin:tech.coredns.dns_request_type_count_total	Count	avg,count,max,min,sum
+builtin:tech.coredns.dns_response_rcode_count_total	Count	avg,count,max,min,sum
+builtin:tech.coredns.dns_response_rcode_count_total_rcode_FORMERR	Count	avg,count,max,min,sum
+builtin:tech.coredns.dns_response_rcode_count_total_rcode_NOERROR	Count	avg,count,max,min,sum
+builtin:tech.coredns.dns_response_rcode_count_total_rcode_NOTAUTH	Count	avg,count,max,min,sum
+builtin:tech.coredns.dns_response_rcode_count_total_rcode_NOTIMP	Count	avg,count,max,min,sum
+builtin:tech.coredns.dns_response_rcode_count_total_rcode_NOTZONE	Count	avg,count,max,min,sum
+builtin:tech.coredns.dns_response_rcode_count_total_rcode_NXDOMAIN	Count	avg,count,max,min,sum
+builtin:tech.coredns.dns_response_rcode_count_total_rcode_REFUSED	Count	avg,count,max,min,sum
+builtin:tech.coredns.dns_response_rcode_count_total_rcode_SERVFAIL	Count	avg,count,max,min,sum
+builtin:tech.coredns.dns_response_rcode_count_total_rcode_XRRSET	Count	avg,count,max,min,sum
+builtin:tech.coredns.dns_response_rcode_count_total_rcode_YXDOMAIN	Count	avg,count,max,min,sum
+builtin:tech.coredns.dns_response_size_bytes_sum	Byte	avg,count,max,min,sum
+builtin:tech.coredns.forward_max_concurrent_reject_count_total	Count	avg,count,max,min,sum
+builtin:tech.coredns.forward_request_count_total	Count	avg,count,max,min,sum
+builtin:tech.coredns.forward_request_duration_seconds_sum	Second	avg,count,max,min,sum
+builtin:tech.coredns.forward_response_rcode_count_total	Count	avg,count,max,min,sum
+builtin:tech.coredns.gc_duration_seconds_sum	Second	avg,count,max,min,sum
+builtin:tech.coredns.goroutines	Count	avg,count,max,min,sum
+builtin:tech.coredns.health_request_duration_seconds_sum	Second	avg,count,max,min,sum
+builtin:tech.coredns.memstats_alloc_bytes_total	Byte	avg,count,max,min,sum
+builtin:tech.coredns.memstats_buck_hash_sys_bytes	Byte	avg,count,max,min,sum
+builtin:tech.coredns.memstats_frees_total	Count	avg,count,max,min,sum
+builtin:tech.coredns.memstats_gc_sys_bytes	Byte	avg,count,max,min,sum
+builtin:tech.coredns.memstats_heap_alloc_bytes	Byte	avg,count,max,min,sum
+builtin:tech.coredns.memstats_heap_idle_bytes	Byte	avg,count,max,min,sum
+builtin:tech.coredns.memstats_heap_inuse_bytes	Byte	avg,count,max,min,sum
+builtin:tech.coredns.memstats_heap_objects	Count	avg,count,max,min,sum
+builtin:tech.coredns.memstats_heap_released_bytes	Byte	avg,count,max,min,sum
+builtin:tech.coredns.memstats_heap_sys_bytes	Byte	avg,count,max,min,sum
+builtin:tech.coredns.memstats_lookups_total	Count	avg,count,max,min,sum
+builtin:tech.coredns.memstats_mallocs_total	Count	avg,count,max,min,sum
+builtin:tech.coredns.memstats_mcache_inuse_bytes	Byte	avg,count,max,min,sum
+builtin:tech.coredns.memstats_mcache_sys_bytes	Byte	avg,count,max,min,sum
+builtin:tech.coredns.memstats_mspan_inuse_bytes	Byte	avg,count,max,min,sum
+builtin:tech.coredns.memstats_mspan_sys_bytes	Byte	avg,count,max,min,sum
+builtin:tech.coredns.memstats_next_gc_bytes	Byte	avg,count,max,min,sum
+builtin:tech.coredns.memstats_other_sys_bytes	Byte	avg,count,max,min,sum
+builtin:tech.coredns.memstats_stack_inuse_bytes	Byte	avg,count,max,min,sum
+builtin:tech.coredns.memstats_stack_sys_bytes	Byte	avg,count,max,min,sum
+builtin:tech.coredns.memstats_sys_bytes	Byte	avg,count,max,min,sum
+builtin:tech.coredns.panic_count_total	Count	avg,count,max,min,sum
+builtin:tech.coredns.threads	Count	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.basicStats.diskFetches	Count	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.count.membase	Count	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.count.memcached	Count	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.samples.cmd_get	Per second	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.samples.cmd_set	Per second	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.samples.curr_items	Count	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.samples.ep_cache_miss_rate	Percent	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.samples.ep_num_value_ejects	Per minute	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.samples.ep_oom_errors	Per second	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.samples.ep_tmp_oom_errors	Per second	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.samples.ops	Per second	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.samples.swap_used	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.status.healthy	Count	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.status.unhealthy	Count	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.status.warmup	Count	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.storageTotals.hdd.free	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.storageTotals.hdd.quotaTotal	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.storageTotals.hdd.total	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.storageTotals.hdd.used	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.storageTotals.hdd.usedByData	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.storageTotals.ram.percentageUsage	Percent	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.storageTotals.ram.quotaTotal	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.storageTotals.ram.quotaTotalPerNode	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.storageTotals.ram.quotaUsed	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.storageTotals.ram.quotaUsedPerNode	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.storageTotals.ram.total	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.storageTotals.ram.used	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.cluster.storageTotals.ram.usedByData	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.liveview.basicStats.diskFetches	Count	avg,count,max,min,sum
+builtin:tech.couchbase.liveview.basicStats.diskUsed	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.liveview.basicStats.memUsed	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.liveview.samples.cmd_get	Per second	avg,count,max,min,sum
+builtin:tech.couchbase.liveview.samples.cmd_set	Per second	avg,count,max,min,sum
+builtin:tech.couchbase.liveview.samples.couch_docs_data_size	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.liveview.samples.couch_total_disk_size	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.liveview.samples.disk_write_queue	Count	avg,count,max,min,sum
+builtin:tech.couchbase.liveview.samples.ep_cache_miss_rate	Per second	avg,count,max,min,sum
+builtin:tech.couchbase.liveview.samples.ep_mem_high_wat	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.liveview.samples.ep_num_value_ejects	Per minute	avg,count,max,min,sum
+builtin:tech.couchbase.liveview.samples.ops	Per second	avg,count,max,min,sum
+builtin:tech.couchbase.node.interestingstats.curr_items	Count	avg,count,max,min,sum
+builtin:tech.couchbase.node.interestingstats.ep_bg_fetched	Per second	avg,count,max,min,sum
+builtin:tech.couchbase.node.interestingstats.mem_used	Byte	avg,count,max,min,sum
+builtin:tech.couchbase.node.interestingstats.ops	Per second	avg,count,max,min,sum
+builtin:tech.couchbase.node.status.healthy	Count	avg,count,max,min,sum
+builtin:tech.couchbase.node.status.unhealthy	Count	avg,count,max,min,sum
+builtin:tech.couchbase.node.status.warmup	Count	avg,count,max,min,sum
+builtin:tech.couchbase.node.systemstats.swap_used	Byte	avg,count,max,min,sum
+builtin:tech.couchdb.COPY	Per second	avg,count,max,min,sum
+builtin:tech.couchdb.DELETE	Per second	avg,count,max,min,sum
+builtin:tech.couchdb.GET	Per second	avg,count,max,min,sum
+builtin:tech.couchdb.HEAD	Per second	avg,count,max,min,sum
+builtin:tech.couchdb.POST	Per second	avg,count,max,min,sum
+builtin:tech.couchdb.PUT	Per second	avg,count,max,min,sum
+builtin:tech.couchdb.auth_cache_hits	Count	avg,count,max,min,sum
+builtin:tech.couchdb.auth_cache_misses	Count	avg,count,max,min,sum
+builtin:tech.couchdb.bulk_requests	Per second	avg,count,max,min,sum
+builtin:tech.couchdb.database_reads	Per second	avg,count,max,min,sum
+builtin:tech.couchdb.database_writes	Per second	avg,count,max,min,sum
+builtin:tech.couchdb.http_2xx	Per second	avg,count,max,min,sum
+builtin:tech.couchdb.http_3xx	Per second	avg,count,max,min,sum
+builtin:tech.couchdb.http_4xx	Per second	avg,count,max,min,sum
+builtin:tech.couchdb.http_5xx	Per second	avg,count,max,min,sum
+builtin:tech.couchdb.open_databases	Count	avg,count,max,min,sum
+builtin:tech.couchdb.open_os_files	Count	avg,count,max,min,sum
+builtin:tech.couchdb.request_time	Millisecond	avg,count,max,min,sum
+builtin:tech.couchdb.request_time_max	Millisecond	avg,count,max,min,sum
+builtin:tech.couchdb.requests	Per second	avg,count,max,min,sum
+builtin:tech.couchdb.temporary_view_reads	Per second	avg,count,max,min,sum
+builtin:tech.couchdb.view_reads	Per second	avg,count,max,min,sum
+builtin:tech.customDevice.count	Count	value
+builtin:tech.dotnet.gc.gen0Collections	Count	value
+builtin:tech.dotnet.gc.gen1Collections	Count	value
+builtin:tech.dotnet.gc.gen2Collections	Count	value
+builtin:tech.dotnet.gc.timePercentage	Percent	avg,max,min
+builtin:tech.dotnet.jit.timePercentage	Percent	avg,max,min
+builtin:tech.dotnet.managedThreads.avgNumOfActiveThreads	Count	avg,max,min
+builtin:tech.dotnet.memory.LOHConsumption	Byte	avg,max,min
+builtin:tech.dotnet.memory.gen0Consumption	Byte	avg,max,min
+builtin:tech.dotnet.memory.gen1Consumption	Byte	avg,max,min
+builtin:tech.dotnet.memory.gen2Consumption	Byte	avg,max,min
+builtin:tech.dotnet.perfmon."#BytesInAllHeaps"	Byte	avg,count,max,min,sum
+builtin:tech.dotnet.perfmon."#Gen0Collections"	Count	avg,count,max,min,sum
+builtin:tech.dotnet.perfmon."#Gen1Collections"	Count	avg,count,max,min,sum
+builtin:tech.dotnet.perfmon."#Gen2Collections"	Count	avg,count,max,min,sum
+builtin:tech.dotnet.perfmon."#OfCurrentLogicalThreads"	Count	avg,count,max,min,sum
+builtin:tech.dotnet.perfmon."#OfCurrentPhysicalThreads"	Count	avg,count,max,min,sum
+builtin:tech.dotnet.perfmon."#TotalCommittedBytes"	Byte	avg,count,max,min,sum
+builtin:tech.dotnet.perfmon."#TotalReservedBytes"	Byte	avg,count,max,min,sum
+builtin:tech.dotnet.perfmon."%TimeInGC"	Percent	avg,count,max,min,sum
+builtin:tech.dotnet.perfmon.ContentionRate	Per second	avg,count,max,min,sum
+builtin:tech.dotnet.perfmon.CurrentQueueLength	Count	avg,count,max,min,sum
+builtin:tech.dotnet.perfmon.Gen0HeapSize	Byte	avg,count,max,min,sum
+builtin:tech.dotnet.perfmon.Gen1HeapSize	Byte	avg,count,max,min,sum
+builtin:tech.dotnet.perfmon.Gen2HeapSize	Byte	avg,count,max,min,sum
+builtin:tech.dotnet.threadpool.ioCompletionThreads	Count	avg,max,min
+builtin:tech.dotnet.threadpool.queuedWorkItems	Count	avg,max,min
+builtin:tech.dotnet.threadpool.workerThreads	Count	avg,max,min
+builtin:tech.elasticsearch.local.active_primary_shards	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.active_shards	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.delayed_unassigned_shards	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.indices.count	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.indices.docs.count	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.indices.docs.deleted	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.indices.fielddata.evictions	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.indices.fielddata.memory_size_in_bytes	Byte	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.indices.query_cache.cache_count	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.indices.query_cache.cache_size	Byte	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.indices.query_cache.evictions	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.indices.segments.count	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.indices.shards.replication	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.initializing_shards	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.breakers.fielddata.estimated_size_in_bytes	Byte	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.breakers.fielddata.limit_size_in_bytes	Byte	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.breakers.fielddata.overhead	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.breakers.fielddata.tripped	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.breakers.parent.estimated_size_in_bytes	Byte	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.breakers.parent.limit_size_in_bytes	Byte	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.breakers.parent.overhead	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.breakers.parent.tripped	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.breakers.request.estimated_size_in_bytes	Byte	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.breakers.request.limit_size_in_bytes	Byte	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.breakers.request.overhead	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.breakers.request.tripped	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.flush.total	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.flush.total_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.indexing.delete_total	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.indexing.index_failed	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.indexing.index_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.indexing.index_total	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.indexing.noop_update_total	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.indexing.throttle_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.merges.total	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.merges.total_auto_throttle_in_bytes	Byte	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.merges.total_docs	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.merges.total_size_in_bytes	Byte	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.merges.total_stopped_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.merges.total_throttled_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.merges.total_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.recovery.current_as_source	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.recovery.current_as_target	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.recovery.throttle_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.refresh.total	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.refresh.total_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.request_cache.evictions	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.request_cache.hit_count	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.request_cache.memory_size_in_bytes	Byte	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.request_cache.miss_count	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.search.fetch_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.search.fetch_total	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.search.local_total_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.search.query_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.search.query_total	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.search.scroll_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.search.scroll_total	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.store.size_in_bytes	Byte	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.store.throttle_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.suggest.time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.suggest.total	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.translog.operations	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.translog.size_in_bytes	Byte	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.warmer.total	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.indices.warmer.total_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.analyze.completed	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.analyze.queue	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.analyze.rejected	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.analyze.threads	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.bulk.completed	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.bulk.queue	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.bulk.rejected	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.bulk.threads	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.ccr.completed	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.ccr.queue	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.ccr.rejected	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.ccr.threads	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.flush.completed	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.flush.queue	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.flush.rejected	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.flush.threads	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.force_merge.completed	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.force_merge.queue	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.force_merge.rejected	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.force_merge.threads	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.generic.completed	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.generic.queue	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.generic.rejected	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.generic.threads	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.get.completed	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.get.queue	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.get.rejected	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.get.threads	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.index.completed	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.index.queue	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.index.rejected	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.index.threads	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.listener.completed	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.listener.queue	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.listener.rejected	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.listener.threads	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.percolate.completed	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.percolate.queue	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.percolate.rejected	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.percolate.threads	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.refresh.completed	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.refresh.queue	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.refresh.rejected	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.refresh.threads	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.search.completed	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.search.queue	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.search.rejected	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.search.threads	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.snapshot.completed	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.snapshot.queue	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.snapshot.rejected	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.snapshot.threads	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.write.completed	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.write.queue	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.write.rejected	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.node.thread_pool.write.threads	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.number_of_data_nodes	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.number_of_nodes	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.relocating_shards	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.status-green	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.status-red	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.status-unknown	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.status-yellow	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.local.unassigned_shards	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.remote.node.indices.indexing.index_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.remote.node.indices.indexing.index_total	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.remote.node.indices.merges.total	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.remote.node.indices.merges.total_auto_throttle_in_bytes	Byte	avg,count,max,min,sum
+builtin:tech.elasticsearch.remote.node.indices.merges.total_docs	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.remote.node.indices.merges.total_size_in_bytes	Byte	avg,count,max,min,sum
+builtin:tech.elasticsearch.remote.node.indices.merges.total_stopped_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.remote.node.indices.merges.total_throttled_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.remote.node.indices.merges.total_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.remote.node.indices.search.fetch_total	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.remote.node.indices.search.local_total_time_in_millis	Millisecond	avg,count,max,min,sum
+builtin:tech.elasticsearch.remote.node.indices.search.query_total	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.remote.node.indices.search.scroll_total	Count	avg,count,max,min,sum
+builtin:tech.elasticsearch.remote.node.os.cpu_percent	Percent	avg,count,max,min,sum
+builtin:tech.elasticsearch.remote.node.os.mem.used_percent	Percent	avg,count,max,min,sum
+builtin:tech.elasticsearch.remote.node.process.cpu.percent	Percent	avg,count,max,min,sum
+builtin:tech.elasticsearch.remote.node.process.mem.total_virtual_in_bytes	Byte	avg,count,max,min,sum
+builtin:tech.generic.count	Count	value
+builtin:tech.generic.cpu.groupSuspensionTime	Microsecond	value
+builtin:tech.generic.cpu.groupTotalTime	Microsecond	value
+builtin:tech.generic.cpu.suspensionTime	Microsecond	value
+builtin:tech.generic.cpu.totalTime	Microsecond	value
+builtin:tech.generic.cpu.usage	Percent	avg,max,min
+builtin:tech.generic.gcpu.time	Second	avg,count,max,min,sum
+builtin:tech.generic.gcpu.usage	Percent	avg,max,min
+builtin:tech.generic.handles.fileDescriptorsMax	Count	avg,max,min
+builtin:tech.generic.handles.fileDescriptorsPercentUsed	Percent	avg,max,min
+builtin:tech.generic.handles.fileDescriptorsPercentUsed.new	-	avg,max,min
+builtin:tech.generic.handles.fileDescriptorsUsed	Count	avg,max,min
+builtin:tech.generic.io.bytesRead	Byte/second	avg,max,min
+builtin:tech.generic.io.bytesTotal	Byte/second	value
+builtin:tech.generic.io.bytesWritten	Byte/second	avg,max,min
+builtin:tech.generic.io.reqBytesRead	Byte/second	avg,max,min
+builtin:tech.generic.io.reqBytesWrite	Byte/second	avg,max,min
+builtin:tech.generic.mem.exhaustedMem	Count	value
+builtin:tech.generic.mem.pageFaults	Per second	avg,max,min
+builtin:tech.generic.mem.usage	Percent	avg,max,min
+builtin:tech.generic.mem.usage.new	Percent	avg,max,min
+builtin:tech.generic.mem.workingSetSize	Byte	avg,max,min
+builtin:tech.generic.network.bytesRx	Byte/second	avg,max,min
+builtin:tech.generic.network.bytesTx	Byte/second	avg,max,min
+builtin:tech.generic.network.latency	Millisecond	avg,max,min
+builtin:tech.generic.network.load	Per second	avg,max,min
+builtin:tech.generic.network.packets.baseReRx	Per second	avg,max,min
+builtin:tech.generic.network.packets.baseReRxAggr	Per second	avg,max,min
+builtin:tech.generic.network.packets.baseReTx	Per second	avg,max,min
+builtin:tech.generic.network.packets.baseReTxAggr	Per second	avg,max,min
+builtin:tech.generic.network.packets.reRx	Per second	avg,max,min
+builtin:tech.generic.network.packets.reRxAggr	Per second	avg,max,min
+builtin:tech.generic.network.packets.reTx	Per second	avg,max,min
+builtin:tech.generic.network.packets.reTxAggr	Per second	avg,max,min
+builtin:tech.generic.network.packets.retransmission	Percent	avg,max,min
+builtin:tech.generic.network.packets.retransmissionIn	Percent	avg,max,min
+builtin:tech.generic.network.packets.retransmissionOut	Percent	avg,max,min
+builtin:tech.generic.network.packets.rx	Per second	avg,max,min
+builtin:tech.generic.network.packets.tx	Per second	avg,max,min
+builtin:tech.generic.network.responsiveness	Microsecond	avg,count,max,median,min,percentile,sum
+builtin:tech.generic.network.roundTrip	Millisecond	avg,max,min
+builtin:tech.generic.network.sessions.connectivity	Percent	avg,max,min
+builtin:tech.generic.network.sessions.new	Per second	avg,max,min
+builtin:tech.generic.network.sessions.newAggr	Per second	avg,max,min
+builtin:tech.generic.network.sessions.newLocal	Per second	avg,max,min
+builtin:tech.generic.network.sessions.reset	Per second	avg,max,min
+builtin:tech.generic.network.sessions.resetAggr	Per second	avg,max,min
+builtin:tech.generic.network.sessions.resetLocal	Per second	avg,max,min
+builtin:tech.generic.network.sessions.timeout	Per second	avg,max,min
+builtin:tech.generic.network.sessions.timeoutAggr	Per second	avg,max,min
+builtin:tech.generic.network.sessions.timeoutLocal	Per second	avg,max,min
+builtin:tech.generic.network.throughput	Byte/second	avg,max,min
+builtin:tech.generic.network.traffic.traffic	bit/s	value
+builtin:tech.generic.network.traffic.trafficIn	bit/s	avg,max,min
+builtin:tech.generic.network.traffic.trafficOut	bit/s	avg,max,min
+builtin:tech.generic.processCount	Count	avg,max,min
+builtin:tech.generic.threadsExhausted	Count	value
+builtin:tech.generic.ziip	Second	avg,count,max,min,sum
+builtin:tech.generic.ziipEligible	Second	avg,count,max,min,sum
+builtin:tech.go.http.badGateways	Count	value
+builtin:tech.go.http.latency	Millisecond	avg,max,min
+builtin:tech.go.http.responses5xx	Count	value
+builtin:tech.go.http.totalRequests	Count	value
+builtin:tech.go.memory.gcCount	Count	value
+builtin:tech.go.memory.heap.idle	Byte	avg,max,min
+builtin:tech.go.memory.heap.live	Byte	avg,max,min
+builtin:tech.go.memory.heap.objCount	Count	avg,max,min
+builtin:tech.go.memory.pool.committed	Byte	avg,max,min
+builtin:tech.go.memory.pool.used	Byte	avg,max,min
+builtin:tech.go.native.cgoCalls	Count	value
+builtin:tech.go.native.sysCalls	Count	value
+builtin:tech.go.scheduling.g.avgNumOfActiveRoutines	Count	avg,max,min
+builtin:tech.go.scheduling.g.avgNumOfInactiveRoutines	Count	avg,max,min
+builtin:tech.go.scheduling.g.runningCount	Count	avg,max,min
+builtin:tech.go.scheduling.g.systemCount	Count	avg,max,min
+builtin:tech.go.scheduling.globalQSize	Count	avg,max,min
+builtin:tech.go.scheduling.m.count	Count	avg,max,min
+builtin:tech.go.scheduling.m.idlingCount	Count	avg,max,min
+builtin:tech.go.scheduling.m.spinningCount	Count	avg,max,min
+builtin:tech.go.scheduling.p.idleCount	Count	avg,max,min
+builtin:tech.haproxy.be_bin	Byte/minute	avg,count,max,min,sum
+builtin:tech.haproxy.be_bout	Byte/minute	avg,count,max,min,sum
+builtin:tech.haproxy.be_econ	Per minute	avg,count,max,min,sum
+builtin:tech.haproxy.be_eresp	Per minute	avg,count,max,min,sum
+builtin:tech.haproxy.be_qcur	Per minute	avg,count,max,min,sum
+builtin:tech.haproxy.be_rtime	Millisecond	avg,count,max,min,sum
+builtin:tech.haproxy.be_scur	Per minute	avg,count,max,min,sum
+builtin:tech.haproxy.be_susage	Percent	avg,count,max,min,sum
+builtin:tech.haproxy.bin	Byte/minute	avg,count,max,min,sum
+builtin:tech.haproxy.bout	Byte/minute	avg,count,max,min,sum
+builtin:tech.haproxy.fe_bin	Byte/minute	avg,count,max,min,sum
+builtin:tech.haproxy.fe_bout	Byte/minute	avg,count,max,min,sum
+builtin:tech.haproxy.fe_ereq	Per minute	avg,count,max,min,sum
+builtin:tech.haproxy.fe_req_rate	Per second	avg,count,max,min,sum
+builtin:tech.haproxy.fe_scur	Per minute	avg,count,max,min,sum
+builtin:tech.haproxy.fe_susage	Percent	avg,count,max,min,sum
+builtin:tech.haproxy.hrsp_4xx	Per minute	avg,count,max,min,sum
+builtin:tech.haproxy.hrsp_5xx	Per minute	avg,count,max,min,sum
+builtin:tech.haproxy.idle	Percent	avg,count,max,min,sum
+builtin:tech.haproxy.scur	Per minute	avg,count,max,min,sum
+builtin:tech.hornetq.Queue.ConsumerCount	Count	avg,count,max,min,sum
+builtin:tech.hornetq.Queue.DeliveringCount	Count	avg,count,max,min,sum
+builtin:tech.hornetq.Queue.MessageCount	Count	avg,count,max,min,sum
+builtin:tech.hornetq.Queue.MessagesAdded	Count	avg,count,max,min,sum
+builtin:tech.hornetq.Queue.ScheduledCount	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.ActiveCount	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.ActiveCountXA	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.AvailableCount	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.AvailableCountXA	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.CreatedCount	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.CreatedCountXA	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.DestroyedCount	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.DestroyedCountXA	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.IdleCount	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.IdleCountXA	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.InUseCount	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.InUseCountXA	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.TimedOut	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.TimedOutXA	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.TotalBlockingTime	Millisecond	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.TotalBlockingTimeXA	Millisecond	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.TotalCreationTime	Millisecond	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.TotalCreationTimeXA	Millisecond	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.TotalGetTime	Millisecond	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.TotalGetTimeXA	Millisecond	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.TotalPoolTime	Millisecond	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.TotalPoolTimeXA	Millisecond	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.TotalUsageTime	Millisecond	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.TotalUsageTimeXA	Millisecond	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.WaitCount	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.WaitCountXA	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.maxPoolSize	Count	avg,count,max,min,sum
+builtin:tech.jboss.connectionPool.maxPoolSizeXA	Count	avg,count,max,min,sum
+builtin:tech.jetty.busyThreads	Count	avg,count,max,min,sum
+builtin:tech.jetty.connections	Per second	avg,count,max,min,sum
+builtin:tech.jetty.connectionsOpen	Count	avg,count,max,min,sum
+builtin:tech.jetty.idleThreads	Count	avg,count,max,min,sum
+builtin:tech.jetty.queueSize	Count	avg,count,max,min,sum
+builtin:tech.jetty.requestCount	Per second	avg,count,max,min,sum
+builtin:tech.jetty.responsesBytesTotal	Byte/second	avg,count,max,min,sum
+builtin:tech.jvm.classes.loaded	Count	avg,max,min
+builtin:tech.jvm.classes.total	Count	avg,max,min
+builtin:tech.jvm.classes.unloaded	Count	avg,max,min
+builtin:tech.jvm.memory.gc.activationCount	Count	value
+builtin:tech.jvm.memory.gc.collectionTime	Millisecond	value
+builtin:tech.jvm.memory.gc.suspensionTime	Percent	avg,max,min
+builtin:tech.jvm.memory.memAllocationBytes	Byte	value
+builtin:tech.jvm.memory.memAllocationCount	Count	value
+builtin:tech.jvm.memory.memSurvivorsBytes	Byte	value
+builtin:tech.jvm.memory.memSurvivorsCount	Count	value
+builtin:tech.jvm.memory.pool.collectionCount	Count	value
+builtin:tech.jvm.memory.pool.collectionTime	Millisecond	value
+builtin:tech.jvm.memory.pool.committed	Byte	avg,max,min
+builtin:tech.jvm.memory.pool.max	Byte	avg,max,min
+builtin:tech.jvm.memory.pool.used	Byte	avg,max,min
+builtin:tech.jvm.memory.runtime.free	Byte	avg,max,min
+builtin:tech.jvm.memory.runtime.max	Byte	avg,max,min
+builtin:tech.jvm.memory.runtime.total	Byte	avg,max,min
+builtin:tech.jvm.servo.DiscoveryClient-HTTPClient_RequestConnectionTimer_count	Count	avg,count,max,min,sum
+builtin:tech.jvm.servo.DiscoveryClient-HTTPClient_RequestConnectionTimer_max	Millisecond	avg,count,max,min,sum
+builtin:tech.jvm.servo.DiscoveryClient-HTTPClient_RequestConnectionTimer_min	Millisecond	avg,count,max,min,sum
+builtin:tech.jvm.servo.DiscoveryClient-HTTPClient_RequestConnectionTimer_totalTime	Millisecond	avg,count,max,min,sum
+builtin:tech.jvm.servo.DiscoveryClient_Failed	Count	avg,count,max,min,sum
+builtin:tech.jvm.servo.DiscoveryClient_Reregister	Count	avg,count,max,min,sum
+builtin:tech.jvm.servo.DiscoveryClient_Retry	Count	avg,count,max,min,sum
+builtin:tech.jvm.servo.ZoneStats_CircuitBreakerTrippedCount	Count	avg,count,max,min,sum
+builtin:tech.jvm.servo.ZoneStats_InstanceCount	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.aliveWorkers	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.aliveWorkers.gauge	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.apps	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.apps.gauge	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.driver.Count	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.driver.Count.timer	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.driver.Mean	Millisecond	avg,count,max,min,sum
+builtin:tech.jvm.spark.driver.Mean.timer	Millisecond	avg,count,max,min,sum
+builtin:tech.jvm.spark.driver.OneMinuteRate	Per second	avg,count,max,min,sum
+builtin:tech.jvm.spark.driver.OneMinuteRate.timer	Per second	avg,count,max,min,sum
+builtin:tech.jvm.spark.driver.activeJobs	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.driver.activeJobs.gauge	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.driver.allJobs	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.driver.allJobs.gauge	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.driver.failedStages	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.driver.failedStages.gauge	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.driver.runningStages	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.driver.runningStages.gauge	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.driver.waitingStages	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.driver.waitingStages.gauge	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.waitingApps	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.waitingApps.gauge	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.worker.coresFree	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.worker.coresFree.gauge	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.worker.coresUsed	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.worker.coresUsed.gauge	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.worker.executors	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.worker.executors.gauge	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.worker.memFree_MB	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.worker.memFree_MB.gauge	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.worker.memUsed_MB	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.worker.memUsed_MB.gauge	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.workers	Count	avg,count,max,min,sum
+builtin:tech.jvm.spark.workers.gauge	Count	avg,count,max,min,sum
+builtin:tech.jvm.threads.avgActiveThreadCount	Count	avg,max,min
+builtin:tech.jvm.threads.avgInactiveThreadCount	Count	avg,max,min
+builtin:tech.jvm.threads.count	Count	avg,max,min
+builtin:tech.jvm.threads.totalCpuTime	Millisecond	value
+builtin:tech.kafka.kafka.connect.connect-metrics.incoming-byte-rate	Byte/second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.connect.connect-metrics.outgoing-byte-rate	Byte/second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.connect.connect-metrics.request-rate	Per second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.connect.connect-metrics.request-size-avg	Byte	avg,count,max,min,sum
+builtin:tech.kafka.kafka.consumer.consumer-metrics.incoming-byte-rate	Byte/second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.consumer.consumer-metrics.outgoing-byte-rate	Byte/second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.consumer.consumer-metrics.request-rate	Per second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.consumer.consumer-metrics.request-size-avg	Byte	avg,count,max,min,sum
+builtin:tech.kafka.kafka.controller.ControllerStats.LeaderElectionRateAndTimeMs.OneMinuteRate	Millisecond	avg,count,max,min,sum
+builtin:tech.kafka.kafka.controller.ControllerStats.UncleanLeaderElectionsPerSec.OneMinuteRate	Per second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.log.LogFlushStats.LogFlushRateAndTimeMs.Mean	Millisecond	avg,count,max,min,sum
+builtin:tech.kafka.kafka.log.LogFlushStats.LogFlushRateAndTimeMs.Percentile95th	Millisecond	avg,count,max,min,sum
+builtin:tech.kafka.kafka.network.RequestChannel.RequestQueueSize.Value	Count	avg,count,max,min,sum
+builtin:tech.kafka.kafka.network.RequestMetrics.RequestsPerSec.FetchConsumer.OneMinuteRate.request	Per second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.network.RequestMetrics.RequestsPerSec.FetchFollower.OneMinuteRate.request	Per second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.network.RequestMetrics.RequestsPerSec.Produce.OneMinuteRate.request	Per second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.network.RequestMetrics.TotalTimeMs.FetchConsumer.Count.request	Millisecond	avg,count,max,min,sum
+builtin:tech.kafka.kafka.network.RequestMetrics.TotalTimeMs.FetchFollower.Count.request	Millisecond	avg,count,max,min,sum
+builtin:tech.kafka.kafka.network.RequestMetrics.TotalTimeMs.Produce.Count.request	Millisecond	avg,count,max,min,sum
+builtin:tech.kafka.kafka.producer.producer-metrics.incoming-byte-rate	Byte/second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.producer.producer-metrics.outgoing-byte-rate	Byte/second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.producer.producer-metrics.request-rate	Per second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.producer.producer-metrics.request-size-avg	Byte	avg,count,max,min,sum
+builtin:tech.kafka.kafka.server.BrokerTopicMetrics.BytesInPerSec.OneMinuteRate	Byte/second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.server.BrokerTopicMetrics.BytesOutPerSec.OneMinuteRate	Byte/second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.server.BrokerTopicMetrics.FailedFetchRequestsPerSec.OneMinuteRate	Per second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.server.BrokerTopicMetrics.FailedProduceRequestsPerSec.OneMinuteRate	Per second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.server.BrokerTopicMetrics.MessagesInPerSec.OneMinuteRate	Per second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.server.BrokerTopicMetrics.TotalFetchRequestsPerSec.OneMinuteRate	Per second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.server.BrokerTopicMetrics.TotalProduceRequestsPerSec.OneMinuteRate	Per second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.server.ReplicaFetcherManager.MaxLag.Replica.Value	Count	avg,count,max,min,sum
+builtin:tech.kafka.kafka.server.ReplicaManager.LeaderCount.Value	Count	avg,count,max,min,sum
+builtin:tech.kafka.kafka.server.ReplicaManager.PartitionCount.Value	Count	avg,count,max,min,sum
+builtin:tech.kafka.kafka.server.ReplicaManager.UnderReplicatedPartitions.Value	Count	avg,count,max,min,sum
+builtin:tech.kafka.kafka.server.SessionExpireListener.ZooKeeperDisconnectsPerSec.OneMinuteRate	Per second	avg,count,max,min,sum
+builtin:tech.kafka.kafka.server.SessionExpireListener.ZooKeeperExpiresPerSec.OneMinuteRate	Per second	avg,count,max,min,sum
+builtin:tech.kafka.pg.kafka.controller.ControllerStats.LeaderElectionRateAndTimeMs.OneMinuteRate	Millisecond	avg,count,max,min,sum
+builtin:tech.kafka.pg.kafka.controller.ControllerStats.UncleanLeaderElectionsPerSec.OneMinuteRate	Per second	avg,count,max,min,sum
+builtin:tech.kafka.pg.kafka.controller.KafkaController.ActiveControllerCount.Value	Count	avg,count,max,min,sum
+builtin:tech.kafka.pg.kafka.controller.KafkaController.OfflinePartitionsCount.Value	Count	avg,count,max,min,sum
+builtin:tech.kafka.pg.kafka.server.ReplicaManager.PartitionCount.Value	Count	avg,count,max,min,sum
+builtin:tech.kafka.pg.kafka.server.ReplicaManager.UnderReplicatedPartitions.Value	Count	avg,count,max,min,sum
+builtin:tech.liberty.ActiveThreads	Count	avg,count,max,min,sum
+builtin:tech.liberty.PoolSize	Count	avg,count,max,min,sum
+builtin:tech.liberty.RequestCount	Count	avg,count,max,min,sum
+builtin:tech.liberty.connectionPool.ConnectionHandleCount	Count	avg,count,max,min,sum
+builtin:tech.liberty.connectionPool.FreeConnectionCount	Count	avg,count,max,min,sum
+builtin:tech.liberty.connectionPool.InUseTime	Millisecond	avg,count,max,min,sum
+builtin:tech.liberty.connectionPool.ManagedConnectionCount	Count	avg,count,max,min,sum
+builtin:tech.liberty.connectionPool.WaitTime	Millisecond	avg,count,max,min,sum
+builtin:tech.memcached.bytes2	Byte	avg,count,max,min,sum
+builtin:tech.memcached.bytes_read2	Byte/second	avg,count,max,min,sum
+builtin:tech.memcached.bytes_written2	Byte/second	avg,count,max,min,sum
+builtin:tech.memcached.cache_usage2	Percent	avg,count,max,min,sum
+builtin:tech.memcached.cmd_get2	Per second	avg,count,max,min,sum
+builtin:tech.memcached.cmd_set2	Per second	avg,count,max,min,sum
+builtin:tech.memcached.curr_connections2	Count	avg,count,max,min,sum
+builtin:tech.memcached.evictions2	Per second	avg,count,max,min,sum
+builtin:tech.memcached.get_hits2	Per second	avg,count,max,min,sum
+builtin:tech.memcached.get_misses2	Per second	avg,count,max,min,sum
+builtin:tech.memcached.limit_maxbytes2	Byte	avg,count,max,min,sum
+builtin:tech.mongodb.active_clients	Count	avg,count,max,min,sum
+builtin:tech.mongodb.available_connections	Count	avg,count,max,min,sum
+builtin:tech.mongodb.command_operations2	Per second	avg,count,max,min,sum
+builtin:tech.mongodb.current_connections	Count	avg,count,max,min,sum
+builtin:tech.mongodb.current_queue	Count	avg,count,max,min,sum
+builtin:tech.mongodb.db_data_size	Byte	avg,count,max,min,sum
+builtin:tech.mongodb.db_index_size	Byte	avg,count,max,min,sum
+builtin:tech.mongodb.db_storage_size	Byte	avg,count,max,min,sum
+builtin:tech.mongodb.delete_operations2	Per second	avg,count,max,min,sum
+builtin:tech.mongodb.getmore_operations2	Per second	avg,count,max,min,sum
+builtin:tech.mongodb.indexes	Count	avg,count,max,min,sum
+builtin:tech.mongodb.insert_operations2	Per second	avg,count,max,min,sum
+builtin:tech.mongodb.message_asserts2	Per second	avg,count,max,min,sum
+builtin:tech.mongodb.objects	Count	avg,count,max,min,sum
+builtin:tech.mongodb.query_operations2	Per second	avg,count,max,min,sum
+builtin:tech.mongodb.regular_asserts2	Per second	avg,count,max,min,sum
+builtin:tech.mongodb.resident_memory	MB	avg,count,max,min,sum
+builtin:tech.mongodb.rollover_asserts2	Per second	avg,count,max,min,sum
+builtin:tech.mongodb.update_operations2	Per second	avg,count,max,min,sum
+builtin:tech.mongodb.user_asserts2	Per second	avg,count,max,min,sum
+builtin:tech.mongodb.virtual_memory	MB	avg,count,max,min,sum
+builtin:tech.mongodb.warning_asserts2	Per second	avg,count,max,min,sum
+builtin:tech.mssql.batch_requests	Per second	avg,count,max,min,sum
+builtin:tech.mssql.buffer_cache_hit_ratio	Count	avg,count,max,min,sum
+builtin:tech.mssql.checkpoint_pages_sec	Per second	avg,count,max,min,sum
+builtin:tech.mssql.connection_memory	kB	avg,count,max,min,sum
+builtin:tech.mssql.latch_waits_sec	Per second	avg,count,max,min,sum
+builtin:tech.mssql.lock_waits_sec	Per second	avg,count,max,min,sum
+builtin:tech.mssql.memory_grants_outstanding	Count	avg,count,max,min,sum
+builtin:tech.mssql.memory_grants_pending	Count	avg,count,max,min,sum
+builtin:tech.mssql.no_of_deadlocks_sec	Per second	avg,count,max,min,sum
+builtin:tech.mssql.page_life_expectancy	Second	avg,count,max,min,sum
+builtin:tech.mssql.page_splits_sec	Per second	avg,count,max,min,sum
+builtin:tech.mssql.processes_blocked	Count	avg,count,max,min,sum
+builtin:tech.mssql.sql_compilations_sec	Per second	avg,count,max,min,sum
+builtin:tech.mssql.sql_recompilations_sec	Per second	avg,count,max,min,sum
+builtin:tech.mssql.targer_server_memory	kB	avg,count,max,min,sum
+builtin:tech.mssql.total_server_memory	kB	avg,count,max,min,sum
+builtin:tech.mssql.transactions	Count	avg,count,max,min,sum
+builtin:tech.mssql.user_connections	Count	avg,count,max,min,sum
+builtin:tech.mysql.com_delete	Per second	avg,count,max,min,sum
+builtin:tech.mysql.com_delete_multi	Per second	avg,count,max,min,sum
+builtin:tech.mysql.com_insert	Per second	avg,count,max,min,sum
+builtin:tech.mysql.com_insert_select	Per second	avg,count,max,min,sum
+builtin:tech.mysql.com_replace_select	Per second	avg,count,max,min,sum
+builtin:tech.mysql.com_select	Per second	avg,count,max,min,sum
+builtin:tech.mysql.com_update	Per second	avg,count,max,min,sum
+builtin:tech.mysql.com_update_multi	Per second	avg,count,max,min,sum
+builtin:tech.mysql.connection_errors_max_connections	Per minute	avg,count,max,min,sum
+builtin:tech.mysql.created_tmp_disk_tables	Per minute	avg,count,max,min,sum
+builtin:tech.mysql.created_tmp_tables	Per minute	avg,count,max,min,sum
+builtin:tech.mysql.innodb_buffer_pool_pages_data	Count	avg,count,max,min,sum
+builtin:tech.mysql.innodb_buffer_pool_pages_dirty	Count	avg,count,max,min,sum
+builtin:tech.mysql.innodb_buffer_pool_pages_free	Count	avg,count,max,min,sum
+builtin:tech.mysql.innodb_buffer_pool_pages_total	Count	avg,count,max,min,sum
+builtin:tech.mysql.innodb_buffer_pool_size	Byte	avg,count,max,min,sum
+builtin:tech.mysql.innodb_data_reads	Per second	avg,count,max,min,sum
+builtin:tech.mysql.innodb_data_writes	Per second	avg,count,max,min,sum
+builtin:tech.mysql.qcache_free_memory	Byte	avg,count,max,min,sum
+builtin:tech.mysql.qcache_hits	Per second	avg,count,max,min,sum
+builtin:tech.mysql.qcache_not_cached	Per second	avg,count,max,min,sum
+builtin:tech.mysql.qcache_queries_in_cache	Per second	avg,count,max,min,sum
+builtin:tech.mysql.queries	Per minute	avg,count,max,min,sum
+builtin:tech.mysql.questions	Per minute	avg,count,max,min,sum
+builtin:tech.mysql.slow_queries	Per minute	avg,count,max,min,sum
+builtin:tech.mysql.slow_queries_rate	Percent	avg,count,max,min,sum
+builtin:tech.mysql.table_locks_immediate	Per minute	avg,count,max,min,sum
+builtin:tech.mysql.table_locks_waited	Per minute	avg,count,max,min,sum
+builtin:tech.mysql.threads_connected	Per minute	avg,count,max,min,sum
+builtin:tech.mysql.threads_created	Per minute	avg,count,max,min,sum
+builtin:tech.mysql.threads_running	Per minute	avg,count,max,min,sum
+builtin:tech.nettracer.bytes_rx	Byte	avg,count,max,min,sum
+builtin:tech.nettracer.bytes_tx	Byte	avg,count,max,min,sum
+builtin:tech.nettracer.pkts_retr	Count	value
+builtin:tech.nettracer.pkts_rx	Count	value
+builtin:tech.nettracer.pkts_tx	Count	value
+builtin:tech.nettracer.retr_percentage	Percent	avg,max,min
+builtin:tech.nettracer.rtt	Millisecond	avg,count,max,min,sum
+builtin:tech.nettracer.traffic	bit/s	value
+builtin:tech.nettracer.traffic_rx	bit/s	value
+builtin:tech.nettracer.traffic_tx	bit/s	value
+builtin:tech.nginx.cache.freeSpace	MB	avg,max,min
+builtin:tech.nginx.cache.hitRatio	Percent	avg,max,min
+builtin:tech.nginx.cache.hits	Per second	avg,max,min
+builtin:tech.nginx.cache.misses	Per second	avg,max,min
+builtin:tech.nginx.cache.usedSpace	MB	avg,max,min
+builtin:tech.nginx.serverZones.active	Count	avg,max,min
+builtin:tech.nginx.serverZones.inactive	Count	avg,max,min
+builtin:tech.nginx.serverZones.requests	Per second	avg,max,min
+builtin:tech.nginx.serverZones.trafficIn	Byte/second	avg,max,min
+builtin:tech.nginx.serverZones.trafficOut	Byte/second	avg,max,min
+builtin:tech.nginx.upstream.healthy	Count	avg,max,min
+builtin:tech.nginx.upstream.requests	Per second	avg,max,min
+builtin:tech.nginx.upstream.trafficIn	Byte/second	avg,max,min
+builtin:tech.nginx.upstream.trafficOut	Byte/second	avg,max,min
+builtin:tech.nginx.upstream.unhealthy	Count	avg,max,min
+builtin:tech.nodejs.avgNumberOfActiveThreads	Count	avg,max,min
+builtin:tech.nodejs.uvLoop.activeHandles	Count	avg,max,min
+builtin:tech.nodejs.uvLoop.count	Count	avg,max,min
+builtin:tech.nodejs.uvLoop.loopLatency	Nanosecond	avg,max,min
+builtin:tech.nodejs.uvLoop.processedLatency	Nanosecond	avg,max,min
+builtin:tech.nodejs.uvLoop.totalTime	Nanosecond	avg,max,min
+builtin:tech.nodejs.uvLoop.utilization	Percent	avg,max,min
+builtin:tech.nodejs.v8heap.gcHeapUsed	Byte	avg,max,min
+builtin:tech.nodejs.v8heap.rss	Byte	avg,max,min
+builtin:tech.nodejs.v8heap.total	Byte	avg,max,min
+builtin:tech.nodejs.v8heap.used	Byte	avg,max,min
+builtin:tech.ntp.ntp_offset	Second	avg,count,max,min,sum
+builtin:tech.oracleDb.cd.cpu.background	Percent	avg,max,min
+builtin:tech.oracleDb.cd.cpu.foreground	Percent	avg,max,min
+builtin:tech.oracleDb.cd.cpu.idle	Percent	avg,max,min
+builtin:tech.oracleDb.cd.cpu.other	Percent	avg,max,min
+builtin:tech.oracleDb.cd.io.bytesRead	Byte	value
+builtin:tech.oracleDb.cd.io.bytesWritten	Byte	value
+builtin:tech.oracleDb.cd.io.wait	Microsecond	value
+builtin:tech.oracleDb.cd.memory.bufferCacheHit	Percent	avg,max,min
+builtin:tech.oracleDb.cd.memory.pga.size.allocated	Byte	avg,max,min
+builtin:tech.oracleDb.cd.memory.pga.size.pgaAggregateLimit	Byte	avg,max,min
+builtin:tech.oracleDb.cd.memory.pga.size.pgaAggregateTarget	Byte	avg,max,min
+builtin:tech.oracleDb.cd.memory.pga.usedForWorkAreas	Percent	avg,max,min
+builtin:tech.oracleDb.cd.memory.sga.cacheBuffer.sharedPoolFree	Percent	avg,max,min
+builtin:tech.oracleDb.cd.memory.sga.redoBuffer.redoLogSpaceWaitTime	Microsecond	value
+builtin:tech.oracleDb.cd.memory.sga.redoBuffer.redoSizeIncrease	Count	value
+builtin:tech.oracleDb.cd.memory.sga.redoBuffer.redoWriteTime	Microsecond	value
+builtin:tech.oracleDb.cd.memory.sortsInMemory	Percent	avg,max,min
+builtin:tech.oracleDb.cd.queries.connMgmt	Microsecond	value
+builtin:tech.oracleDb.cd.queries.other	Microsecond	value
+builtin:tech.oracleDb.cd.queries.plSqlExec	Microsecond	value
+builtin:tech.oracleDb.cd.queries.sqlExec	Microsecond	value
+builtin:tech.oracleDb.cd.queries.sqlParse	Microsecond	value
+builtin:tech.oracleDb.cd.sessions.active	Count	avg,max,min
+builtin:tech.oracleDb.cd.sessions.all	Count	avg,max,min
+builtin:tech.oracleDb.cd.sessions.userCalls	Count	value
+builtin:tech.oracleDb.cd.slow.bufferGets	Count	value
+builtin:tech.oracleDb.cd.slow.directWrites	Count	value
+builtin:tech.oracleDb.cd.slow.diskReads	Count	value
+builtin:tech.oracleDb.cd.slow.executions	Count	value
+builtin:tech.oracleDb.cd.slow.parseCalls	Count	value
+builtin:tech.oracleDb.cd.slow.rowsProcessed	Count	value
+builtin:tech.oracleDb.cd.slow.time.application	Microsecond	value
+builtin:tech.oracleDb.cd.slow.time.cluster	Microsecond	value
+builtin:tech.oracleDb.cd.slow.time.concurrency	Microsecond	value
+builtin:tech.oracleDb.cd.slow.time.cpu	Microsecond	value
+builtin:tech.oracleDb.cd.slow.time.elapsed	Microsecond	value
+builtin:tech.oracleDb.cd.slow.time.userIo	Microsecond	value
+builtin:tech.oracleDb.cd.tablespaces.totalSpace	Byte	avg,max,min
+builtin:tech.oracleDb.cd.tablespaces.usedSpace	Byte	avg,max,min
+builtin:tech.oracleDb.cd.wait.count	Count	value
+builtin:tech.oracleDb.cd.wait.time	Microsecond	value
+builtin:tech.oracleDb.pgi.bufferCacheHit	Percent	avg,max,min
+builtin:tech.oracleDb.pgi.cpu.background	Percent	avg,max,min
+builtin:tech.oracleDb.pgi.cpu.foreground	Percent	avg,max,min
+builtin:tech.oracleDb.pgi.cpu.idle	Percent	avg,max,min
+builtin:tech.oracleDb.pgi.cpu.other	Percent	avg,max,min
+builtin:tech.oracleDb.pgi.io.bytesRead	Byte	value
+builtin:tech.oracleDb.pgi.io.bytesWritten	Byte	value
+builtin:tech.oracleDb.pgi.io.wait	Microsecond	value
+builtin:tech.oracleDb.pgi.memory.pga.size.allocated	Byte	avg,max,min
+builtin:tech.oracleDb.pgi.memory.pga.size.pgaAggregateLimit	Byte	avg,max,min
+builtin:tech.oracleDb.pgi.memory.pga.size.pgaAggregateTarget	Byte	avg,max,min
+builtin:tech.oracleDb.pgi.memory.pga.usedForWorkAreas	Percent	avg,max,min
+builtin:tech.oracleDb.pgi.memory.sga.cacheBuffer.sharedPoolFree	Percent	avg,max,min
+builtin:tech.oracleDb.pgi.memory.sga.redoBuffer.redoLogSpaceWaitTime	Microsecond	value
+builtin:tech.oracleDb.pgi.memory.sga.redoBuffer.redoSizeIncrease	Count	value
+builtin:tech.oracleDb.pgi.memory.sga.redoBuffer.redoWriteTime	Microsecond	value
+builtin:tech.oracleDb.pgi.queries.connMgmt	Microsecond	value
+builtin:tech.oracleDb.pgi.queries.other	Microsecond	value
+builtin:tech.oracleDb.pgi.queries.plSqlExec	Microsecond	value
+builtin:tech.oracleDb.pgi.queries.sqlExec	Microsecond	value
+builtin:tech.oracleDb.pgi.queries.sqlParse	Microsecond	value
+builtin:tech.oracleDb.pgi.sessions.active	Count	avg,max,min
+builtin:tech.oracleDb.pgi.sessions.all	Count	avg,max,min
+builtin:tech.oracleDb.pgi.sessions.userCalls	Count	value
+builtin:tech.oracleDb.pgi.slow.bufferGets	Count	value
+builtin:tech.oracleDb.pgi.slow.directWrites	Count	value
+builtin:tech.oracleDb.pgi.slow.diskReads	Count	value
+builtin:tech.oracleDb.pgi.slow.executions	Count	value
+builtin:tech.oracleDb.pgi.slow.parseCalls	Count	value
+builtin:tech.oracleDb.pgi.slow.rowsProcessed	Count	value
+builtin:tech.oracleDb.pgi.slow.time.application	Microsecond	value
+builtin:tech.oracleDb.pgi.slow.time.cluster	Microsecond	value
+builtin:tech.oracleDb.pgi.slow.time.concurrency	Microsecond	value
+builtin:tech.oracleDb.pgi.slow.time.cpu	Microsecond	value
+builtin:tech.oracleDb.pgi.slow.time.elapsed	Microsecond	value
+builtin:tech.oracleDb.pgi.slow.time.userIo	Microsecond	value
+builtin:tech.oracleDb.pgi.sortsInMemory	Percent	avg,max,min
+builtin:tech.oracleDb.pgi.tablespaces.totalSpace	Byte	avg,max,min
+builtin:tech.oracleDb.pgi.tablespaces.usedSpace	Byte	avg,max,min
+builtin:tech.oracleDb.pgi.wait.count	Count	value
+builtin:tech.oracleDb.pgi.wait.time	Microsecond	value
+builtin:tech.php.fpm.accepted_conn	Count	avg,count,max,min,sum
+builtin:tech.php.fpm.active_processes	Count	avg,count,max,min,sum
+builtin:tech.php.fpm.listen_queue	Count	avg,count,max,min,sum
+builtin:tech.php.fpm.listen_queue_len	Count	avg,count,max,min,sum
+builtin:tech.php.fpm.slow_requests	Count	avg,count,max,min,sum
+builtin:tech.php.fpm.total_processes	Count	avg,count,max,min,sum
+builtin:tech.php.phpGc.collectedCount	Count	avg,count,max,min,sum
+builtin:tech.php.phpGc.durationMs	Millisecond	avg,count,max,min,sum
+builtin:tech.php.phpGc.effectiveness	Percent	avg,count,max,min,sum
+builtin:tech.php.phpOpcache.jit.bufferFree	Byte	avg,max,min
+builtin:tech.php.phpOpcache.jit.bufferSize	Byte	avg,max,min
+builtin:tech.php.phpOpcache.memory.free	Byte	avg,max,min
+builtin:tech.php.phpOpcache.memory.used	Byte	avg,max,min
+builtin:tech.php.phpOpcache.memory.wasted	Byte	avg,max,min
+builtin:tech.php.phpOpcache.restarts.hash	Count	avg,max,min
+builtin:tech.php.phpOpcache.restarts.manual	Count	avg,max,min
+builtin:tech.php.phpOpcache.restarts.outOfMemory	Count	avg,max,min
+builtin:tech.php.phpOpcache.statistics.blocklistMisses	Count	avg,max,min
+builtin:tech.php.phpOpcache.statistics.cachedKeys	Count	avg,max,min
+builtin:tech.php.phpOpcache.statistics.cachedScripts	Count	avg,max,min
+builtin:tech.php.phpOpcache.statistics.hits	Count	avg,max,min
+builtin:tech.php.phpOpcache.statistics.maxCachedCachedKeys	Count	avg,max,min
+builtin:tech.php.phpOpcache.statistics.misses	Count	avg,max,min
+builtin:tech.php.phpOpcache.strings.bufferSize	Count	avg,max,min
+builtin:tech.php.phpOpcache.strings.numberOfStrings	Count	avg,max,min
+builtin:tech.php.phpOpcache.strings.usedMemory	Byte	avg,max,min
+builtin:tech.php.threads.avgNumOfActiveThreads	Count	avg,max,min
+builtin:tech.php.threads.avgNumOfInactiveThreads	Count	avg,max,min
+builtin:tech.postgresql.blks_hit	Per second	avg,count,max,min,sum
+builtin:tech.postgresql.blks_read	Per second	avg,count,max,min,sum
+builtin:tech.postgresql.cache_hit_ratio	Percent	avg,count,max,min,sum
+builtin:tech.postgresql.idx_scan	Per second	avg,count,max,min,sum
+builtin:tech.postgresql.idx_tup_fetch	Per second	avg,count,max,min,sum
+builtin:tech.postgresql.numbackends	Count	avg,count,max,min,sum
+builtin:tech.postgresql.seq_tup_read	Per second	avg,count,max,min,sum
+builtin:tech.postgresql.tup_deleted	Per second	avg,count,max,min,sum
+builtin:tech.postgresql.tup_inserted	Per second	avg,count,max,min,sum
+builtin:tech.postgresql.tup_updated	Per second	avg,count,max,min,sum
+builtin:tech.postgresql.xact_commit	Per second	avg,count,max,min,sum
+builtin:tech.postgresql.xact_rollback	Per second	avg,count,max,min,sum
+builtin:tech.python.activeThreads	Count	avg,max,min
+builtin:tech.python.gc.collected.gen0	Count	avg,max,min
+builtin:tech.python.gc.collected.gen1	Count	avg,max,min
+builtin:tech.python.gc.collected.gen2	Count	avg,max,min
+builtin:tech.python.gc.collection.gen0	Count	avg,max,min
+builtin:tech.python.gc.collection.gen1	Count	avg,max,min
+builtin:tech.python.gc.collection.gen2	Count	avg,max,min
+builtin:tech.python.gc.collectionTime.gen0	Microsecond	avg,max,min
+builtin:tech.python.gc.collectionTime.gen1	Microsecond	avg,max,min
+builtin:tech.python.gc.collectionTime.gen2	Microsecond	avg,max,min
+builtin:tech.python.gc.uncollectable.gen0	Count	avg,max,min
+builtin:tech.python.gc.uncollectable.gen1	Count	avg,max,min
+builtin:tech.python.gc.uncollectable.gen2	Count	avg,max,min
+builtin:tech.python.heap.allocatedBlocks	Count	avg,max,min
+builtin:tech.rabbitmq.ad_queues_no_consumers	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.channels_count	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_channels	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_connections	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_consumers	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_exchanges	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_messages_ack	Per second	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_messages_deliver_get	Per second	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_messages_publish	Per second	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_messages_ready	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_messages_redeliver	Per second	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_messages_return_unroutable	Per second	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_messages_unacknowledged	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_nodes_failed	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_nodes_ok	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_queues_crashed	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_queues_down	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_queues_flow	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_queues_idle	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.cluster_queues_running	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.connections_blocked	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.connections_count	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.consumers	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.disk_free_left_to_limit	Byte	avg,count,max,min,sum
+builtin:tech.rabbitmq.fd_usage	Percent	avg,count,max,min,sum
+builtin:tech.rabbitmq.mem_usage	Percent	avg,count,max,min,sum
+builtin:tech.rabbitmq.messages_ack	Per second	avg,count,max,min,sum
+builtin:tech.rabbitmq.messages_deliver_get	Per second	avg,count,max,min,sum
+builtin:tech.rabbitmq.messages_publish	Per second	avg,count,max,min,sum
+builtin:tech.rabbitmq.messages_ready	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.messages_redeliver	Per second	avg,count,max,min,sum
+builtin:tech.rabbitmq.messages_return_unroutable	Per second	avg,count,max,min,sum
+builtin:tech.rabbitmq.messages_unacknowledged	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.node_status	Count	value
+builtin:tech.rabbitmq.proc_usage	Percent	avg,count,max,min,sum
+builtin:tech.rabbitmq.queues_count	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.sockets_usage	Percent	avg,count,max,min,sum
+builtin:tech.rabbitmq.status-failed	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.status-ok	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.topN_queue_ack	Per second	avg,count,max,min,sum
+builtin:tech.rabbitmq.topN_queue_consumers	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.topN_queue_deliver_get	Per second	avg,count,max,min,sum
+builtin:tech.rabbitmq.topN_queue_messages_ready	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.topN_queue_messages_unacknowledged	Count	avg,count,max,min,sum
+builtin:tech.rabbitmq.topN_queue_publish	Per second	avg,count,max,min,sum
+builtin:tech.redis.avg_ttl	Millisecond	avg,count,max,min,sum
+builtin:tech.redis.blocked_clients	Count	avg,count,max,min,sum
+builtin:tech.redis.connected_clients	Count	avg,count,max,min,sum
+builtin:tech.redis.connected_slaves	Count	avg,count,max,min,sum
+builtin:tech.redis.evicted_keys	Per second	avg,count,max,min,sum
+builtin:tech.redis.expired_keys	Per second	avg,count,max,min,sum
+builtin:tech.redis.expires	Count	avg,count,max,min,sum
+builtin:tech.redis.hit_ratio	Percent	avg,count,max,min,sum
+builtin:tech.redis.keys	Count	avg,count,max,min,sum
+builtin:tech.redis.keyspace_hits	Per second	avg,count,max,min,sum
+builtin:tech.redis.keyspace_misses	Per second	avg,count,max,min,sum
+builtin:tech.redis.master_last_io_seconds_ago	Second	avg,count,max,min,sum
+builtin:tech.redis.maxmemory	Byte	avg,count,max,min,sum
+builtin:tech.redis.mem_fragmentation_ratio	Count	avg,count,max,min,sum
+builtin:tech.redis.memory_usage	Percent	avg,count,max,min,sum
+builtin:tech.redis.rejected_connections	Count	avg,count,max,min,sum
+builtin:tech.redis.responsiveness	Millisecond	avg,count,max,min,sum
+builtin:tech.redis.slave_state	Count	value
+builtin:tech.redis.slowlog_len	Count	avg,count,max,min,sum
+builtin:tech.redis.total_commands_processed	Per second	avg,count,max,min,sum
+builtin:tech.redis.total_connections_received	Per second	avg,count,max,min,sum
+builtin:tech.redis.used_memory	Byte	avg,count,max,min,sum
+builtin:tech.ruby.gc.collectionCount	Count	value
+builtin:tech.ruby.gc.collectionTime	Millisecond	value
+builtin:tech.ruby.heap.allocated	Byte	avg,max,min
+builtin:tech.ruby.heap.freeSlots	Count	avg,max,min
+builtin:tech.ruby.heap.liveSlots	Count	avg,max,min
+builtin:tech.ruby.managedThreads	Count	avg,max,min
+builtin:tech.ruby.memoryPool.committed	Byte	avg,max,min
+builtin:tech.ruby.memoryPool.max	Byte	avg,max,min
+builtin:tech.ruby.memoryPool.used	Byte	avg,max,min
+builtin:tech.solr.documentCache.evictions	Per second	avg,count,max,min,sum
+builtin:tech.solr.documentCache.hits	Per second	avg,count,max,min,sum
+builtin:tech.solr.documentCache.inserts	Per second	avg,count,max,min,sum
+builtin:tech.solr.documentCache.lookups	Per second	avg,count,max,min,sum
+builtin:tech.solr.fieldValueCache.evictions	Per second	avg,count,max,min,sum
+builtin:tech.solr.fieldValueCache.hits	Per second	avg,count,max,min,sum
+builtin:tech.solr.fieldValueCache.inserts	Per second	avg,count,max,min,sum
+builtin:tech.solr.fieldValueCache.lookups	Per second	avg,count,max,min,sum
+builtin:tech.solr.filterCache.evictions	Per second	avg,count,max,min,sum
+builtin:tech.solr.filterCache.hits	Per second	avg,count,max,min,sum
+builtin:tech.solr.filterCache.inserts	Per second	avg,count,max,min,sum
+builtin:tech.solr.filterCache.lookups	Per second	avg,count,max,min,sum
+builtin:tech.solr.queryResultCache.evictions	Per second	avg,count,max,min,sum
+builtin:tech.solr.queryResultCache.hits	Per second	avg,count,max,min,sum
+builtin:tech.solr.queryResultCache.inserts	Per second	avg,count,max,min,sum
+builtin:tech.solr.queryResultCache.lookups	Per second	avg,count,max,min,sum
+builtin:tech.solr.searcher.deletedDocs	Count	avg,count,max,min,sum
+builtin:tech.solr.searcher.maxDoc	Count	avg,count,max,min,sum
+builtin:tech.solr.searcher.numDocs	Count	avg,count,max,min,sum
+builtin:tech.solr.select.requests	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.documentCache.evictions	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.documentCache.hits	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.documentCache.inserts	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.documentCache.lookups	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.fieldValueCache.evictions	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.fieldValueCache.hits	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.fieldValueCache.inserts	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.fieldValueCache.lookups	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.filterCache.evictions	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.filterCache.hits	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.filterCache.inserts	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.filterCache.lookups	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.queryResultCache.evictions	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.queryResultCache.hits	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.queryResultCache.inserts	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.queryResultCache.lookups	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.searcher.deletedDocs	Count	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.searcher.maxDoc	Count	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.searcher.numDocs	Count	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.select.requests	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.update.adds	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.update.deletesById	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.update.deletesByQuery	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plus.update.errors	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.documentCache.evictions	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.documentCache.hits	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.documentCache.inserts	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.documentCache.lookups	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.fieldValueCache.evictions	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.fieldValueCache.hits	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.fieldValueCache.inserts	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.fieldValueCache.lookups	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.filterCache.evictions	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.filterCache.hits	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.filterCache.inserts	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.filterCache.lookups	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.queryResultCache.evictions	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.queryResultCache.hits	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.queryResultCache.inserts	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.queryResultCache.lookups	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.searcher.deletedDocs	Count	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.searcher.maxDoc	Count	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.searcher.numDocs	Count	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.select.requests	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.update.adds	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.update.deletesById	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.update.deletesByQuery	Per second	avg,count,max,min,sum
+builtin:tech.solr.solr7plusByCore.update.errors	Per second	avg,count,max,min,sum
+builtin:tech.solr.update.adds	Per second	avg,count,max,min,sum
+builtin:tech.solr.update.deletesById	Per second	avg,count,max,min,sum
+builtin:tech.solr.update.deletesByQuery	Per second	avg,count,max,min,sum
+builtin:tech.solr.update.errors	Per second	avg,count,max,min,sum
+builtin:tech.tomcat.connectionPool.maxActive	Count	avg,count,max,min,sum
+builtin:tech.tomcat.connectionPool.maxActiveGlobal	Count	avg,count,max,min,sum
+builtin:tech.tomcat.connectionPool.maxTotal	Count	avg,count,max,min,sum
+builtin:tech.tomcat.connectionPool.maxTotalGlobal	Count	avg,count,max,min,sum
+builtin:tech.tomcat.connectionPool.numActive	Count	avg,count,max,min,sum
+builtin:tech.tomcat.connectionPool.numActiveGlobal	Count	avg,count,max,min,sum
+builtin:tech.tomcat.connectionPool.numIdle	Count	avg,count,max,min,sum
+builtin:tech.tomcat.connectionPool.numIdleGlobal	Count	avg,count,max,min,sum
+builtin:tech.tomcat.connectionPool.numWaiters	Count	avg,count,max,min,sum
+builtin:tech.tomcat.connectionPool.numWaitersGlobal	Count	avg,count,max,min,sum
+builtin:tech.tomcat.connectionPool.waitCount	Count	avg,count,max,min,sum
+builtin:tech.tomcat.connectionPool.waitCountGlobal	Count	avg,count,max,min,sum
+builtin:tech.tomcat.tomcat.bytesReceivedPerSecond	Byte/second	avg,count,max,min,sum
+builtin:tech.tomcat.tomcat.bytesSentPerSecond	Byte/second	avg,count,max,min,sum
+builtin:tech.tomcat.tomcat.currentThreadsBusy	Count	avg,count,max,min,sum
+builtin:tech.tomcat.tomcat.currentThreadsIdle	Count	avg,count,max,min,sum
+builtin:tech.tomcat.tomcat.requestCountPerSecond	Per second	avg,count,max,min,sum
+builtin:tech.varnish.cache.hitRatio	Percent	avg,max,min
+builtin:tech.varnish.cache.hitpasses	Per second	avg,max,min
+builtin:tech.varnish.cache.hits	Per second	avg,max,min
+builtin:tech.varnish.cache.misses	Per second	avg,max,min
+builtin:tech.varnish.cache.passes	Per second	avg,max,min
+builtin:tech.varnish.connections.backend	Per second	avg,max,min
+builtin:tech.varnish.connections.failed	Per second	avg,max,min
+builtin:tech.varnish.connections.reused	Per second	avg,max,min
+builtin:tech.varnish.requests	Per second	avg,max,min
+builtin:tech.varnish.sessions.accepted	Per second	avg,max,min
+builtin:tech.varnish.sessions.dropped	Per second	avg,max,min
+builtin:tech.varnish.sessions.queued	Per second	avg,max,min
+builtin:tech.varnish.threads.failed	Per second	avg,max,min
+builtin:tech.varnish.threads.max	Count	avg,max,min
+builtin:tech.varnish.threads.min	Count	avg,max,min
+builtin:tech.varnish.threads.total	Count	avg,max,min
+builtin:tech.varnish.traffic	Byte/second	avg,max,min
+builtin:tech.weblogic.connectionPool.ActiveConnectionsCurrentCount	Count	avg,count,max,min,sum
+builtin:tech.weblogic.connectionPool.CurrCapacity	Count	avg,count,max,min,sum
+builtin:tech.weblogic.connectionPool.FailedReserveRequestCount	Count	avg,count,max,min,sum
+builtin:tech.weblogic.connectionPool.FailuresToReconnectCount	Count	avg,count,max,min,sum
+builtin:tech.weblogic.connectionPool.LeakedConnectionCount	Count	avg,count,max,min,sum
+builtin:tech.weblogic.connectionPool.MaxCapacity	Count	avg,count,max,min,sum
+builtin:tech.weblogic.connectionPool.NumAvailable	Count	avg,count,max,min,sum
+builtin:tech.weblogic.connectionPool.PrepStmtCacheCurrentSize	Count	avg,count,max,min,sum
+builtin:tech.weblogic.connectionPool.PrepStmtCacheHitCount	Count	avg,count,max,min,sum
+builtin:tech.weblogic.connectionPool.PrepStmtCacheMissCount	Count	avg,count,max,min,sum
+builtin:tech.weblogic.connectionPool.ReserveRequestCount	Count	avg,count,max,min,sum
+builtin:tech.weblogic.connectionPool.WaitingForConnectionCurrentCount	Count	avg,count,max,min,sum
+builtin:tech.webserver.connections.dropped	Per second	avg,max,min
+builtin:tech.webserver.connections.handled	Per second	avg,max,min
+builtin:tech.webserver.connections.reading	Count	avg,max,min
+builtin:tech.webserver.connections.socketWaitingTime	Microsecond	value
+builtin:tech.webserver.connections.waiting	Count	avg,max,min
+builtin:tech.webserver.connections.writing	Count	avg,max,min
+builtin:tech.webserver.requests	Per second	avg,max,min
+builtin:tech.webserver.threads.active	Count	avg,max,min
+builtin:tech.webserver.threads.idle	Count	avg,max,min
+builtin:tech.webserver.threads.max	Count	avg,max,min
+builtin:tech.webserver.traffic	Byte/second	avg,max,min
+builtin:tech.websphere.connectionPool.connectionPoolModule.FreePoolSize	Count	avg,count,max,min,sum
+builtin:tech.websphere.connectionPool.connectionPoolModule.PercentUsed	Percent	avg,count,max,min,sum
+builtin:tech.websphere.connectionPool.connectionPoolModule.PoolSize	Count	avg,count,max,min,sum
+builtin:tech.websphere.connectionPool.connectionPoolModule.UseTime	Millisecond	avg,count,max,min,sum
+builtin:tech.websphere.connectionPool.connectionPoolModule.WaitTime	Millisecond	avg,count,max,min,sum
+builtin:tech.websphere.connectionPool.connectionPoolModule.WaitingThreadCount	Count	avg,count,max,min,sum
+builtin:tech.websphere.servletSessionsModule.LiveCount	Count	avg,count,max,min,sum
+builtin:tech.websphere.threadPoolModule.ActiveCount	Count	avg,count,max,min,sum
+builtin:tech.websphere.threadPoolModule.PoolSize	Count	avg,count,max,min,sum
+builtin:tech.websphere.webAppModule.RequestCountV2	Per second	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_carbon_mb_database_read_75p	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_carbon_mb_database_read_fifteenminuterate	Per second	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_carbon_mb_database_write_75p	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_carbon_mb_database_write_fifteenminuterate	Per second	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_carbon_number_faulty_services	Count	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_carbon_system_response_time_avg	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_carbon_system_response_time_max	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_active_http_listener_connections	Count	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_active_http_sender_connections	Count	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_active_https_listener_connections	Count	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_active_https_sender_connections	Count	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_http_backend_to_esb_response_read_time_avg	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_http_client_to_esb_request_read_time_avg	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_http_esb_to_backend_request_write_time_avg	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_http_esb_to_client_response_write_time_avg	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_http_latency_avg	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_http_latency_backend_avg	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_http_request_mediation_latency_avg	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_http_response_mediation_latency_avg	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_https_backend_to_esb_response_read_time_avg	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_https_client_to_esb_request_read_time_avg	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_https_esb_to_backend_request_write_time_avg	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_https_esb_to_client_response_write_time_avg	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_https_latency_avg	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_https_latency_backend_avg	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_https_request_mediation_latency_avg	Millisecond	avg,count,max,min,sum
+builtin:tech.wso2-api-manager.metric_wso2am_https_response_mediation_latency_avg	Millisecond	avg,count,max,min,sum
+builtin:tech.zos.consumed_service_units	Count	avg,count,max,min,sum
+builtin:tech.zos.db2.cpu_usage	Percent	avg,count,max,min,sum
+builtin:tech.zos.db2.cpu_usage_dbm1	Percent	avg,count,max,min,sum
+builtin:tech.zos.db2.cpu_usage_mstr	Percent	avg,count,max,min,sum
+builtin:tech.zos.db2.latch_suspension_time	Microsecond	avg,count,max,min,sum
+builtin:tech.zos.db2.num_active_connections	Count	avg,count,max,min,sum
+builtin:tech.zos.db2.num_active_inbound_connections	Count	avg,count,max,min,sum
+builtin:tech.zos.db2.num_active_outbound_connections	Count	avg,count,max,min,sum
+builtin:tech.zos.db2.num_cache_hits	Count	avg,count,max,min,sum
+builtin:tech.zos.db2.num_closes	Count	avg,count,max,min,sum
+builtin:tech.zos.db2.num_deadlocks	Count	avg,count,max,min,sum
+builtin:tech.zos.db2.num_deletes	Count	avg,count,max,min,sum
+builtin:tech.zos.db2.num_edm_pool_requests	Count	avg,count,max,min,sum
+builtin:tech.zos.db2.num_failed_connections	Count	avg,count,max,min,sum
+builtin:tech.zos.db2.num_fetches	Count	avg,count,max,min,sum
+builtin:tech.zos.db2.num_inserts	Count	avg,count,max,min,sum
+builtin:tech.zos.db2.num_opens	Count	avg,count,max,min,sum
+builtin:tech.zos.db2.num_selects	Count	avg,count,max,min,sum
+builtin:tech.zos.db2.num_timedout_deadlocks	Count	avg,count,max,min,sum
+builtin:tech.zos.db2.num_updates	Count	avg,count,max,min,sum
+builtin:tech.zos.db2.ziip_time	Second	avg,count,max,min,sum
+builtin:tech.zos.msu_hours	Count	avg,count,max,min,sum
