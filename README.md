@@ -23,7 +23,7 @@ place via the [`skills`](https://github.com/vercel-labs/skills) CLI / skills.sh.
 | [`dt-extensions`](skills/dt-extensions/) | Build, test, package, and ship Dynatrace Extensions 2.0 with `dt-extensions-sdk` and the `dt-sdk` CLI |
 | [`dynatrace-dql`](skills/dynatrace-dql/) | Write and optimize Dynatrace Query Language (DQL) queries against Grail — commands, functions, operators, best practices, domain examples |
 | [`dynatrace-dpl`](skills/dynatrace-dpl/) | Write Dynatrace Pattern Language (DPL) patterns for parsing logs and Grail data — matchers, modifiers, grouping, DPL Architect |
-| [`dynatrace-developer`](skills/dynatrace-developer/) | Build Dynatrace apps with the Strato design system — components, design tokens, charts, and patterns |
+| [`dynatrace-developer`](skills/dynatrace-developer/) | Build, test, migrate, and deploy Dynatrace apps end to end — `dt-app` and `app.config`, Strato UI, Grail/DQL data, app functions, external integrations, scopes, intents, workflow actions, plus a tested reference app and generated component and SDK API lookup |
 | [`dtrum`](skills/dtrum/) | Manually instrument Dynatrace RUM in the browser with the `dtrum` JavaScript API — custom actions, XHR/SPA tracking, user tagging, error reporting, consent & session replay |
 | [`embla-carousel-react`](skills/embla-carousel-react/) | Build, configure, debug, or refactor React carousels with `embla-carousel-react` — hooks, options, plugins, events, and controls |
 | [`fastapi-filters`](skills/fastapi-filters/) | Add filtering & sorting to FastAPI with `fastapi-filters` — `FilterSet`/`FilterField[T]`, type-driven operators (`?age[gt]=30`), `create_sorting`, and `ext` integrations (SQLAlchemy, Tortoise, Beanie) via `apply_filters_and_sorting` |

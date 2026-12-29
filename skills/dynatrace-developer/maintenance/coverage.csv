@@ -1,0 +1,841 @@
+url,destination,status,note,content_hash,verified
+https://developer.dynatrace.com/,,excluded,Marketing landing page with links only,c1e1addc09dcc6c6,2026-12-28
+https://developer.dynatrace.com/blog/,,excluded,Blog index page,fd7a83ec00874272,2026-12-28
+https://developer.dynatrace.com/blog/app-performance-guides/,references/performance.md,partial,"Announcement; substance is in the performance guides; written by another agent and not available when this row was recorded, so check it",1d5d68326a623e96,2026-12-28
+https://developer.dynatrace.com/blog/archive/,,excluded,Blog index page,,2026-12-28
+https://developer.dynatrace.com/blog/connectors-management-package/,references/external-integrations.md,partial,Announcement; @dynatrace/connectors-management is covered there in condensed form,c2171a80b0675974,2026-12-28
+https://developer.dynatrace.com/blog/custom-page-titles/,references/layout-and-navigation.md,full,Announcement of the page titles guide,39633663c164ea99,2026-12-28
+https://developer.dynatrace.com/blog/datatable-scroll-performance/,references/tables.md,partial,Benchmark figures and implementation background left out,bf64280ff6981eea,2026-12-28
+https://developer.dynatrace.com/blog/developer-portal-year-in-review/,,excluded,News recap without technical guidance,ff4f647bbf207de4,2026-12-28
+https://developer.dynatrace.com/blog/dt-app-vite/,references/app-toolkit.md,full,Announcement of --optimize and --hmr,c6bdad3d0a600ec6,2026-12-28
+https://developer.dynatrace.com/blog/editor-improvements/,references/content-and-overlays.md,partial,"Announcement; editor API details are in strato-api/DQLEditor.md and strato-api/CodeEditor.md; written by another agent and not available when this row was recorded, so check it",e4fd5772b16582e9,2026-12-28
+https://developer.dynatrace.com/blog/error-messages-pattern/,references/ux-standards.md,partial,"Announcement of the error messages pattern; written by another agent and not available when this row was recorded, so check it",c844530bff9cf812,2026-12-28
+https://developer.dynatrace.com/blog/mobile-experience-guide/,references/ux-standards.md,partial,"Announcement of the mobile experience guide; written by another agent and not available when this row was recorded, so check it",c21acca6c582f5cf,2026-12-28
+https://developer.dynatrace.com/blog/office-hours-july-2026-recap/,,excluded,Event recap; every topic links to a page that is mapped separately,4836e206f8efd3e1,2026-12-28
+https://developer.dynatrace.com/blog/office-hours-september-2026-recap/,,excluded,Event recap; every topic links to a page that is mapped separately,8a1c53380bddb7a9,2026-12-28
+https://developer.dynatrace.com/blog/pagelayout-component/,references/migration.md,full,,97ccb4510e4ab0ef,2026-12-28
+https://developer.dynatrace.com/blog/prevent-layout-shift/,references/performance.md,partial,"Announcement of the layout shift guide; written by another agent and not available when this row was recorded, so check it",f11f391792d7412c,2026-12-28
+https://developer.dynatrace.com/blog/settings-sdk/,references/storage-and-state.md,partial,Announcement; see the settings topic there,202241391a6dd40d,2026-12-28
+https://developer.dynatrace.com/blog/strato-visual-refresh/,references/migration.md,partial,Consequence for token use covered; the visual before and after description left out,d4620fb95dcaa8ed,2026-12-28
+https://developer.dynatrace.com/blog/tags/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/ai/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/app/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/community/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/dataviz/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/design/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/devops/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/documentation/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/dql/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/dynatrace-developer/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/enablement/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/extension/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/feature/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/feature/page/2/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/grail/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/office-hours/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/platform-news/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/platform-services/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/release/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/sdk/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/strato/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/tags/testing/,,excluded,Tag listing page,,2026-12-28
+https://developer.dynatrace.com/blog/whats-new-launch/,,excluded,Announcement of the blog itself,bdd559e9d4c3dde3,2026-12-28
+https://developer.dynatrace.com/changelogs/,references/migration.md,full,Index page,d98e0e9d3efd3faf,2026-12-28
+https://developer.dynatrace.com/changelogs/app-toolkit/,references/migration.md,partial,"Removals, deprecations and current features covered; individual fixes left out",e37b4363542fc3be,2026-12-28
+https://developer.dynatrace.com/changelogs/design-system/,references/migration.md,full,Index page,46a22558a3d1d22b,2026-12-28
+https://developer.dynatrace.com/changelogs/design-system/components-changelog/,references/migration.md,partial,Breaking changes and current deprecations covered; minor features and fixes left out,9d188e306cfe8cde,2026-12-28
+https://developer.dynatrace.com/changelogs/design-system/components-changelog/agentic-update/3.13.0/,references/migration.md,partial,Deprecations and replacements covered; opt-in features left out; reader is pointed to the same file in node_modules,8bc24aa98e41c408,2026-12-28
+https://developer.dynatrace.com/changelogs/design-system/components-changelog/agentic-update/3.14.0/,references/migration.md,partial,Deprecations and replacements covered; opt-in features left out; reader is pointed to the same file in node_modules,9f2f4525b832974f,2026-12-28
+https://developer.dynatrace.com/changelogs/design-system/components-changelog/agentic-update/3.15.0/,references/migration.md,partial,Deprecations and replacements covered; opt-in features left out; reader is pointed to the same file in node_modules,70637783186aea4f,2026-12-28
+https://developer.dynatrace.com/changelogs/design-system/components-changelog/agentic-update/3.16.0/,references/migration.md,partial,Deprecations and replacements covered; opt-in features left out; reader is pointed to the same file in node_modules,edb2b5afb238a20b,2026-12-28
+https://developer.dynatrace.com/changelogs/design-system/components-changelog/agentic-update/3.17.0/,references/migration.md,partial,Deprecations and replacements covered; opt-in features left out; reader is pointed to the same file in node_modules,e0455edda98f7d2d,2026-12-28
+https://developer.dynatrace.com/changelogs/design-system/components-changelog/agentic-update/3.18.0/,references/migration.md,partial,Deprecations and replacements covered; opt-in features left out; reader is pointed to the same file in node_modules,10c19b9a792cf3c8,2026-12-28
+https://developer.dynatrace.com/changelogs/design-system/components-changelog/agentic-update/3.19.0/,references/migration.md,partial,Deprecations and replacements covered; opt-in features left out; reader is pointed to the same file in node_modules,e8c65f765795d8df,2026-12-28
+https://developer.dynatrace.com/changelogs/design-system/components-changelog/agentic-update/3.20.0/,references/migration.md,partial,Deprecations and replacements covered; opt-in features left out; reader is pointed to the same file in node_modules,e396ad74a07d1e51,2026-12-28
+https://developer.dynatrace.com/changelogs/design-system/components-preview-changelog/,references/migration.md,partial,Main breaking changes of 1.0 to 3.0 covered; small type-level removals and fixes left out,8811709eadd74f47,2026-12-28
+https://developer.dynatrace.com/changelogs/design-system/design-tokens-changelog/,references/migration.md,partial,Removals and palette additions only,f5a60f644ad02567,2026-12-28
+https://developer.dynatrace.com/changelogs/design-system/geo-changelog/,references/migration.md,partial,Version 4 requirements and replacements only,b9d7353775535720,2026-12-28
+https://developer.dynatrace.com/changelogs/design-system/geo-changelog/agentic-update/4.0.0/,references/migration.md,partial,Key changes summarised; reader is pointed to the same file in node_modules,c82f392c12793b7e,2026-12-28
+https://developer.dynatrace.com/changelogs/design-system/icons-changelog/,references/migration.md,partial,Removals and deprecations only; added icons not listed,5e1e91afe93347e4,2026-12-28
+https://developer.dynatrace.com/changelogs/design-system/upcoming-changes/,references/migration.md,partial,All major items covered; removals of internal types left out,190d8c916680d47e,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/,references/migration.md,full,Index page,bb4e722b310dde2e,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/addons/,references/migration.md,partial,Main breaking changes listed; minor changes and fixes left out,21b215cd7fe0e59d,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/app-environment/,references/sdk-api/app-environment.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",0e45493fdf38c3ed,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/app-utils/,references/sdk-api/app-utils.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",835b793f70e5de6a,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/automation-utils/,references/sdk-api/automation-utils.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",414663ff2a1f7b00,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-app-engine-edge-connect/,references/sdk-api/client-app-engine-edge-connect.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",5a64a3027b177e1d,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-app-engine-registry/,references/migration.md,partial,Main breaking changes listed; minor changes and fixes left out,d286b63a16741c10,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-app-settings-v2/,references/sdk-api/client-app-settings-v2.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",b5a478d88f51e5cb,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-app-settings/,references/sdk-api/client-app-settings.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",0dcdcb85e8586846,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-automation/,references/migration.md,partial,Main breaking changes listed; minor changes and fixes left out,287b75c8c5bb3fc6,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-bucket-management/,references/migration.md,partial,Main breaking changes listed; minor changes and fixes left out,041fce356b4cad49,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-classic-environment-v1/,references/migration.md,partial,Main breaking changes listed; minor changes and fixes left out,44f31d4fcbd9d501,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-classic-environment-v2/,references/migration.md,partial,Main breaking changes listed; minor changes and fixes left out,aabd5ae069a0cd11,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-credential-vault/,references/sdk-api/client-credential-vault.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",6e9ab48f394e841e,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-davis-analyzers/,references/sdk-api/client-davis-analyzers.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",9341ac46c9c827e6,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-document/,references/sdk-api/client-document.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",3fbf2e3c7ac9bcb5,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-extensions-v2/,references/migration.md,partial,Main breaking changes listed; minor changes and fixes left out,b9f88a76ca8bba29,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-filter-segment-management/,references/migration.md,partial,Main breaking changes listed; minor changes and fixes left out,1af70f861e5aaf0d,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-fleet-management/,references/sdk-api/client-fleet-management.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",18783899774b513c,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-hub/,references/migration.md,partial,Main breaking changes listed; minor changes and fixes left out,82f7fc48bd4b8d20,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-iam/,references/sdk-api/client-iam.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",3df69885abd31239,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-notification-v2/,references/migration.md,partial,Main breaking changes listed; minor changes and fixes left out,f79831dec6c4dbbe,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-notification/,references/migration.md,partial,Main breaking changes listed; minor changes and fixes left out,e10feeead218d21b,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-platform-management-service/,references/sdk-api/client-platform-management-service.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",7e2ad505f3802ea2,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-query/,references/sdk-api/client-query.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",c5e5f29067a21639,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-resource-store/,references/sdk-api/client-resource-store.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",69640f53e32a9985,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-service-level-objectives/,references/sdk-api/client-service-level-objectives.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",23213136e851ca9f,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-settings/,references/sdk-api/client-settings.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",9bdd2dce34c80747,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-state/,references/sdk-api/client-state.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",9087180fe52409d0,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/client-synthetic/,references/sdk-api/client-synthetic.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",055bdcd264bc8472,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/navigation/,references/migration.md,partial,Main breaking changes listed; minor changes and fixes left out,16edafda867c2cec,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/react-hooks/,references/sdk-api/react-hooks.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",10ef30f7e841002b,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/units/,references/sdk-api/units.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",046308c4411962b9,2026-12-28
+https://developer.dynatrace.com/changelogs/sdks/user-preferences/,references/sdk-api/user-preferences.md,partial,"No entry in migration.md; the API is described from the installed types, release history not covered",68c9e8673ee065b3,2026-12-28
+https://developer.dynatrace.com/design/,references/strato-foundations.md,partial,Landing page with links; only the topics it links to are covered,edf7ba95a65aecd0,2026-12-28
+https://developer.dynatrace.com/design/about-strato-design-system/,references/strato-foundations.md,full,,1384ef440b47a8b3,2026-12-28
+https://developer.dynatrace.com/design/components/,references/strato-foundations.md,full,Index page,d15110fa9f39b7f7,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/Button/,references/content-and-overlays.md,full,,56eacd7c9bf80a1a,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/Button/a11y/,references/content-and-overlays.md,partial,Main accessibility rules used; attribute details left to the page,5264a54b4c3c94e4,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/Button/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",1908bef5843f1a7c,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/Button/props/,references/strato-api/Button.md,full,props generated from the installed type declarations,7277cdbd3d0b91e3,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/Button/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,d3e911eb0b512e53,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/FeedbackButton/,references/content-and-overlays.md,full,,f8acedbc8ec2147c,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/FeedbackButton/a11y/,references/content-and-overlays.md,partial,Main accessibility rules used; attribute details left to the page,0785a8d589fe918f,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/FeedbackButton/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",b567e81a7e6ef3b9,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/FeedbackButton/props/,references/strato-api/FeedbackButton.md,full,props generated from the installed type declarations,ca4a14fab2accdcc,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/FeedbackButton/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,7a00ed930790b95d,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/FeedbackThumbs/,references/content-and-overlays.md,full,,5c5a07f4c8d63bab,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/FeedbackThumbs/a11y/,references/content-and-overlays.md,partial,Main accessibility rules used; attribute details left to the page,bb60224b14d00a17,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/FeedbackThumbs/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",05b080979aec9578,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/FeedbackThumbs/props/,references/strato-api/FeedbackThumbs.md,full,props generated from the installed type declarations,cc03154588f8e013,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/FeedbackThumbs/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,b200eaf8f0fa2a95,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/InlineButton/,references/content-and-overlays.md,full,,08b8a1377a089e13,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/InlineButton/a11y/,references/content-and-overlays.md,partial,Main accessibility rules used; attribute details left to the page,099e25d2624ec960,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/InlineButton/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",3eec3f68e7028ae9,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/InlineButton/props/,references/strato-api/InlineButton.md,full,props generated from the installed type declarations,f8da87d9eccfd981,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/InlineButton/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,405e5c35369e63e8,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/IntentButton/,references/content-and-overlays.md,partial,Selection guidance here; usage belongs to references/intents.md,d24f4001de18b19d,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/IntentButton/a11y/,references/content-and-overlays.md,partial,Main accessibility rules used; attribute details left to the page,3928a65ee8a86e1d,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/IntentButton/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",ee5d93e9d985a180,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/IntentButton/props/,references/strato-api/IntentButton.md,full,props generated from the installed type declarations,c9bf9b266a63a04e,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/IntentButton/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,44adc58b154a9788,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/NotifyButton/,references/content-and-overlays.md,partial,Purpose and scopes; no example,cb936fbf072c208e,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/NotifyButton/a11y/,references/content-and-overlays.md,partial,Main accessibility rules used; attribute details left to the page,125fe9a0fd14448a,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/NotifyButton/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",ba3d8345e6873cc6,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/NotifyButton/props/,references/strato-api/NotifyButton.md,full,props generated from the installed type declarations,1493223b95774875,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/NotifyButton/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,3932447e88952459,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/RunQueryButton/,references/content-and-overlays.md,partial,States only,fa67aad3879b96b3,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/RunQueryButton/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",dee4daf859cd687f,2026-12-28
+https://developer.dynatrace.com/design/components/buttons/RunQueryButton/props/,references/strato-api/RunQueryButton.md,full,props generated from the installed type declarations,85d674765eccaec1,2026-12-28
+https://developer.dynatrace.com/design/components/content/Accordion/,references/content-and-overlays.md,partial,Structure and header rule only,7dbdd92984cb8988,2026-12-28
+https://developer.dynatrace.com/design/components/content/Accordion/a11y/,references/content-and-overlays.md,partial,Main accessibility rules used; attribute details left to the page,ef5726ae59d9a425,2026-12-28
+https://developer.dynatrace.com/design/components/content/Accordion/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",1a652b18335c7968,2026-12-28
+https://developer.dynatrace.com/design/components/content/Accordion/props/,references/strato-api/Accordion.md,full,props generated from the installed type declarations,1cbaf146bebcb347,2026-12-28
+https://developer.dynatrace.com/design/components/content/Accordion/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,61777dec36e720c8,2026-12-28
+https://developer.dynatrace.com/design/components/content/AiLoadingIndicator/,references/content-and-overlays.md,partial,Named only,2acb1590e6a96952,2026-12-28
+https://developer.dynatrace.com/design/components/content/AiLoadingIndicator/a11y/,references/content-and-overlays.md,partial,Main accessibility rules used; attribute details left to the page,1ebd2ba3e59bdd8a,2026-12-28
+https://developer.dynatrace.com/design/components/content/AiLoadingIndicator/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",8b94cb37568d5adb,2026-12-28
+https://developer.dynatrace.com/design/components/content/AiLoadingIndicator/props/,references/strato-api/AiLoadingIndicator.md,full,props generated from the installed type declarations,0e0d5f3981c28929,2026-12-28
+https://developer.dynatrace.com/design/components/content/AiResponse/,references/content-and-overlays.md,partial,States and code renderers; animation callback left out,acd1011e8d4232f6,2026-12-28
+https://developer.dynatrace.com/design/components/content/AiResponse/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",5fb314fb0aa73503,2026-12-28
+https://developer.dynatrace.com/design/components/content/AiResponse/props/,references/strato-api/AiResponse.md,full,props generated from the installed type declarations,8de38f1ae65c7f03,2026-12-28
+https://developer.dynatrace.com/design/components/content/Avatar/,references/content-and-overlays.md,partial,One-line guidance only,83b62b25522c5702,2026-12-28
+https://developer.dynatrace.com/design/components/content/Avatar/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",2f31f3cc4f5b1138,2026-12-28
+https://developer.dynatrace.com/design/components/content/Avatar/props/,references/strato-api/Avatar.md,full,props generated from the installed type declarations,53bfb69f9a6869bf,2026-12-28
+https://developer.dynatrace.com/design/components/content/Avatar/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,a965489ff9ad1e6d,2026-12-28
+https://developer.dynatrace.com/design/components/content/AvatarGroup/,references/content-and-overlays.md,partial,One-line guidance only,418eaf9e133000d1,2026-12-28
+https://developer.dynatrace.com/design/components/content/AvatarGroup/a11y/,references/content-and-overlays.md,partial,Main accessibility rules used; attribute details left to the page,279850705a224493,2026-12-28
+https://developer.dynatrace.com/design/components/content/AvatarGroup/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",493e200d6ca8a17c,2026-12-28
+https://developer.dynatrace.com/design/components/content/AvatarGroup/props/,references/strato-api/AvatarGroup.md,full,props generated from the installed type declarations,6ea76f60e1e686af,2026-12-28
+https://developer.dynatrace.com/design/components/content/AvatarGroup/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,4dfcbcd28e24c8de,2026-12-28
+https://developer.dynatrace.com/design/components/content/Chip/,references/content-and-overlays.md,full,,c34fdb1b8d34b9ce,2026-12-28
+https://developer.dynatrace.com/design/components/content/Chip/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",ff2489943e929566,2026-12-28
+https://developer.dynatrace.com/design/components/content/Chip/props/,references/strato-api/Chip.md,full,props generated from the installed type declarations,1a694f13dc9345d5,2026-12-28
+https://developer.dynatrace.com/design/components/content/Chip/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,ebcc5d9544348dae,2026-12-28
+https://developer.dynatrace.com/design/components/content/ChipGroup/,references/content-and-overlays.md,partial,Named only,9ed0d7eb0c595d61,2026-12-28
+https://developer.dynatrace.com/design/components/content/ChipGroup/a11y/,references/content-and-overlays.md,partial,Main accessibility rules used; attribute details left to the page,ba977026400c7a7f,2026-12-28
+https://developer.dynatrace.com/design/components/content/ChipGroup/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",5b15a22291a222e4,2026-12-28
+https://developer.dynatrace.com/design/components/content/ChipGroup/props/,references/strato-api/ChipGroup.md,full,props generated from the installed type declarations,2b04e9c800ffeee1,2026-12-28
+https://developer.dynatrace.com/design/components/content/ChipGroup/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,1ad76c7434cf1d1b,2026-12-28
+https://developer.dynatrace.com/design/components/content/CodeSnippet/,references/content-and-overlays.md,full,,661da16999d68e03,2026-12-28
+https://developer.dynatrace.com/design/components/content/CodeSnippet/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",4817f8e2a28f795f,2026-12-28
+https://developer.dynatrace.com/design/components/content/CodeSnippet/props/,references/strato-api/CodeSnippet.md,full,props generated from the installed type declarations,6b082c1676b0b5b8,2026-12-28
+https://developer.dynatrace.com/design/components/content/EmptyState/,references/content-and-overlays.md,full,,b221922189c508f4,2026-12-28
+https://developer.dynatrace.com/design/components/content/EmptyState/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",a1be0dd6591e17e6,2026-12-28
+https://developer.dynatrace.com/design/components/content/EmptyState/props/,references/strato-api/EmptyState.md,full,props generated from the installed type declarations,a903876e373d2dc3,2026-12-28
+https://developer.dynatrace.com/design/components/content/EmptyState/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,c32d0e8694959da2,2026-12-28
+https://developer.dynatrace.com/design/components/content/ExpandableText/,references/content-and-overlays.md,partial,Named only,c22509e116ad1586,2026-12-28
+https://developer.dynatrace.com/design/components/content/ExpandableText/a11y/,references/content-and-overlays.md,partial,Main accessibility rules used; attribute details left to the page,0bbb9f82e0880f0c,2026-12-28
+https://developer.dynatrace.com/design/components/content/ExpandableText/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",f2c6cda4c4343933,2026-12-28
+https://developer.dynatrace.com/design/components/content/ExpandableText/props/,references/strato-api/ExpandableText.md,full,props generated from the installed type declarations,01b526fe21f185ac,2026-12-28
+https://developer.dynatrace.com/design/components/content/ExpandableText/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,d46901c2bea2b4bc,2026-12-28
+https://developer.dynatrace.com/design/components/content/FeatureHighlight/,references/content-and-overlays.md,partial,"Purpose, control and visuals; placement and labels left out",aecd5bca0432b79c,2026-12-28
+https://developer.dynatrace.com/design/components/content/FeatureHighlight/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",e33b4bd90e2de89f,2026-12-28
+https://developer.dynatrace.com/design/components/content/FeatureHighlight/props/,references/strato-api/FeatureHighlight.md,full,props generated from the installed type declarations,856e5a91b7163dd0,2026-12-28
+https://developer.dynatrace.com/design/components/content/FeatureHighlight/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,bc1664a1b2e641ca,2026-12-28
+https://developer.dynatrace.com/design/components/content/HealthIndicator/,references/content-and-overlays.md,full,,a5a663c93c756f38,2026-12-28
+https://developer.dynatrace.com/design/components/content/HealthIndicator/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",55818dcf91b0da6e,2026-12-28
+https://developer.dynatrace.com/design/components/content/HealthIndicator/props/,references/strato-api/HealthIndicator.md,full,props generated from the installed type declarations,e6bb7fa8e5df139d,2026-12-28
+https://developer.dynatrace.com/design/components/content/HealthIndicator/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,032d2241d7d2f2cc,2026-12-28
+https://developer.dynatrace.com/design/components/content/InformationOverlay/,references/content-and-overlays.md,full,,081fd02e8a5383b2,2026-12-28
+https://developer.dynatrace.com/design/components/content/InformationOverlay/a11y/,references/content-and-overlays.md,partial,Main accessibility rules used; attribute details left to the page,5b4d4ad20d5da056,2026-12-28
+https://developer.dynatrace.com/design/components/content/InformationOverlay/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",06a4c298d7df63e3,2026-12-28
+https://developer.dynatrace.com/design/components/content/InformationOverlay/props/,references/strato-api/InformationOverlay.md,full,props generated from the installed type declarations,77bd87550f4edb82,2026-12-28
+https://developer.dynatrace.com/design/components/content/InformationOverlay/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,23beb56b3e258522,2026-12-28
+https://developer.dynatrace.com/design/components/content/KeyboardShortcut/,references/content-and-overlays.md,partial,Only the tooltip variant is described,f05104eeaa175494,2026-12-28
+https://developer.dynatrace.com/design/components/content/KeyboardShortcut/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",c3f3fbb6b025c015,2026-12-28
+https://developer.dynatrace.com/design/components/content/KeyboardShortcut/props/,references/strato-api/KeyboardShortcut.md,full,props generated from the installed type declarations,72a8cee0b1b52bd6,2026-12-28
+https://developer.dynatrace.com/design/components/content/KeyboardShortcut/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,b98ae8015fb870ee,2026-12-28
+https://developer.dynatrace.com/design/components/content/KeyboardShortcutTooltip/,references/content-and-overlays.md,full,,0ab0140d95583547,2026-12-28
+https://developer.dynatrace.com/design/components/content/KeyboardShortcutTooltip/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",0c9215d55e8cc520,2026-12-28
+https://developer.dynatrace.com/design/components/content/KeyboardShortcutTooltip/props/,references/strato-api/KeyboardShortcutTooltip.md,full,props generated from the installed type declarations,936d0521fecb9659,2026-12-28
+https://developer.dynatrace.com/design/components/content/KeyboardShortcutTooltip/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,eabfb77ef90308be,2026-12-28
+https://developer.dynatrace.com/design/components/content/Markdown/,references/content-and-overlays.md,partial,Customization named; frontmatter left out,1989cfe58fb22615,2026-12-28
+https://developer.dynatrace.com/design/components/content/Markdown/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",f5f43c60fcb0a6f5,2026-12-28
+https://developer.dynatrace.com/design/components/content/Markdown/props/,references/strato-api/Markdown.md,full,props generated from the installed type declarations,6b176c6c3a2eea74,2026-12-28
+https://developer.dynatrace.com/design/components/content/MessageContainer/,references/content-and-overlays.md,full,,9d03b743d99e8a64,2026-12-28
+https://developer.dynatrace.com/design/components/content/MessageContainer/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",180977dbac3f78b2,2026-12-28
+https://developer.dynatrace.com/design/components/content/MessageContainer/props/,references/strato-api/MessageContainer.md,full,props generated from the installed type declarations,3bc07f3befee3fc6,2026-12-28
+https://developer.dynatrace.com/design/components/content/MessageContainer/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,b70ba9624fc3dcd5,2026-12-28
+https://developer.dynatrace.com/design/components/content/Microguide/,references/content-and-overlays.md,partial,"Purpose, control and visuals; placement and labels left out",1317cf397a88ad47,2026-12-28
+https://developer.dynatrace.com/design/components/content/Microguide/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",158c067cbf958055,2026-12-28
+https://developer.dynatrace.com/design/components/content/Microguide/props/,references/strato-api/Microguide.md,full,props generated from the installed type declarations,f8994cbd40d52ef1,2026-12-28
+https://developer.dynatrace.com/design/components/content/Microguide/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,6031d391c1d1fbf5,2026-12-28
+https://developer.dynatrace.com/design/components/content/ProgressBar/,references/content-and-overlays.md,full,,5e28bc32df7f7d0e,2026-12-28
+https://developer.dynatrace.com/design/components/content/ProgressBar/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",e4b1e99939df3e1c,2026-12-28
+https://developer.dynatrace.com/design/components/content/ProgressBar/props/,references/strato-api/ProgressBar.md,full,props generated from the installed type declarations,89fb3e5086a99dfa,2026-12-28
+https://developer.dynatrace.com/design/components/content/ProgressBar/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,a8f466eab4723588,2026-12-28
+https://developer.dynatrace.com/design/components/content/ProgressCircle/,references/content-and-overlays.md,full,,ea737a10999a393b,2026-12-28
+https://developer.dynatrace.com/design/components/content/ProgressCircle/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",a190eccde7b200c3,2026-12-28
+https://developer.dynatrace.com/design/components/content/ProgressCircle/props/,references/strato-api/ProgressCircle.md,full,props generated from the installed type declarations,615713acce17232c,2026-12-28
+https://developer.dynatrace.com/design/components/content/ProgressCircle/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,1708cf7642ac8f7a,2026-12-28
+https://developer.dynatrace.com/design/components/content/ReleasePhaseIndicator/,references/content-and-overlays.md,partial,When to use; phase values left to strato-api,04319af4d1a06209,2026-12-28
+https://developer.dynatrace.com/design/components/content/ReleasePhaseIndicator/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",cb3f352e85de2ea5,2026-12-28
+https://developer.dynatrace.com/design/components/content/ReleasePhaseIndicator/props/,references/strato-api/ReleasePhaseIndicator.md,full,props generated from the installed type declarations,f4abd3d60e3d28ca,2026-12-28
+https://developer.dynatrace.com/design/components/content/ReleasePhaseIndicator/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,53da0cd5d75445c8,2026-12-28
+https://developer.dynatrace.com/design/components/content/Skeleton/,references/content-and-overlays.md,partial,Selection guidance only,413f09ef21ece764,2026-12-28
+https://developer.dynatrace.com/design/components/content/Skeleton/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",f45f31bf071c6a70,2026-12-28
+https://developer.dynatrace.com/design/components/content/Skeleton/props/,references/strato-api/Skeleton.md,full,props generated from the installed type declarations,f9cd3912e5e4a914,2026-12-28
+https://developer.dynatrace.com/design/components/content/Skeleton/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,752c3d0f0f2266c2,2026-12-28
+https://developer.dynatrace.com/design/components/content/SkeletonText/,references/content-and-overlays.md,partial,Selection guidance only,16516ffe7442cd69,2026-12-28
+https://developer.dynatrace.com/design/components/content/SkeletonText/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",c7224ba4004e63eb,2026-12-28
+https://developer.dynatrace.com/design/components/content/SkeletonText/props/,references/strato-api/SkeletonText.md,full,props generated from the installed type declarations,222705cbf4d596b3,2026-12-28
+https://developer.dynatrace.com/design/components/content/SkeletonText/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,d73d59673f006e6b,2026-12-28
+https://developer.dynatrace.com/design/components/content/TerminologyOverlay/,references/content-and-overlays.md,full,,da29c95af5ef6aba,2026-12-28
+https://developer.dynatrace.com/design/components/content/TerminologyOverlay/a11y/,references/content-and-overlays.md,partial,Main accessibility rules used; attribute details left to the page,3f81ffe090c39c05,2026-12-28
+https://developer.dynatrace.com/design/components/content/TerminologyOverlay/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",6deadf33a4419ba6,2026-12-28
+https://developer.dynatrace.com/design/components/content/TerminologyOverlay/props/,references/strato-api/TerminologyOverlay.md,full,props generated from the installed type declarations,f2059d8c6f88633b,2026-12-28
+https://developer.dynatrace.com/design/components/content/TerminologyOverlay/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,35f33abd542f60f9,2026-12-28
+https://developer.dynatrace.com/design/components/content/Video/,references/content-and-overlays.md,partial,Key props only,2368bf1cf87c2ad5,2026-12-28
+https://developer.dynatrace.com/design/components/content/Video/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",28c0a98f467bc460,2026-12-28
+https://developer.dynatrace.com/design/components/content/Video/props/,references/strato-api/Video.md,full,props generated from the installed type declarations,a94403eadec2d40b,2026-12-28
+https://developer.dynatrace.com/design/components/content/Video/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,e96163eac3e78a3f,2026-12-28
+https://developer.dynatrace.com/design/components/core/components/AppRoot/,references/strato-foundations.md,full,,d14a9bf4e51be7f0,2026-12-28
+https://developer.dynatrace.com/design/components/core/components/AppRoot/props/,references/strato-api/AppRoot.md,full,props generated from the installed type declarations,fa10cfa0e1e3a73b,2026-12-28
+https://developer.dynatrace.com/design/components/core/components/FocusScope/,references/strato-foundations.md,partial,Purpose and gotchas; signature via strato-api/core-functions.md,20d4d6d9ae989c12,2026-12-28
+https://developer.dynatrace.com/design/components/core/components/FocusScope/props/,references/strato-api/FocusScope.md,full,props generated from the installed type declarations,90fb2c4e794fff1b,2026-12-28
+https://developer.dynatrace.com/design/components/core/components/OverlayContainer/,references/strato-foundations.md,partial,Purpose and gotchas; signature via strato-api/core-functions.md,72ae213dc5d81e46,2026-12-28
+https://developer.dynatrace.com/design/components/core/components/OverlayContainer/props/,references/strato-api/core-functions.md,full,props generated from the installed type declarations,88cc45025f6b0e34,2026-12-28
+https://developer.dynatrace.com/design/components/core/components/utils/getFirstFocusableChild/,,excluded,Exported only with underscore prefix (internal API); the file warns against underscore exports,1c7640606df6a73f,2026-12-28
+https://developer.dynatrace.com/design/components/core/components/utils/getLastFocusableChild/,,excluded,Exported only with underscore prefix (internal API); the file warns against underscore exports,ad0d57b8c438e0d0,2026-12-28
+https://developer.dynatrace.com/design/components/core/components/utils/isFocusable/,,excluded,Exported only with underscore prefix (internal API); the file warns against underscore exports,f9d6f4871a2a8f01,2026-12-28
+https://developer.dynatrace.com/design/components/core/components/utils/parseTime/,references/strato-foundations.md,partial,Purpose and gotchas; signature via strato-api/core-functions.md,2d643342273131f0,2026-12-28
+https://developer.dynatrace.com/design/components/core/hooks/useBreakpointProps/,references/strato-foundations.md,full,,b335f324ca3b679b,2026-12-28
+https://developer.dynatrace.com/design/components/core/hooks/useBreakpointProps/props/,references/strato-api/core-functions.md,full,props generated from the installed type declarations,bbc12a8e54e6298e,2026-12-28
+https://developer.dynatrace.com/design/components/core/hooks/useContainerBreakpoint/,references/strato-foundations.md,full,,6fbc19a34678fe3e,2026-12-28
+https://developer.dynatrace.com/design/components/core/hooks/useContainerSize/,references/strato-foundations.md,full,,36ffe19d0a0fba76,2026-12-28
+https://developer.dynatrace.com/design/components/core/hooks/useFocusRing/,references/strato-foundations.md,partial,Purpose and gotchas; signature via strato-api/core-functions.md,7464daa6352944c7,2026-12-28
+https://developer.dynatrace.com/design/components/core/hooks/useKeyboardShortcut/,references/strato-foundations.md,partial,Purpose and gotchas; signature via strato-api/core-functions.md,3d3ef0e9b6bb46fb,2026-12-28
+https://developer.dynatrace.com/design/components/core/hooks/useKeyboardShortcut/props/,references/strato-api/core-functions.md,full,props generated from the installed type declarations,66e59fbee2706202,2026-12-28
+https://developer.dynatrace.com/design/components/core/hooks/useMergeRefs/,references/strato-foundations.md,partial,Purpose and gotchas; signature via strato-api/core-functions.md,6ccbbab1d05e0df1,2026-12-28
+https://developer.dynatrace.com/design/components/core/hooks/useOverlayStacking/,references/strato-foundations.md,partial,Purpose and gotchas; signature via strato-api/core-functions.md,1ee5b69229363037,2026-12-28
+https://developer.dynatrace.com/design/components/core/hooks/usePrevious/,references/strato-foundations.md,partial,Purpose and gotchas; signature via strato-api/core-functions.md,3bdabe2d63f7f46f,2026-12-28
+https://developer.dynatrace.com/design/components/core/hooks/useRovingFocus/,references/strato-foundations.md,partial,Purpose and gotchas; signature via strato-api/core-functions.md,87cf6e27c9c9f05a,2026-12-28
+https://developer.dynatrace.com/design/components/core/hooks/useRovingFocus/props/,references/strato-api/core-functions.md,full,props generated from the installed type declarations,3347bb92a5b0513c,2026-12-28
+https://developer.dynatrace.com/design/components/editors/CodeEditor/,references/content-and-overlays.md,partial,"Folding, custom actions, server validation example left out",f942a6a14c8cbabd,2026-12-28
+https://developer.dynatrace.com/design/components/editors/CodeEditor/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",917de347fd8f8824,2026-12-28
+https://developer.dynatrace.com/design/components/editors/CodeEditor/props/,references/strato-api/CodeEditor.md,full,props generated from the installed type declarations,701b70f76786babe,2026-12-28
+https://developer.dynatrace.com/design/components/editors/CodeEditor/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,6931f9da351fdda1,2026-12-28
+https://developer.dynatrace.com/design/components/editors/DQLEditor/,references/content-and-overlays.md,partial,"Folding, custom actions, lint gutter options left out",d21604ec7a90b9fd,2026-12-28
+https://developer.dynatrace.com/design/components/editors/DQLEditor/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",c05c79a8924b5eda,2026-12-28
+https://developer.dynatrace.com/design/components/editors/DQLEditor/props/,references/strato-api/DQLEditor.md,full,props generated from the installed type declarations,df9fb44ecd5dbffa,2026-12-28
+https://developer.dynatrace.com/design/components/editors/DQLEditor/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,172c5f47505df6b5,2026-12-28
+https://developer.dynatrace.com/design/components/filters/FilterBar/,references/filters.md,partial,Custom filter item covered as rules without example,599b732acefa10af,2026-12-28
+https://developer.dynatrace.com/design/components/filters/FilterBar/a11y/,references/filters.md,partial,Main accessibility rules used; attribute details left to the page,eda131c57ba32db2,2026-12-28
+https://developer.dynatrace.com/design/components/filters/FilterBar/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",2ce6409cc344906f,2026-12-28
+https://developer.dynatrace.com/design/components/filters/FilterBar/props/,references/strato-api/FilterBar.md,full,props generated from the installed type declarations,4f133469370c5215,2026-12-28
+https://developer.dynatrace.com/design/components/filters/FilterBar/usage/,references/filters.md,partial,Decision rules used; detailed content guidelines and wording examples left out,fafdb7a19b88be1f,2026-12-28
+https://developer.dynatrace.com/design/components/filters/FilterComposition/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",4afa06b567e0549a,2026-12-28
+https://developer.dynatrace.com/design/components/filters/FilterField/,references/filters.md,partial,"Validation, suggestions, conversion, options covered; custom types, statement validation, nested keys and insertion strategies only named or left out",64989f49e7fb067f,2026-12-28
+https://developer.dynatrace.com/design/components/filters/FilterField/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",0255cfb01c76df21,2026-12-28
+https://developer.dynatrace.com/design/components/filters/FilterField/props/,references/strato-api/FilterField.md,full,props generated from the installed type declarations,09de6b31d7a8d1cb,2026-12-28
+https://developer.dynatrace.com/design/components/filters/FilterField/usage/,references/filters.md,partial,Decision rules used; detailed content guidelines and wording examples left out,8559937adf44b6f2,2026-12-28
+https://developer.dynatrace.com/design/components/filters/SegmentSelector/,references/filters.md,full,,2c43b3c31994b658,2026-12-28
+https://developer.dynatrace.com/design/components/filters/SegmentSelector/a11y/,references/filters.md,partial,Main accessibility rules used; attribute details left to the page,7927e6d60b44c293,2026-12-28
+https://developer.dynatrace.com/design/components/filters/SegmentSelector/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",5afab95ad5f68d5b,2026-12-28
+https://developer.dynatrace.com/design/components/filters/SegmentSelector/props/,references/strato-api/SegmentSelector.md,full,props generated from the installed type declarations,f4f98db3a4878f90,2026-12-28
+https://developer.dynatrace.com/design/components/filters/SegmentSelector/usage/,references/filters.md,partial,Decision rules used; detailed content guidelines and wording examples left out,3a7134c191546f5a,2026-12-28
+https://developer.dynatrace.com/design/components/filters/SpaceSelector/,references/filters.md,full,,a786f55d55ec60e7,2026-12-28
+https://developer.dynatrace.com/design/components/filters/SpaceSelector/a11y/,references/filters.md,partial,Main accessibility rules used; attribute details left to the page,9077b1cb54dbb486,2026-12-28
+https://developer.dynatrace.com/design/components/filters/SpaceSelector/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",4b145d3725f93779,2026-12-28
+https://developer.dynatrace.com/design/components/filters/SpaceSelector/props/,references/strato-api/SpaceSelector.md,full,props generated from the installed type declarations,e55a92d1b47c130b,2026-12-28
+https://developer.dynatrace.com/design/components/filters/SpaceSelector/usage/,references/filters.md,partial,Decision rules used; detailed content guidelines and wording examples left out,0089424d5da7c2a2,2026-12-28
+https://developer.dynatrace.com/design/components/filters/TimeframeSelector/,references/filters.md,full,,7c5461819d84bb0e,2026-12-28
+https://developer.dynatrace.com/design/components/filters/TimeframeSelector/a11y/,references/filters.md,partial,Main accessibility rules used; attribute details left to the page,370bb9091351136b,2026-12-28
+https://developer.dynatrace.com/design/components/filters/TimeframeSelector/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",f15c7c68993e1788,2026-12-28
+https://developer.dynatrace.com/design/components/filters/TimeframeSelector/props/,references/strato-api/TimeframeSelector.md,full,props generated from the installed type declarations,a2ff975dc0bad08b,2026-12-28
+https://developer.dynatrace.com/design/components/filters/TimeframeSelector/usage/,references/filters.md,partial,Decision rules used; detailed content guidelines and wording examples left out,b7ed0d1f470cca21,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Checkbox/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,fb197f72cb870c66,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Checkbox/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",14f6288c125763f2,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Checkbox/props/,references/strato-api/Checkbox.md,full,props generated from the installed type declarations,dcdd1e85120d794b,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Checkbox/usage/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",9897e3e616309fd7,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Combobox/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,e1706a78a2669059,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Combobox/a11y/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",b390e4ff2a28d2e2,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Combobox/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",18e5d7fef0831a46,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Combobox/props/,references/strato-api/Combobox.md,full,props generated from the installed type declarations,b1a3dcdd26548ab8,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Combobox/usage/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",d6bc01478a632452,2026-12-28
+https://developer.dynatrace.com/design/components/forms/DateTimePicker/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,5022d3ad214fd4ee,2026-12-28
+https://developer.dynatrace.com/design/components/forms/DateTimePicker/a11y/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",86b824fb639c82e6,2026-12-28
+https://developer.dynatrace.com/design/components/forms/DateTimePicker/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",e8dd9870aaeefbf1,2026-12-28
+https://developer.dynatrace.com/design/components/forms/DateTimePicker/props/,references/strato-api/DateTimePicker.md,full,props generated from the installed type declarations,802e271e33b0cea6,2026-12-28
+https://developer.dynatrace.com/design/components/forms/DateTimePicker/usage/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",d8d5a6fffd2caded,2026-12-28
+https://developer.dynatrace.com/design/components/forms/FieldSet/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,c89b9b63a5d4c691,2026-12-28
+https://developer.dynatrace.com/design/components/forms/FieldSet/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",d9977c1c715446b3,2026-12-28
+https://developer.dynatrace.com/design/components/forms/FieldSet/props/,references/strato-api/FieldSet.md,full,props generated from the installed type declarations,664d7348c53ad396,2026-12-28
+https://developer.dynatrace.com/design/components/forms/FormField/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,2f75a2a4a346b385,2026-12-28
+https://developer.dynatrace.com/design/components/forms/FormField/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",94a3fe0268729c08,2026-12-28
+https://developer.dynatrace.com/design/components/forms/FormField/props/,references/strato-api/FormField.md,full,props generated from the installed type declarations,568f31fcf1f3eaf4,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Label/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,2bdb88ed96e3d739,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Label/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",d28491017dd0053e,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Label/props/,references/strato-api/Label.md,full,props generated from the installed type declarations,556adff6977a57d8,2026-12-28
+https://developer.dynatrace.com/design/components/forms/NumberInput/,references/forms.md,full,Deprecated; replacement NumberInputV2 documented,b16a64eaaf318111,2026-12-28
+https://developer.dynatrace.com/design/components/forms/NumberInput/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",cc5cc301584b8a67,2026-12-28
+https://developer.dynatrace.com/design/components/forms/NumberInput/props/,references/strato-api/NumberInput.md,full,props generated from the installed type declarations,fe179b9d13777c9b,2026-12-28
+https://developer.dynatrace.com/design/components/forms/NumberInputV2/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,b685c382cb3d487a,2026-12-28
+https://developer.dynatrace.com/design/components/forms/NumberInputV2/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",540819b0bdbc16d5,2026-12-28
+https://developer.dynatrace.com/design/components/forms/NumberInputV2/migrationGuide/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,4bf564bc74444cbb,2026-12-28
+https://developer.dynatrace.com/design/components/forms/NumberInputV2/props/,references/strato-api/NumberInputV2.md,full,props generated from the installed type declarations,3e4edcac6aad7be1,2026-12-28
+https://developer.dynatrace.com/design/components/forms/NumberInputV2/usage/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",34867c5888ddbf94,2026-12-28
+https://developer.dynatrace.com/design/components/forms/PasswordInput/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,5bf783a9c5f422ab,2026-12-28
+https://developer.dynatrace.com/design/components/forms/PasswordInput/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",98745b8a0ccc2152,2026-12-28
+https://developer.dynatrace.com/design/components/forms/PasswordInput/props/,references/strato-api/PasswordInput.md,full,props generated from the installed type declarations,73f87f1a329d0a6c,2026-12-28
+https://developer.dynatrace.com/design/components/forms/PasswordInput/usage/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",90da80bf7cfd3dc9,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Radio/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,cc7932dd1a04ae6c,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Radio/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",6cdd9257516c0400,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Radio/props/,references/strato-api/Radio.md,full,props generated from the installed type declarations,a8200c26f5865116,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Radio/usage/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",ac872c7907381023,2026-12-28
+https://developer.dynatrace.com/design/components/forms/SearchInput/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,de3cae6554db04d0,2026-12-28
+https://developer.dynatrace.com/design/components/forms/SearchInput/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",02ddd38edb8affcb,2026-12-28
+https://developer.dynatrace.com/design/components/forms/SearchInput/props/,references/strato-api/SearchInput.md,full,props generated from the installed type declarations,d87f08420930d0cc,2026-12-28
+https://developer.dynatrace.com/design/components/forms/SearchInput/usage/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",a0c8111d9e40ed14,2026-12-28
+https://developer.dynatrace.com/design/components/forms/SecretInput/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,cc633053bec83a22,2026-12-28
+https://developer.dynatrace.com/design/components/forms/SecretInput/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",1fc33e384b51ab1c,2026-12-28
+https://developer.dynatrace.com/design/components/forms/SecretInput/props/,references/strato-api/SecretInput.md,full,props generated from the installed type declarations,a87be920093c586a,2026-12-28
+https://developer.dynatrace.com/design/components/forms/SecretInput/usage/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",524cb9b85134966e,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Select/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,9720182c4060292a,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Select/a11y/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",cff879d2f88edb30,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Select/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",eaa917226c6a778a,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Select/props/,references/strato-api/Select.md,full,props generated from the installed type declarations,6eadcf85a3d583b4,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Select/usage/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",4c3d92ed6c3270f8,2026-12-28
+https://developer.dynatrace.com/design/components/forms/SelectionCards/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,adca806c674f4dcc,2026-12-28
+https://developer.dynatrace.com/design/components/forms/SelectionCards/a11y/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",7f74ee0d714aa24c,2026-12-28
+https://developer.dynatrace.com/design/components/forms/SelectionCards/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",abf63d8294008fa0,2026-12-28
+https://developer.dynatrace.com/design/components/forms/SelectionCards/props/,references/strato-api/SelectionCards.md,full,props generated from the installed type declarations,73072184fb015b31,2026-12-28
+https://developer.dynatrace.com/design/components/forms/SelectionCards/usage/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",a504daa32b6f7fa4,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Switch/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,33390ccef1fbadd8,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Switch/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",a619f5a98ee21d04,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Switch/props/,references/strato-api/Switch.md,full,props generated from the installed type declarations,9ecfbf1c371a765b,2026-12-28
+https://developer.dynatrace.com/design/components/forms/Switch/usage/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",6af40a21bcc25ce2,2026-12-28
+https://developer.dynatrace.com/design/components/forms/TextArea/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,cdbb64d7f0fa4baf,2026-12-28
+https://developer.dynatrace.com/design/components/forms/TextArea/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",cba02c3607b07a1a,2026-12-28
+https://developer.dynatrace.com/design/components/forms/TextArea/props/,references/strato-api/TextArea.md,full,props generated from the installed type declarations,8f136a59682bc137,2026-12-28
+https://developer.dynatrace.com/design/components/forms/TextArea/usage/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",3549c893d3faae6b,2026-12-28
+https://developer.dynatrace.com/design/components/forms/TextInput/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,74b541e1f06213c6,2026-12-28
+https://developer.dynatrace.com/design/components/forms/TextInput/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",75f0e7c74e1ca26f,2026-12-28
+https://developer.dynatrace.com/design/components/forms/TextInput/props/,references/strato-api/TextInput.md,full,props generated from the installed type declarations,55dd9f3d80a58721,2026-12-28
+https://developer.dynatrace.com/design/components/forms/TextInput/usage/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",09a5e3a69144dcd4,2026-12-28
+https://developer.dynatrace.com/design/components/forms/ToggleButtonGroup/,references/forms.md,partial,Choice and gotchas; variants and full prop list via strato-api,85bb6d9e92c3e6a1,2026-12-28
+https://developer.dynatrace.com/design/components/forms/ToggleButtonGroup/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",3b95a1e63b8b6437,2026-12-28
+https://developer.dynatrace.com/design/components/forms/ToggleButtonGroup/props/,references/strato-api/ToggleButtonGroup.md,full,props generated from the installed type declarations,38b8564f909ec002,2026-12-28
+https://developer.dynatrace.com/design/components/forms/ToggleButtonGroup/usage/,references/forms.md,partial,"Selection, text, and behavior rules condensed; component-specific details omitted",0cf48451ec67a98b,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/AppHeader/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",3371f6e2f59049e5,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/AppHeader/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",0619ca535af5887b,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/AppHeader/props/,references/strato-api/AppHeader.md,full,props generated from the installed type declarations,6b218a131ad5b83f,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/AppHeader/usage/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",393d55e336f54348,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Container/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",f1ff41c0edc193e8,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Container/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",aaae156397f931c3,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Container/props/,references/strato-api/Container.md,full,props generated from the installed type declarations,c1f1ce15177e067f,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Container/usage/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",c827822d74f6c708,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Divider/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",2385d90bffb169e5,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Divider/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",058eb388f1c64b6f,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Divider/props/,references/strato-api/Divider.md,full,props generated from the installed type declarations,a2517e9d9443251e,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Flex/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",3bb8679ed06f0c47,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Flex/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",9ae6f633f22da848,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Flex/props/,references/strato-api/Flex.md,full,props generated from the installed type declarations,49b3d1b844be7796,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Grid/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",79baae0b46a88215,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Grid/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",7fa0430238384fa2,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Grid/props/,references/strato-api/Grid.md,full,props generated from the installed type declarations,71e82029dec0075c,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/HelpMenu/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",1c3fe06f7a64c837,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/HelpMenu/a11y/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",27a9468645a636bb,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/HelpMenu/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",5db30b3667f6ca70,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/HelpMenu/props/,references/strato-api/HelpMenu.md,full,props generated from the installed type declarations,816587b49960ea6d,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/HelpMenu/usage/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",f0a0fe446977762d,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/InputGroup/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",e04bed68e1a2e600,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/InputGroup/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",ceb2fe92eb8b8e4c,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/InputGroup/props/,references/strato-api/InputGroup.md,full,props generated from the installed type declarations,93a42be57b22294a,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/InputGroup/usage/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",e1dc6842837d0b04,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Page/,references/layout-and-navigation.md,partial,Deprecated; only the migration mapping to PageLayout,87932c4dd713bf89,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Page/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",202291fa453befc1,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Page/props/,references/strato-api/Page.md,full,props generated from the installed type declarations,d6bc7cd3e8fb8878,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Page/usage/,references/layout-and-navigation.md,partial,Deprecated; only the migration mapping to PageLayout,eca7f2c67e303a70,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/PageLayout/,references/layout-and-navigation.md,full,,6dcef33d987624c8,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/PageLayout/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",92fc5458a2faf574,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/PageLayout/migration/,references/layout-and-navigation.md,full,,e8a3b09c41bc29f4,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/PageLayout/props/,references/strato-api/PageLayout.md,full,props generated from the installed type declarations,3819521639df13ec,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/PageLayout/usage/,references/layout-and-navigation.md,full,,eafac95bf46ba7b2,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/ResponsiveGrid/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",1ea1e326a62a0fe3,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/ResponsiveGrid/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",6d0a0b8ca513390c,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/ResponsiveGrid/props/,references/strato-api/ResponsiveGrid.md,full,props generated from the installed type declarations,fcda7d38ae5e98dd,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Surface/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",94eb56c742ec3b0b,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Surface/a11y/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",f7a60d32c274f677,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Surface/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",25e82ea324e9cdeb,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Surface/props/,references/strato-api/Surface.md,full,props generated from the installed type declarations,173cd4d0e8e5b420,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/Surface/usage/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",faede2188a1dfe97,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/TitleBar/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",57bf0ae6dec4e26c,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/TitleBar/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",c463f5735b3a45ed,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/TitleBar/props/,references/strato-api/TitleBar.md,full,props generated from the installed type declarations,4f6a8e5cc94cf419,2026-12-28
+https://developer.dynatrace.com/design/components/layouts/hooks/useBreakpoint/,references/strato-foundations.md,full,,39c12e9a429dd898,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/AppLink/,references/layout-and-navigation.md,full,,5826178a2657e9c9,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/AppLink/props/,references/strato-api/AppLink.md,full,props generated from the installed type declarations,70b4ac78e3cbd55e,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/Breadcrumbs/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",01bd0f514d7daf7f,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/Breadcrumbs/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",71b12538fdf339cd,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/Breadcrumbs/props/,references/strato-api/Breadcrumbs.md,full,props generated from the installed type declarations,5ae5bfc384478969,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/Breadcrumbs/usage/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",d5c4c7af503c1b2f,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/Menu/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",c22b383fca54be30,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/Menu/a11y/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",76b17c5a7d797188,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/Menu/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",2de45626b3744d2b,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/Menu/props/,references/strato-api/Menu.md,full,props generated from the installed type declarations,620dac8e1f71130c,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/Menu/usage/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",3d4e267cb2430254,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/Stepper/,references/forms.md,partial,"Creation, validation, refusal covered; persist option, custom layouts, and store actions only in strato-api",d8b437ce2d01d22a,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/Stepper/a11y/,references/forms.md,partial,Only structural rules; keyboard details omitted,c77c961252c126fc,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/Stepper/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",bd469d8d2994f322,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/Stepper/props/,references/strato-api/Stepper.md,full,props generated from the installed type declarations,6fa13c6390978e96,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/Tabs/,references/layout-and-navigation.md,partial,"Decisions, defaults, and patterns; variants and full prop list via strato-api",6aeb5048e7b4586f,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/Tabs/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",08db3efb43bc3141,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/Tabs/props/,references/strato-api/Tabs.md,full,props generated from the installed type declarations,ceb9297c540bfa82,2026-12-28
+https://developer.dynatrace.com/design/components/navigation/Tabs/usage/,references/layout-and-navigation.md,partial,Choice rules only,d97734f23ec6a736,2026-12-28
+https://developer.dynatrace.com/design/components/notifications/NotificationSettings/,references/content-and-overlays.md,partial,"Purpose, hook and scopes; no example",d5c5a5d60dda0b50,2026-12-28
+https://developer.dynatrace.com/design/components/notifications/NotificationSettings/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",094204e8e60087b6,2026-12-28
+https://developer.dynatrace.com/design/components/notifications/NotificationSettings/props/,references/strato-api/NotificationSettings.md,full,props generated from the installed type declarations,a1dbd8a9f514a24b,2026-12-28
+https://developer.dynatrace.com/design/components/notifications/Toast/,references/content-and-overlays.md,full,,6d04c02724f97762,2026-12-28
+https://developer.dynatrace.com/design/components/notifications/Toast/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",c5601b9898b6cfd7,2026-12-28
+https://developer.dynatrace.com/design/components/notifications/Toast/props/,references/strato-api/notifications-functions.md,full,props generated from the installed type declarations,3e67d99cef88add2,2026-12-28
+https://developer.dynatrace.com/design/components/notifications/Toast/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,db173826998ae00f,2026-12-28
+https://developer.dynatrace.com/design/components/overlays/Modal/,references/content-and-overlays.md,full,,c26b87190079e536,2026-12-28
+https://developer.dynatrace.com/design/components/overlays/Modal/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",b51e871201336afe,2026-12-28
+https://developer.dynatrace.com/design/components/overlays/Modal/props/,references/strato-api/Modal.md,full,props generated from the installed type declarations,ef6719c07208f7af,2026-12-28
+https://developer.dynatrace.com/design/components/overlays/Modal/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,0d10b72e43e58e7a,2026-12-28
+https://developer.dynatrace.com/design/components/overlays/Overlay/,references/content-and-overlays.md,full,,c42210396491ecc8,2026-12-28
+https://developer.dynatrace.com/design/components/overlays/Overlay/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",bd28695e2d63e07f,2026-12-28
+https://developer.dynatrace.com/design/components/overlays/Overlay/props/,references/strato-api/Overlay.md,full,props generated from the installed type declarations,0699f80355e5f556,2026-12-28
+https://developer.dynatrace.com/design/components/overlays/Sheet/,references/content-and-overlays.md,full,,0ad7efe667ffa2f3,2026-12-28
+https://developer.dynatrace.com/design/components/overlays/Sheet/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",9ea07c226629bbc9,2026-12-28
+https://developer.dynatrace.com/design/components/overlays/Sheet/props/,references/strato-api/Sheet.md,full,props generated from the installed type declarations,aeb73060d2d3b9a6,2026-12-28
+https://developer.dynatrace.com/design/components/overlays/Tooltip/,references/content-and-overlays.md,full,,e53ff9bf3dec550c,2026-12-28
+https://developer.dynatrace.com/design/components/overlays/Tooltip/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",619704e1a8ae01e2,2026-12-28
+https://developer.dynatrace.com/design/components/overlays/Tooltip/props/,references/strato-api/Tooltip.md,full,props generated from the installed type declarations,1567f1ab1e36b1d6,2026-12-28
+https://developer.dynatrace.com/design/components/overlays/Tooltip/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,776e14ffaf5df65e,2026-12-28
+https://developer.dynatrace.com/design/components/tables/DataTable/,references/tables.md,partial,"Behavior, column types, state, actions covered; gantt annotations header, custom column menus, behavior tracking and the full demo gallery only in strato-api",6b69654efdf4987f,2026-12-28
+https://developer.dynatrace.com/design/components/tables/DataTable/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",6d222e054074a4d4,2026-12-28
+https://developer.dynatrace.com/design/components/tables/DataTable/props/,references/strato-api/DataTable.md,full,props generated from the installed type declarations,a228ea034d92b6bb,2026-12-28
+https://developer.dynatrace.com/design/components/tables/DataTable/usage/,references/tables.md,partial,Decision rules used; detailed content guidelines and wording examples left out,36e7661834d700b2,2026-12-28
+https://developer.dynatrace.com/design/components/tables/SimpleTable/,references/tables.md,full,,75e981faa3ca6791,2026-12-28
+https://developer.dynatrace.com/design/components/tables/SimpleTable/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",481a5ea335ac3f0e,2026-12-28
+https://developer.dynatrace.com/design/components/tables/SimpleTable/props/,references/strato-api/SimpleTable.md,full,props generated from the installed type declarations,78769e8c248d59e0,2026-12-28
+https://developer.dynatrace.com/design/components/tables/SimpleTable/usage/,references/tables.md,partial,Decision rules used; detailed content guidelines and wording examples left out,a5cb9f0f6fda7dfa,2026-12-28
+https://developer.dynatrace.com/design/components/tables/convertToColumns/,references/tables.md,full,,b6da407cfb8ad420,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Blockquote/,references/content-and-overlays.md,partial,Purpose and key props only,56038167fbbb6e10,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Blockquote/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",e22bdbc0d4be226f,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Blockquote/props/,references/strato-api/Blockquote.md,full,props generated from the installed type declarations,7037c395fdec68b9,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Code/,references/content-and-overlays.md,partial,Purpose and key props only,6655b7c72a9b39e2,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Code/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",28f7dac9ee4463c0,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Code/props/,references/strato-api/Code.md,full,props generated from the installed type declarations,98082270c9251fa6,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Emphasis/,references/content-and-overlays.md,partial,Purpose and key props only,0fbbf7301fccc015,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Emphasis/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",1275a711ffb02d05,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Emphasis/props/,references/strato-api/Emphasis.md,full,props generated from the installed type declarations,ac8b9d9ac1f4bc36,2026-12-28
+https://developer.dynatrace.com/design/components/typography/ExternalLink/,references/content-and-overlays.md,partial,Purpose and key props only,e17c88e27ff12e0c,2026-12-28
+https://developer.dynatrace.com/design/components/typography/ExternalLink/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",c777f9d32ea07d3a,2026-12-28
+https://developer.dynatrace.com/design/components/typography/ExternalLink/props/,references/strato-api/ExternalLink.md,full,props generated from the installed type declarations,a0ee41a5c280b8b1,2026-12-28
+https://developer.dynatrace.com/design/components/typography/ExternalLink/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,304e0676468ef48a,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Heading/,references/content-and-overlays.md,partial,Purpose and key props only,66db8debfd552225,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Heading/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",0c006ee42f47ddcb,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Heading/props/,references/strato-api/Heading.md,full,props generated from the installed type declarations,d36d7c8c0c2b79bf,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Highlight/,references/content-and-overlays.md,partial,Purpose and key props only,a97209bcdad9be58,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Highlight/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",78e048e32f74d350,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Highlight/props/,references/strato-api/Highlight.md,full,props generated from the installed type declarations,7d699d4f0a224c93,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Link/,references/content-and-overlays.md,partial,Purpose and key props only,e4b57b4bcffb3fe6,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Link/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",54294d1e17e0b767,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Link/props/,references/strato-api/Link.md,full,props generated from the installed type declarations,f5d19bf42ffb6c17,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Link/usage/,references/content-and-overlays.md,partial,Decision rules used; detailed content guidelines and wording examples left out,5be9a6f23bb69f0b,2026-12-28
+https://developer.dynatrace.com/design/components/typography/List/,references/content-and-overlays.md,partial,Purpose and key props only,9994678ca7d1f5a2,2026-12-28
+https://developer.dynatrace.com/design/components/typography/List/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",9a935a7cd9f7af82,2026-12-28
+https://developer.dynatrace.com/design/components/typography/List/props/,references/strato-api/List.md,full,props generated from the installed type declarations,20237ffd577b5b5b,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Paragraph/,references/content-and-overlays.md,partial,Purpose and key props only,eb795d6168ad89b9,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Paragraph/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",8ef816a45ad8dea2,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Paragraph/props/,references/strato-api/Paragraph.md,full,props generated from the installed type declarations,4eebcee4575d4c74,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Strikethrough/,references/content-and-overlays.md,partial,Purpose and key props only,f38172a8e6fbb74b,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Strikethrough/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",0f7da1b8a00e0d14,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Strikethrough/props/,references/strato-api/Strikethrough.md,full,props generated from the installed type declarations,9f06e0f40153fa1f,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Strong/,references/content-and-overlays.md,partial,Purpose and key props only,99e6405fc4d85709,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Strong/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",66ea7a345cef9533,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Strong/props/,references/strato-api/Strong.md,full,props generated from the installed type declarations,85d0e90571d8310a,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Text/,references/content-and-overlays.md,partial,Purpose and key props only,df6688dfa81b1702,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Text/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",b3f7eb7fb486b57c,2026-12-28
+https://developer.dynatrace.com/design/components/typography/Text/props/,references/strato-api/Text.md,full,props generated from the installed type declarations,c2f13d2c5c80f86f,2026-12-28
+https://developer.dynatrace.com/design/components/typography/TextEllipsis/,references/content-and-overlays.md,partial,Purpose and key props only,1d87a6e0528d562f,2026-12-28
+https://developer.dynatrace.com/design/components/typography/TextEllipsis/changelog/,,excluded,"release history of one component; current props and deprecations are generated from the installed types, removals are in migration.md",8d96000f899dbfa3,2026-12-28
+https://developer.dynatrace.com/design/components/typography/TextEllipsis/props/,references/strato-api/TextEllipsis.md,full,props generated from the installed type declarations,3c3d453be6425b9b,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/,references/charts.md,excluded,Index page that only lists its child pages,201c44c5549c2dc1,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/AnnotationsChart/,references/charts.md,partial,"Track and marker basics; tooltip arguments, symbol color, overflow, user actions left out",9f17e9793dde62ac,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/AnnotationsChart/props/,references/strato-api/AnnotationsChart.md,full,props generated from the installed type declarations,e9635a03aad5c0d2,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/CategoricalBarChart/,references/charts.md,partial,"Axis maxSize and tickLabelLayout, tooltip composition left to strato-api",63dca194ff22312d,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/CategoricalBarChart/props/,references/strato-api/CategoricalBarChart.md,full,props generated from the installed type declarations,b4c58225f48e81f4,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/ChartColoring/,references/charts.md,partial,"Precedence, main palettes, rules covered; not every palette name listed",940208e712d6d5cd,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/ChartInteractions/,references/charts.md,full,,1d8447ab1f417531,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/ChartStates/,references/charts.md,full,,583cdbb3700146f4,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/DonutChart/,references/charts.md,full,,804f0d4f9dd39df8,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/DonutChart/props/,references/strato-api/DonutChart.md,full,props generated from the installed type declarations,53cf7cfe72db04fc,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/GaugeChart/,references/charts.md,full,,5666af8002de464c,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/GaugeChart/props/,references/strato-api/GaugeChart.md,full,props generated from the installed type declarations,889e66b4dc75bdc8,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/HistogramChart/,references/charts.md,partial,"Uneven and overlapping bins, multiple y-axes left out",018e5b7a941bce02,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/HistogramChart/props/,references/strato-api/HistogramChart.md,full,props generated from the installed type declarations,ad7f497d3eaf8c7a,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/HoneycombChart/,references/charts.md,partial,"Label fallback behavior, ColoredRange example and toolbar tracking left out",2e193c8ab0248433,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/HoneycombChart/props/,references/strato-api/HoneycombChart.md,full,props generated from the installed type declarations,ce0869028d4d9f05,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/MeterBarChart/,references/charts.md,partial,Tooltip payload and size values left out,2e829788d8e95f47,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/MeterBarChart/props/,references/strato-api/MeterBarChart.md,full,props generated from the installed type declarations,2da6694bd87538cf,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/MultiMeterBarChart/,references/charts.md,partial,Segments and legend only; tooltip payload and size left out,1d394eb2fe33c836,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/MultiMeterBarChart/props/,references/strato-api/MultiMeterBarChart.md,full,props generated from the installed type declarations,ae9afd68cc50380a,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/PieChart/,references/charts.md,full,,4ce471fc79ec7d97,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/PieChart/props/,references/strato-api/PieChart.md,full,props generated from the installed type declarations,daad09c98a2e406c,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/ShareChartConfig/,references/charts.md,full,,bb62e55fe0456a56,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/SingleValue/,references/charts.md,partial,Sparkline thresholds and grid accessor examples only named,51d2aa40935ed8e3,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/SingleValue/props/,references/strato-api/SingleValue.md,full,props generated from the installed type declarations,f6d2ef9938442e8c,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/Sparkline/,references/charts.md,partial,"Named with data shape and thresholds; scale, context values, axes only in strato-api",eb1b664b73e92d4c,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/Sparkline/props/,references/strato-api/Sparkline.md,full,props generated from the installed type declarations,722edcc6c3f275fe,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/TimeseriesChart/,references/charts.md,partial,"Band series, custom tooltip composition, toolbar tracking attributes only named; details in strato-api",6cbee0428e374b98,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/TimeseriesChart/props/,references/strato-api/TimeseriesChart.md,full,props generated from the installed type declarations,79b1f629c87ad8ff,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/TopList/,references/charts.md,full,,8adfc0762824d609,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/TopList/props/,references/strato-api/TopList.md,full,props generated from the installed type declarations,9e98719c726d5b27,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/TreeMap/,references/charts.md,full,,b2cf0dab0af65429,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/TreeMap/props/,references/strato-api/TreeMap.md,full,props generated from the installed type declarations,e27020ea9bad09e2,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/XYChart-AreaSeries/,references/charts.md,partial,Accessor patterns only,8bfc255630f3a5a1,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/XYChart-AreaSeries/props/,references/strato-api/XYChart.md,full,props generated from the installed type declarations,9c78ecbc09a609f8,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/XYChart-BarSeries/,references/charts.md,partial,"Accessor patterns summarized; floating, range and waterfall variants left out",b6aad2c1edbdf1c6,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/XYChart-BarSeries/props/,references/strato-api/XYChart.md,full,props generated from the installed type declarations,9d03a41d20315e1d,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/XYChart-DotSeries/,references/charts.md,partial,Accessor patterns only,927697757c9ad9cd,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/XYChart-DotSeries/props/,references/strato-api/XYChart.md,full,props generated from the installed type declarations,bf47199bc88286cb,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/XYChart-LineSeries/,references/charts.md,partial,Accessor patterns only,d9d8c7ea60fd16e7,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/XYChart-LineSeries/props/,references/strato-api/XYChart.md,full,props generated from the installed type declarations,ff888a640f0d6871,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/XYChart-RectSeries/,references/charts.md,full,,2b6a4c5bc5ef9e99,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/XYChart-RectSeries/props/,references/strato-api/XYChart.md,full,props generated from the installed type declarations,7b91053777dd06e5,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/XYChart/,references/charts.md,partial,"Axes, series, zoom, tooltip rules covered; crosshair, mirrored axes, infinite zoom example left out",46844fe32006b3ce,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/XYChart/props/,references/strato-api/XYChart.md,full,props generated from the installed type declarations,b4a4595d8f5984cc,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/charts/convertToTimeseries/,references/charts.md,full,,bd0e81af9e025680,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/geo-maps/BaseLayer/,references/geo-maps.md,full,,9862c230d6076e28,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/geo-maps/BaseLayer/props/,references/strato-api/BaseLayer.md,full,props generated from the installed type declarations,0b887644ab59009f,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/geo-maps/BubbleLayer/,references/geo-maps.md,full,,96da720554378348,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/geo-maps/BubbleLayer/props/,references/strato-api/BubbleLayer.md,full,props generated from the installed type declarations,63c70713dbaf8c86,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/geo-maps/ChoroplethLayer/,references/geo-maps.md,full,,5bb3663137a9e165,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/geo-maps/ChoroplethLayer/props/,references/strato-api/ChoroplethLayer.md,full,props generated from the installed type declarations,6cd58667283d5dcb,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/geo-maps/ConnectionLayer/,references/geo-maps.md,full,,f1562316c3d2d9f7,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/geo-maps/ConnectionLayer/props/,references/strato-api/ConnectionLayer.md,full,props generated from the installed type declarations,befdbbe8fa7908b1,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/geo-maps/DotLayer/,references/geo-maps.md,full,,197c2c31b163a4c0,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/geo-maps/DotLayer/props/,references/strato-api/DotLayer.md,full,props generated from the installed type declarations,711aa60a0be03cd4,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/geo-maps/MapView/,references/geo-maps.md,full,,217e860cea890d76,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/geo-maps/MapView/BrowserLimitation/,references/geo-maps.md,full,,b438fb30d3cc52c6,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/geo-maps/MapView/ChartInteractions/,references/geo-maps.md,partial,Slots and ref covered; zoom level table and conditional layers left out,1666fa4f55c73f78,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/geo-maps/MapView/ChartStates/,references/geo-maps.md,full,,6b4b592ab23bf2ed,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/geo-maps/MapView/ColorConfiguration/,references/geo-maps.md,full,,217f721eb8b690a1,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/geo-maps/MapView/Tooltip/,references/geo-maps.md,partial,Render function covered; TooltipAtoms template not described because it is deprecated,0b198e52e1fd664c,2026-12-28
+https://developer.dynatrace.com/design/data-visualizations/geo-maps/MapView/props/,references/strato-api/MapView.md,full,props generated from the installed type declarations,24bddea388753322,2026-12-28
+https://developer.dynatrace.com/design/design-tokens/,references/strato-foundations.md,full,,451df5528184dab2,2026-12-28
+https://developer.dynatrace.com/design/design-tokens/Animations/,references/strato-foundations.md,partial,Token names; durations and easing values not listed,919cd54cdcc5a83a,2026-12-28
+https://developer.dynatrace.com/design/design-tokens/Borders/,references/strato-foundations.md,full,,a5f0e1dc3b08f169,2026-12-28
+https://developer.dynatrace.com/design/design-tokens/BoxShadows/,references/strato-foundations.md,partial,Token names; values not listed,605bc79bd244fb11,2026-12-28
+https://developer.dynatrace.com/design/design-tokens/Breakpoints/,references/strato-foundations.md,full,,49c3f7ebe41e0c95,2026-12-28
+https://developer.dynatrace.com/design/design-tokens/Colors/,references/strato-foundations.md,partial,Complete naming scheme and roles; resolved values and chart palettes not listed,17f7c8aeac3b1a91,2026-12-28
+https://developer.dynatrace.com/design/design-tokens/Elevations/,references/strato-foundations.md,full,,11f6d288da2284be,2026-12-28
+https://developer.dynatrace.com/design/design-tokens/Spacings/,references/strato-foundations.md,full,,c732e7e69f9e7462,2026-12-28
+https://developer.dynatrace.com/design/design-tokens/Typography/,references/strato-foundations.md,partial,Token structure only; values not listed,c77835bef7c6baf9,2026-12-28
+https://developer.dynatrace.com/design/foundations/,references/strato-foundations.md,full,Index page,c02debfb65cefa6a,2026-12-28
+https://developer.dynatrace.com/design/foundations/accessibility/,references/strato-foundations.md,full,,abf07f90c6493dc1,2026-12-28
+https://developer.dynatrace.com/design/foundations/content-checklist/,references/ux-standards.md,partial,Rules condensed; links to the external Dynatrace style guide not followed,2181577848c53bb7,2026-12-28
+https://developer.dynatrace.com/design/foundations/data-visualization-basics/,references/charts.md,partial,"Not covered in D files beyond status colors; chart anatomy and data types belong to charts.md, to be confirmed by its author",7713684b96d1acc6,2026-12-28
+https://developer.dynatrace.com/design/foundations/design-tokens-in-use/,references/strato-foundations.md,full,,01ca9b9b248daac7,2026-12-28
+https://developer.dynatrace.com/design/foundations/guided-interaction/,references/ux-standards.md,partial,Component choice and principles kept; user-journey phases and user types omitted,32493e4e58a71a16,2026-12-28
+https://developer.dynatrace.com/design/foundations/interaction-states/,references/strato-foundations.md,full,,8c3f8b4886748ba6,2026-12-28
+https://developer.dynatrace.com/design/foundations/layout/,references/layout-and-navigation.md,full,,1213e34b3bff307f,2026-12-28
+https://developer.dynatrace.com/design/foundations/mobile-experience/,references/layout-and-navigation.md,partial,Rules condensed; per-component examples omitted,d805c7090e4abe2b,2026-12-28
+https://developer.dynatrace.com/design/foundations/navigation/,references/layout-and-navigation.md,full,,55b0b35b3adb043d,2026-12-28
+https://developer.dynatrace.com/design/icons/,references/strato-foundations.md,full,Index page,5b48ea5811c75eb4,2026-12-28
+https://developer.dynatrace.com/design/icons/app-icons/,references/deploy-and-release.md,full,Text only; example images not reproduced,6c8b9ee1ca74198f,2026-12-28
+https://developer.dynatrace.com/design/icons/functional-icons/,references/strato-foundations.md,partial,Usage and naming; the icon catalog is not mirrored (check the installed package),5b48ea5811c75eb4,2026-12-28
+https://developer.dynatrace.com/design/icons/functional-icons/props/,references/strato-api/icons.md,partial,exact names; keywords per icon are not included,2ded2f5c86db08ac,2026-12-28
+https://developer.dynatrace.com/design/icons/functional-icons/usage/,references/strato-foundations.md,full,,6a0b8c8300d2a7de,2026-12-28
+https://developer.dynatrace.com/design/patterns/,references/ux-standards.md,full,Index page,d5325f838abd833c,2026-12-28
+https://developer.dynatrace.com/design/patterns/ai-presence/,references/ux-standards.md,partial,Rules condensed; Assist-internal trigger wording and some error-case texts omitted,daef711573aee2b9,2026-12-28
+https://developer.dynatrace.com/design/patterns/app-naming-guidelines/,references/deploy-and-release.md,full,,6533d7ec8bd8019c,2026-12-28
+https://developer.dynatrace.com/design/patterns/app-structure/,references/layout-and-navigation.md,full,Also checklist in ux-standards.md,821928f07b907bf5,2026-12-28
+https://developer.dynatrace.com/design/patterns/common-actions/,references/ux-standards.md,partial,"Main actions with label and icon; Paste, Change owner, and full do/don't lists omitted",335d065aa3c1b554,2026-12-28
+https://developer.dynatrace.com/design/patterns/error-messages/,references/ux-standards.md,full,,551b327abab0b619,2026-12-28
+https://developer.dynatrace.com/design/patterns/filtering/,references/ux-standards.md,partial,Checklist only; component selection and dynamic vs batch filtering expected in filters.md,98130a6068e1348e,2026-12-28
+https://developer.dynatrace.com/design/patterns/forms-validation/,references/forms.md,full,,793807be3be0508d,2026-12-28
+https://developer.dynatrace.com/design/patterns/loading-saving/,references/ux-standards.md,full,,c81185ade53ce075,2026-12-28
+https://developer.dynatrace.com/design/patterns/status-and-health/,references/ux-standards.md,full,,0b70e474dec8bc44,2026-12-28
+https://developer.dynatrace.com/design/strato-versioning/,references/deploy-and-release.md,partial,"Cadence and support window covered; component status labels (New, Stable, Deprecated) not explained in detail",63abf1795193c42d,2026-12-28
+https://developer.dynatrace.com/develop/,references/platform-architecture.md,full,Landing page; its overview of the development areas is covered by the reference set,e6bf865c3885f339,2026-12-28
+https://developer.dynatrace.com/develop/app-toolkit/,references/app-toolkit.md,full,Landing page,c03dc99c4cb07ed0,2026-12-28
+https://developer.dynatrace.com/develop/app-toolkit/dt-app-cli/,references/app-toolkit.md,full,,e105aa508f9d7094,2026-12-28
+https://developer.dynatrace.com/develop/app-toolkit/dt-app-cli/dt-app-commands/,references/app-toolkit.md,full,Options taken from --help of dt-app 1.24.0,2a2444362c7c466d,2026-12-28
+https://developer.dynatrace.com/develop/app-toolkit/dynatrace-apps-vscode-extension/,references/ai-assisted-development.md,partial,"Purpose, requirements and .dql parameters covered; the UI walkthrough and array parameter variants left out",86d2b3a5535b1b37,2026-12-28
+https://developer.dynatrace.com/develop/extensions/,references/extensions.md,full,,e49b16335fd07a7a,2026-12-28
+https://developer.dynatrace.com/develop/extensions/dynatrace-extensions-vscode/,references/extensions.md,full,,a71e5315148f09cd,2026-12-28
+https://developer.dynatrace.com/develop/extensions/dynatrace-extensions-vscode/commands/,references/extensions.md,full,Purpose and result of each command; step-by-step prompts omitted,4c1b5610adae4f10,2026-12-28
+https://developer.dynatrace.com/develop/extensions/dynatrace-extensions-vscode/development_assistance/,references/extensions.md,partial,"Only named: completions, quick fixes, diagnostics and code lenses; per-feature detail omitted",5c0d96825d560376,2026-12-28
+https://developer.dynatrace.com/develop/extensions/dynatrace-extensions-vscode/getting-started/,references/extensions.md,full,,23c0d22ad5b935db,2026-12-28
+https://developer.dynatrace.com/develop/extensions/dynatrace-extensions-vscode/guides/create_extension/,references/extensions.md,partial,"Requirements and rules only; tutorial code omitted, app development is the scope",92aa891dfb128808,2026-12-28
+https://developer.dynatrace.com/develop/extensions/dynatrace-extensions-vscode/guides/migrate/jmx-conversion/,references/extensions.md,partial,Steps condensed; UI walkthrough omitted,b48c0980e3da27d1,2026-12-28
+https://developer.dynatrace.com/develop/extensions/dynatrace-extensions-vscode/guides/migrate/python-migrate/,references/extensions.md,partial,API mapping and steps; full worked example omitted,a14084a9c739c057,2026-12-28
+https://developer.dynatrace.com/develop/extensions/dynatrace-extensions-vscode/settings/,references/extensions.md,partial,"Main settings only; certificate subject fields, individual code lens and diagnostic toggles and log rotation omitted",c29a4a1623360266,2026-12-28
+https://developer.dynatrace.com/develop/extensions/dynatrace-extensions-vscode/specialized_views/,,excluded,VS Code sidebar UI tour of an add-on not used for app development,5927f63701b8e3fa,2026-12-28
+https://developer.dynatrace.com/develop/extensions/dynatrace-extensions-vscode/troubleshooting/,references/extensions.md,full,,285693e2ad1d2e09,2026-12-28
+https://developer.dynatrace.com/develop/guides/,,excluded,Index page of links; each guide is mapped separately,a838441b4c7f5bee,2026-12-28
+https://developer.dynatrace.com/develop/guides/access-platform-apis-from-outside/,references/platform-services.md,full,,9a181050db522863,2026-12-28
+https://developer.dynatrace.com/develop/guides/app-functions/,references/app-functions.md,full,,ae72b8179288baba,2026-12-28
+https://developer.dynatrace.com/develop/guides/app-functions/allow-outbound-connections/,references/external-integrations.md,full,,190cdbe730e07e35,2026-12-28
+https://developer.dynatrace.com/develop/guides/app-functions/create-consume/,references/app-functions.md,full,,733968bac23ddd93,2026-12-28
+https://developer.dynatrace.com/develop/guides/app-functions/handle-errors/,references/app-functions.md,full,,000231e97e4dd45c,2026-12-28
+https://developer.dynatrace.com/develop/guides/app-functions/pass-input/,references/app-functions.md,full,,09e84e3cd815ccad,2026-12-28
+https://developer.dynatrace.com/develop/guides/automate-dependency-updates/,references/deploy-and-release.md,full,Renovate rules condensed,21683baa7ca635c5,2026-12-28
+https://developer.dynatrace.com/develop/guides/code-optimization/,references/performance.md,full,,48901ff7fd713340,2026-12-28
+https://developer.dynatrace.com/develop/guides/code-optimization/bundler-friendly-code/,references/performance.md,full,Before/after code samples condensed to rules,3633f78ff28a02ba,2026-12-28
+https://developer.dynatrace.com/develop/guides/code-optimization/lazy-loading-quickstart/,references/performance.md,full,,a67b8c976dd9723a,2026-12-28
+https://developer.dynatrace.com/develop/guides/code-optimization/lazy-loading/,references/performance.md,full,,0a4281f5b137b09f,2026-12-28
+https://developer.dynatrace.com/develop/guides/code-optimization/prevent-layout-shift/,references/performance.md,full,,b5e0a5da5f698114,2026-12-28
+https://developer.dynatrace.com/develop/guides/code-optimization/stale-while-revalidate/,references/performance.md,full,,1ac1b1ab91766857,2026-12-28
+https://developer.dynatrace.com/develop/guides/data/,references/storage-and-state.md,full,index page,33d449454cb0d350,2026-12-28
+https://developer.dynatrace.com/develop/guides/data/access-external-apis/,references/external-integrations.md,full,Trivial fetch example replaced by a complete recipe,9bf007862f851f8f,2026-12-28
+https://developer.dynatrace.com/develop/guides/data/build-app-settings-widget/,references/storage-and-state.md,full,,c033ca006583a91b,2026-12-28
+https://developer.dynatrace.com/develop/guides/data/cache-data-using-app-state/,references/storage-and-state.md,full,,c0a257ca47392226,2026-12-28
+https://developer.dynatrace.com/develop/guides/data/ingest-data/,references/storage-and-state.md,full,,8f15fcf8ebce4975,2026-12-28
+https://developer.dynatrace.com/develop/guides/data/store-app-settings/,references/storage-and-state.md,partial,object permission CRUD and ownership transfer described in one sentence without snippets (see sdk-api/react-hooks.md); local permissions mock format only named,e377778020cf6e38,2026-12-28
+https://developer.dynatrace.com/develop/guides/data/store-app-user-state/,references/storage-and-state.md,full,,64097002f49373f4,2026-12-28
+https://developer.dynatrace.com/develop/guides/data/store-dynatrace-settings/,references/storage-and-state.md,partial,read recipe and rules only; write and permission-management examples left to sdk-api/client-settings.md,de924bafb6bda594,2026-12-28
+https://developer.dynatrace.com/develop/guides/data/store-static-data-in-grail/,references/storage-and-state.md,full,raw fetch example replaced by lookupDataClient,6232225c5cd5fd8f,2026-12-28
+https://developer.dynatrace.com/develop/guides/data/store-user-generated-data/,references/storage-and-state.md,full,deprecated updateDocumentContent replaced by updateDocument,14aa206e75b8d214,2026-12-28
+https://developer.dynatrace.com/develop/guides/deploy-your-app/,references/deploy-and-release.md,full,,e318a6dd1c3561f0,2026-12-28
+https://developer.dynatrace.com/develop/guides/dynatrace-intelligence/forecast-with-dynatrace-intelligence/,references/dql-in-apps.md,full,,e3360e585b250798,2026-12-28
+https://developer.dynatrace.com/develop/guides/keyboard-shortcuts/,references/layout-and-navigation.md,full,,102bd0abf2760d9b,2026-12-28
+https://developer.dynatrace.com/develop/guides/keyboard-shortcuts/display-app-keyboard-shortcuts/,references/layout-and-navigation.md,full,,ef583859413c538d,2026-12-28
+https://developer.dynatrace.com/develop/guides/keyboard-shortcuts/plan-keyboard-shortcuts/,references/layout-and-navigation.md,full,,509b6c53749f591b,2026-12-28
+https://developer.dynatrace.com/develop/guides/navigation/,references/layout-and-navigation.md,full,Index page,91855532d758066a,2026-12-28
+https://developer.dynatrace.com/develop/guides/navigation/intents/,references/intents.md,full,,0446400b00002bcd,2026-12-28
+https://developer.dynatrace.com/develop/guides/navigation/intents/about-intents/,references/intents.md,full,,6e36b5156f42dc49,2026-12-28
+https://developer.dynatrace.com/develop/guides/navigation/intents/addon-intents/,references/intents.md,full,,218d79ec25d023c2,2026-12-28
+https://developer.dynatrace.com/develop/guides/navigation/intents/debug-intents/,references/intents.md,full,,ac076735adf49c1c,2026-12-28
+https://developer.dynatrace.com/develop/guides/navigation/intents/receive-intents/,references/intents.md,full,,b5d2f576fa2e1d6c,2026-12-28
+https://developer.dynatrace.com/develop/guides/navigation/intents/send-intents/,references/intents.md,full,,de210d9e7e1d69c2,2026-12-28
+https://developer.dynatrace.com/develop/guides/navigation/page-titles/,references/layout-and-navigation.md,full,,a7e844e6fe4e48fe,2026-12-28
+https://developer.dynatrace.com/develop/guides/navigation/page-tokens/,references/layout-and-navigation.md,full,,4e381ac70074e027,2026-12-28
+https://developer.dynatrace.com/develop/guides/navigation/url-sharing/,references/layout-and-navigation.md,partial,Rules and hook; long scroll-restoration scenarios condensed,02deb4989f554c4d,2026-12-28
+https://developer.dynatrace.com/develop/guides/privacy/,references/permissions-and-security.md,full,,845007abc6f01176,2026-12-28
+https://developer.dynatrace.com/develop/guides/privacy/identify-pii/,references/permissions-and-security.md,partial,List of anonymization and pseudonymization techniques shortened,ef392e01f9a08b20,2026-12-28
+https://developer.dynatrace.com/develop/guides/privacy/limit-storage-time/,references/permissions-and-security.md,full,,3c9921d032577b1c,2026-12-28
+https://developer.dynatrace.com/develop/guides/privacy/minimize-data/,references/permissions-and-security.md,full,,939fcebcabdf39b6,2026-12-28
+https://developer.dynatrace.com/develop/guides/reuse-code/,references/platform-architecture.md,partial,Only the sharing rules between UI and functions; basic ES module import and export syntax left out,79c5c1ecbfbd9f8f,2026-12-28
+https://developer.dynatrace.com/develop/guides/security/,references/permissions-and-security.md,full,Index page,8485dad23bc0b26e,2026-12-28
+https://developer.dynatrace.com/develop/guides/security/add-permission-scopes-to-use-dynatrace-apis/,references/permissions-and-security.md,full,,843ef06a65e4cad9,2026-12-28
+https://developer.dynatrace.com/develop/guides/security/configure-csp-rules/,references/permissions-and-security.md,full,,61c1e3c012effe3e,2026-12-28
+https://developer.dynatrace.com/develop/guides/security/manage-secrets/,references/external-integrations.md,full,General secret rules are in permissions-and-security.md,ed765cc6b87f0625,2026-12-28
+https://developer.dynatrace.com/develop/guides/security/manage-third-party-library-dependencies/,references/permissions-and-security.md,full,,ae45ebfc4ad88803,2026-12-28
+https://developer.dynatrace.com/develop/guides/security/query-user-permissions/,references/permissions-and-security.md,full,,b5ff09217a3d832f,2026-12-28
+https://developer.dynatrace.com/develop/guides/support-dark-light-themes/,references/strato-foundations.md,full,,3c6c7b8ba0f2644b,2026-12-28
+https://developer.dynatrace.com/develop/guides/visualize-data-in-apps/create-logs-viewer/,references/dql-in-apps.md,partial,"query, field suggestions, and table covered; the full tutorial UI is not reproduced",e2da5dc873f654d0,2026-12-28
+https://developer.dynatrace.com/develop/guides/visualize-data-in-apps/prepare-histogram-data/,references/dql-in-apps.md,full,,a5313b9c3eeff92c,2026-12-28
+https://developer.dynatrace.com/develop/guides/visualize-data-in-apps/query-and-visualize-grail-data/,references/dql-in-apps.md,full,,bd7a4df6e0b7c552,2026-12-28
+https://developer.dynatrace.com/develop/guides/visualize-data-in-apps/visualize-events/,references/dql-in-apps.md,partial,one-sentence pointer to TimeseriesChart.Annotations; the annotation component is owned by references/charts.md,e88521ad4252dcb8,2026-12-28
+https://developer.dynatrace.com/develop/guides/workflows/,references/workflow-actions.md,full,,fef8b34d5c2dbabe,2026-12-28
+https://developer.dynatrace.com/develop/guides/workflows/automate-app-function-runs/,references/app-functions.md,full,,a804ff1008af1f88,2026-12-28
+https://developer.dynatrace.com/develop/guides/workflows/create-custom-action/,references/workflow-actions.md,full,,e24c1c9067a88d1a,2026-12-28
+https://developer.dynatrace.com/develop/guides/workflows/design-ui-for-workflow-actions/,references/workflow-actions.md,partial,"Screenshots and general form guidance (label, placeholder, hint table, spacing) left out; see forms.md",9d06f325e69a246e,2026-12-28
+https://developer.dynatrace.com/develop/guides/workflows/manage-connections/,references/external-integrations.md,partial,Full field-by-field form code reduced to a form contract; peer dependency version table left out,64d40b88e821b055,2026-12-28
+https://developer.dynatrace.com/develop/guides/workflows/test-custom-actions/,references/workflow-actions.md,partial,"Full TestCafe scripts and page models left out; URLs, selectors, storage key and rules kept; deployed widget URL lookup through the registry left out",da82da45bfb0ee3d,2026-12-28
+https://developer.dynatrace.com/develop/guides/workflows/use-intents/,references/workflow-actions.md,partial,Complete inline template payload and davis-event trigger example shortened,c0a37ced52476572,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/,references/platform-services.md,full,index page,243b88229bc45518,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/core-concepts/,references/platform-services.md,full,index page,de80085ac2c4df6c,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/core-concepts/about-platform-services/,references/platform-services.md,full,,2f9ae601e6ca3bbc,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/core-concepts/api-versions/,references/platform-services.md,full,,b411ea1a8acf1a07,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/core-concepts/authentication/,references/platform-services.md,partial,permission naming scheme and policy authoring belong to references/permissions-and-security.md,b08ad46509902ab6,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/core-concepts/error-handling/,references/platform-services.md,partial,status codes 500 and 501 and rarely used envelope fields not listed,1b605f05f5960fe6,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/core-concepts/filtering-sorting/,references/platform-services.md,full,literal format variants condensed,1291b65a5a87ce8c,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/core-concepts/locking-strategies/,references/platform-services.md,full,,f91b03288c61751f,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/services/,references/platform-services.md,full,index page,822a54da9b4b340a,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/services/app-engine/,references/app-functions.md,partial,"Function executor, runtime and EdgeConnect covered here and in external-integrations.md; app bundle and registry concepts belong to deploy-and-release.md and platform-architecture.md",13373325ea960b3f,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/services/app-settings-service/,references/storage-and-state.md,full,,f640b99e8513f99a,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/services/automation-engine/,references/workflow-actions.md,full,Short concept page,9625856b8210141d,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/services/classic-environment-service/,references/platform-services.md,partial,role-based permission table and audit logging not reproduced,9568621c89dfc38d,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/services/document-service/,references/storage-and-state.md,full,,9f070eccc54813a0,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/services/dynatrace-intelligence-service/,references/dql-in-apps.md,partial,analyzer usage covered; service concept text condensed,f6086a84318a8ef5,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/services/grail-service/,references/dql-in-apps.md,partial,IAM policy condition operators not covered; predefined fieldset names not listed,7fc1faf26a9df8aa,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/services/notification-service/,references/platform-services.md,full,,948d7840dcbba047,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/services/platform-management-service/,references/platform-services.md,partial,environment settings and license fields only named,3bef7cc6745c79d0,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/services/settings-service/,references/storage-and-state.md,partial,revision history and interactive editing support only named,d93ca4f07309e2a2,2026-12-28
+https://developer.dynatrace.com/develop/platform-services/services/state-service/,references/storage-and-state.md,full,,2dae8ee06e657a0f,2026-12-28
+https://developer.dynatrace.com/develop/reference/,references/platform-services.md,excluded,navigation index without own content; its children are covered,f7eb05bb8ba6d639,2026-12-28
+https://developer.dynatrace.com/develop/reference/apis/,references/platform-services.md,full,index page,9a6ad89fecd74736,2026-12-28
+https://developer.dynatrace.com/develop/reference/apis/classic-apis/,references/platform-services.md,full,link list condensed to selection rules,c081a55bcc5460c7,2026-12-28
+https://developer.dynatrace.com/develop/reference/apis/latest-apis/,references/platform-services.md,partial,"link list; APIs without an SDK are named, Swagger URL given instead of per-API links",de38f9222a61e9bd,2026-12-28
+https://developer.dynatrace.com/develop/reference/javascript-runtime/,references/app-functions.md,partial,"Stream controller, event and performance interface names grouped instead of listed one by one",543d6f1d30b82d66,2026-12-28
+https://developer.dynatrace.com/develop/reference/metric-units/,references/platform-services.md,partial,"symbol tables not reproduced; @dynatrace-sdk/units provides the units, main notation rules listed",125cfa18ebc4f5ba,2026-12-28
+https://developer.dynatrace.com/develop/reference/react-components/automation-action/,references/workflow-actions.md,full,,2f20dd5173eec03f,2026-12-28
+https://developer.dynatrace.com/develop/reference/react-components/automation-action/AutomationCodeEditor/,references/workflow-actions.md,full,,f32a4d3de1593d3c,2026-12-28
+https://developer.dynatrace.com/develop/reference/react-components/automation-action/AutomationConnectionPicker/,references/workflow-actions.md,full,,3859ea20ae293e69,2026-12-28
+https://developer.dynatrace.com/develop/reference/react-components/automation-action/AutomationNumberInput/,references/workflow-actions.md,full,,f190042148c5255f,2026-12-28
+https://developer.dynatrace.com/develop/reference/react-components/automation-action/AutomationSelect/,references/workflow-actions.md,full,,827fa0e589cca212,2026-12-28
+https://developer.dynatrace.com/develop/reference/react-components/automation-action/AutomationTextInput/,references/workflow-actions.md,full,,ee44f6a23fbf7ca0,2026-12-28
+https://developer.dynatrace.com/develop/reference/react-style-guide/,references/strato-foundations.md,partial,Only rules that linters commonly miss; generic React/JSX formatting rules omitted,6c1fc6394e14528e,2026-12-28
+https://developer.dynatrace.com/develop/sdks/,references/platform-services.md,full,package catalogue,da2561952fbeb20f,2026-12-28
+https://developer.dynatrace.com/develop/sdks/addons/,references/external-integrations.md,partial,Only resolveAddon is used here; other functions belong to intents.md and sdk-api/addons.md,7579afbf9d50aa71,2026-12-28
+https://developer.dynatrace.com/develop/sdks/app-environment/,references/sdk-api/app-environment.md,full,generated from the installed v1,98af3a47358d76a9,2026-12-28
+https://developer.dynatrace.com/develop/sdks/app-environment/v1/,references/sdk-api/app-environment.md,full,generated from the installed v1,0a8baec9a470fdf9,2026-12-28
+https://developer.dynatrace.com/develop/sdks/app-utils/,references/sdk-api/app-utils.md,full,generated from the installed v1,0e475f6d658da1e4,2026-12-28
+https://developer.dynatrace.com/develop/sdks/automation-utils/,references/sdk-api/automation-utils.md,full,generated from the installed v2,7d6c6363b8e0845f,2026-12-28
+https://developer.dynatrace.com/develop/sdks/automation-utils/v2/,references/sdk-api/automation-utils.md,full,generated from the installed v2,267ff380e2e31200,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-app-engine-edge-connect/,references/sdk-api/client-app-engine-edge-connect.md,full,generated from the installed v1,4166bd5e041898cb,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-app-engine-edge-connect/v1/,references/sdk-api/client-app-engine-edge-connect.md,full,generated from the installed v1,fdf3bf5b6092eeb5,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-app-engine-registry/,references/sdk-api/client-app-engine-registry.md,full,generated from the installed v5,27a16db9aa24cb50,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-app-engine-registry/v3/,,excluded,"superseded major v3; the skill documents v5, breaking changes are in migration.md",599eceea05c6be20,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-app-engine-registry/v4/,,excluded,"superseded major v4; the skill documents v5, breaking changes are in migration.md",03a358163a69dd01,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-app-engine-registry/v5/,references/sdk-api/client-app-engine-registry.md,full,generated from the installed v5,5a893d727c9a6c8b,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-app-settings-v2/,references/sdk-api/client-app-settings-v2.md,full,generated from the installed v1,f22bad04b390eefc,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-app-settings/,references/sdk-api/client-app-settings.md,full,generated from the installed v1,f8bbe22c83108576,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-automation/,references/migration.md,partial,v12 was not on npm at verification (latest v8); only breaking changes are listed,e0f41bfd9e790704,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-automation/v10/,references/migration.md,partial,v10 was not on npm at verification (latest v8); only breaking changes are listed,7f3d8860316e1661,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-automation/v11/,references/migration.md,partial,v11 was not on npm at verification (latest v8); only breaking changes are listed,2da4ddee12d8f3bb,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-automation/v12/,references/migration.md,partial,v12 was not on npm at verification (latest v8); only breaking changes are listed,2eca4d7c32253e2b,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-automation/v5/,,excluded,"superseded major v5; the skill documents v8, breaking changes are in migration.md",1955a7f743433022,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-automation/v6/,,excluded,"superseded major v6; the skill documents v8, breaking changes are in migration.md",74e97332013c6a0b,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-automation/v7/,,excluded,"superseded major v7; the skill documents v8, breaking changes are in migration.md",99396a747ce1d4e9,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-automation/v8/,references/sdk-api/client-automation.md,full,generated from the installed v8,b6d2feee6642877f,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-automation/v9/,references/migration.md,partial,v9 was not on npm at verification (latest v8); only breaking changes are listed,0e48fb147ebc0ae8,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-bucket-management/,references/migration.md,partial,v4 was not on npm at verification (latest v3); only breaking changes are listed,04e55759c48f469d,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-bucket-management/v3/,references/sdk-api/client-bucket-management.md,full,generated from the installed v3,d96f0756fa70abdf,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-bucket-management/v4/,references/migration.md,partial,v4 was not on npm at verification (latest v3); only breaking changes are listed,53cc843b82ee57bd,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v1/,references/migration.md,partial,v3 was not on npm at verification (latest v2); only breaking changes are listed,ea9715958efe8b7f,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v1/v2/,references/sdk-api/client-classic-environment-v1.md,full,generated from the installed v2,fe9d0d293306c8b9,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v1/v3/,references/migration.md,partial,v3 was not on npm at verification (latest v2); only breaking changes are listed,1a9a69fbc92d0d94,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/,references/migration.md,partial,v12 was not on npm at verification (latest v11); only breaking changes are listed,352d685c123d6d5c,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/enums/,references/migration.md,partial,v12 was not on npm at verification (latest v11); only breaking changes are listed,dfe252a242b5db30,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/types/,references/migration.md,partial,v12 was not on npm at verification (latest v11); only breaking changes are listed,6e0fbbca095798e6,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v10/,,excluded,"superseded major v10; the skill documents v11, breaking changes are in migration.md",d784c381efe6b31e,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v10/enums/,,excluded,"superseded major v10; the skill documents v11, breaking changes are in migration.md",05bb7a6ff764c1d1,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v10/types/,,excluded,"superseded major v10; the skill documents v11, breaking changes are in migration.md",25885c17add1d622,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v11/,references/sdk-api/client-classic-environment-v2.md,full,generated from the installed v11,776ed89ea2528060,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v11/enums/,references/sdk-api/client-classic-environment-v2.md,partial,type definitions are not repeated; read them in node_modules/@dynatrace-sdk/client-classic-environment-v2,64cc7c00c11a0cf2,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v11/types/,references/sdk-api/client-classic-environment-v2.md,partial,type definitions are not repeated; read them in node_modules/@dynatrace-sdk/client-classic-environment-v2,eb6078e66d1c8054,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v12/,references/migration.md,partial,v12 was not on npm at verification (latest v11); only breaking changes are listed,271caa67dbd937e4,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v12/enums/,references/migration.md,partial,v12 was not on npm at verification (latest v11); only breaking changes are listed,bdefbf8f3ea4b02b,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v12/types/,references/migration.md,partial,v12 was not on npm at verification (latest v11); only breaking changes are listed,1620a873f2a01050,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v4/,,excluded,"superseded major v4; the skill documents v11, breaking changes are in migration.md",800c974c4cbdedb6,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v4/enums/,,excluded,"superseded major v4; the skill documents v11, breaking changes are in migration.md",d425a38b55f6b56a,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v4/types/,,excluded,"superseded major v4; the skill documents v11, breaking changes are in migration.md",920112305c85a6c1,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v5/,,excluded,"superseded major v5; the skill documents v11, breaking changes are in migration.md",cd35c473cdd785c4,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v5/enums/,,excluded,"superseded major v5; the skill documents v11, breaking changes are in migration.md",bf91e0d143ee3b68,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v5/types/,,excluded,"superseded major v5; the skill documents v11, breaking changes are in migration.md",1f496e867338f727,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v6/,,excluded,"superseded major v6; the skill documents v11, breaking changes are in migration.md",b5085bb13ad0151a,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v6/enums/,,excluded,"superseded major v6; the skill documents v11, breaking changes are in migration.md",d70db0b6955a8f82,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v6/types/,,excluded,"superseded major v6; the skill documents v11, breaking changes are in migration.md",f170922e6fbcae98,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v7/,,excluded,"superseded major v7; the skill documents v11, breaking changes are in migration.md",9b43968eff531a35,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v7/enums/,,excluded,"superseded major v7; the skill documents v11, breaking changes are in migration.md",f27b8dcdb623e92e,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v7/types/,,excluded,"superseded major v7; the skill documents v11, breaking changes are in migration.md",8e33e28aad109118,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v8/,,excluded,"superseded major v8; the skill documents v11, breaking changes are in migration.md",c14d3c103901f6b3,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v8/enums/,,excluded,"superseded major v8; the skill documents v11, breaking changes are in migration.md",b349778b43c62404,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v8/types/,,excluded,"superseded major v8; the skill documents v11, breaking changes are in migration.md",5b66506fe59e4058,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v9/,,excluded,"superseded major v9; the skill documents v11, breaking changes are in migration.md",7522af7a9052031b,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v9/enums/,,excluded,"superseded major v9; the skill documents v11, breaking changes are in migration.md",752abcd49a08bb8e,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-classic-environment-v2/v9/types/,,excluded,"superseded major v9; the skill documents v11, breaking changes are in migration.md",fe094213e432384a,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-credential-vault/,references/sdk-api/client-credential-vault.md,full,generated from the installed v1,ddc02de77fdbea5a,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-credential-vault/v1/,references/sdk-api/client-credential-vault.md,full,generated from the installed v1,dcc7d7308745c32e,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-davis-analyzers/,references/sdk-api/client-davis-analyzers.md,full,generated from the installed v1,53e5024856743696,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-davis-analyzers/v1/,references/sdk-api/client-davis-analyzers.md,full,generated from the installed v1,3a1373787334d790,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-document/,references/sdk-api/client-document.md,full,generated from the installed v1,a713072d38ba2cd9,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-document/v1/,references/sdk-api/client-document.md,full,generated from the installed v1,0342802d973a8d72,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-extensions-v2/,references/sdk-api/client-extensions-v2.md,full,generated from the installed v3,2e5a1fd79c505a42,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-extensions-v2/v3/,references/sdk-api/client-extensions-v2.md,full,generated from the installed v3,258691265c8a433b,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-filter-segment-management/,references/sdk-api/client-filter-segment-management.md,full,generated from the installed v2,a5519f1e7b5fe023,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-filter-segment-management/v1/,,excluded,"superseded major v1; the skill documents v2, breaking changes are in migration.md",50f8bec1a802e9ab,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-filter-segment-management/v2/,references/sdk-api/client-filter-segment-management.md,full,generated from the installed v2,7af5f6d1fe7a9c19,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-fleet-management/,references/sdk-api/client-fleet-management.md,full,generated from the installed v1,9295a597618cb7e0,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-hub/,references/sdk-api/client-hub.md,full,generated from the installed v2,8fa13a01a5476b66,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-hub/v1/,,excluded,"superseded major v1; the skill documents v2, breaking changes are in migration.md",a6325e90765de2d8,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-hub/v2/,references/sdk-api/client-hub.md,full,generated from the installed v2,19f4029a03ba88e7,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-iam/,references/sdk-api/client-iam.md,full,generated from the installed v1,49b04d863a7a9954,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-iam/v1/,references/sdk-api/client-iam.md,full,generated from the installed v1,6c082635fe9d7ff4,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-notification-v2/,references/sdk-api/client-notification-v2.md,full,generated from the installed v2,f028b2b25a0231a8,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-notification/,references/sdk-api/client-notification.md,full,generated from the installed v2,149d4ff0b1e73172,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-platform-management-service/,references/sdk-api/client-platform-management-service.md,full,generated from the installed v1,75d7371f363a6215,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-platform-management-service/v1/,references/sdk-api/client-platform-management-service.md,full,generated from the installed v1,ee816d88cd6fa288,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-query/,references/sdk-api/client-query.md,full,generated from the installed v1,0554418467345fc3,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-query/v1/,references/sdk-api/client-query.md,full,generated from the installed v1,3d598f379e085749,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-resource-store/,references/sdk-api/client-resource-store.md,full,generated from the installed v2,86e399021b0d7eb6,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-resource-store/v1/,,excluded,"superseded major v1; the skill documents v2, breaking changes are in migration.md",aa94f7cdbd0d8fc9,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-resource-store/v2/,references/sdk-api/client-resource-store.md,full,generated from the installed v2,815a2e24ea6980c1,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-service-level-objectives/,references/sdk-api/client-service-level-objectives.md,full,generated from the installed v1,f1399becd2173374,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-service-level-objectives/v1/,references/sdk-api/client-service-level-objectives.md,full,generated from the installed v1,82bf1f0b42322156,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-settings/,references/sdk-api/client-settings.md,full,generated from the installed v2,05c08e1c1d93b391,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-settings/v2/,references/sdk-api/client-settings.md,full,generated from the installed v2,db2341018d82e8f8,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-state/,references/sdk-api/client-state.md,full,generated from the installed v1,bfd1092456424316,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-synthetic/,references/migration.md,partial,v5 was not on npm at verification (latest v4); only breaking changes are listed,e973dc384ed03465,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-synthetic/v1/,,excluded,"superseded major v1; the skill documents v4, breaking changes are in migration.md",1f32a57d9296db13,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-synthetic/v2/,,excluded,"superseded major v2; the skill documents v4, breaking changes are in migration.md",83acda1b4f221b73,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-synthetic/v3/,,excluded,"superseded major v3; the skill documents v4, breaking changes are in migration.md",f702d173e30be107,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-synthetic/v4/,references/sdk-api/client-synthetic.md,full,generated from the installed v4,bb5663068abdb42f,2026-12-28
+https://developer.dynatrace.com/develop/sdks/client-synthetic/v5/,references/migration.md,partial,v5 was not on npm at verification (latest v4); only breaking changes are listed,483bcb8e7eec3210,2026-12-28
+https://developer.dynatrace.com/develop/sdks/navigation/,references/sdk-api/navigation.md,full,generated from the installed v2,275125a98324f7cf,2026-12-28
+https://developer.dynatrace.com/develop/sdks/overview/,references/platform-services.md,full,,f06b1317ef36490b,2026-12-28
+https://developer.dynatrace.com/develop/sdks/react-hooks/,references/sdk-api/react-hooks.md,full,generated from the installed v1,45f6b6b7f56c3435,2026-12-28
+https://developer.dynatrace.com/develop/sdks/units/,references/sdk-api/units.md,full,generated from the installed v1,539d8878453c2e3c,2026-12-28
+https://developer.dynatrace.com/develop/sdks/user-preferences/,references/sdk-api/user-preferences.md,full,generated from the installed v1,8ee36eef6a0a7122,2026-12-28
+https://developer.dynatrace.com/develop/sdks/user-preferences/v1/,references/sdk-api/user-preferences.md,full,generated from the installed v1,d86ce5c229b2bd41,2026-12-28
+https://developer.dynatrace.com/develop/test-and-troubleshoot/,references/testing.md,full,Index page,b4ec5b72f7c2b647,2026-12-28
+https://developer.dynatrace.com/develop/test-and-troubleshoot/test/,references/testing.md,full,Index page,5ef7c753e0d7f654,2026-12-28
+https://developer.dynatrace.com/develop/test-and-troubleshoot/test/create-end-to-end-tests/,references/testing.md,full,Not executed,b4ea2fc54810724e,2026-12-28
+https://developer.dynatrace.com/develop/test-and-troubleshoot/test/create-unit-tests-jest/,references/testing.md,full,UI part not executed,b2627eaed6f03263,2026-12-28
+https://developer.dynatrace.com/develop/test-and-troubleshoot/test/create-unit-tests-vitest/,references/testing.md,full,Config corrected: the documented one fails with current versions,319c95748f48423a,2026-12-28
+https://developer.dynatrace.com/develop/test-and-troubleshoot/troubleshoot/,references/troubleshooting.md,full,Index page,5923bea812ad3cf3,2026-12-28
+https://developer.dynatrace.com/develop/test-and-troubleshoot/troubleshoot/debug-apps/,references/troubleshooting.md,full,,e6d803e8f4241edf,2026-12-28
+https://developer.dynatrace.com/develop/test-and-troubleshoot/troubleshoot/develop-apps-in-safari/,references/troubleshooting.md,full,,539000780309d19d,2026-12-28
+https://developer.dynatrace.com/develop/test-and-troubleshoot/troubleshoot/monitor-dynatrace-apps/,references/troubleshooting.md,full,,d3855a1508a165da,2026-12-28
+https://developer.dynatrace.com/develop/test-and-troubleshoot/troubleshoot/troubleshoot-app-development/,references/troubleshooting.md,full,,63a56c2b3f4a89fc,2026-12-28
+https://developer.dynatrace.com/develop/test-and-troubleshoot/troubleshoot/troubleshoot-app-functions/,references/troubleshooting.md,full,,1de41a0d637ddbb8,2026-12-28
+https://developer.dynatrace.com/develop/test-and-troubleshoot/troubleshoot/troubleshoot-connectivity/,references/troubleshooting.md,full,,a2769fc182abdc69,2026-12-28
+https://developer.dynatrace.com/develop/ui-components/,references/strato-foundations.md,partial,Short link page; not summarised separately,cd413d08a1db7fad,2026-12-28
+https://developer.dynatrace.com/developer-terms-of-use/,,excluded,"Licence notice, not development guidance",26c1895152c34e9b,2026-12-28
+https://developer.dynatrace.com/help/,,excluded,Community and playlist links only,41b4c08cda5cecf1,2026-12-28
+https://developer.dynatrace.com/plan/,references/platform-architecture.md,full,,3c94f73519fcae59,2026-12-28
+https://developer.dynatrace.com/plan/about-appengine/,references/platform-architecture.md,full,,736b5d77dfe9b86b,2026-12-28
+https://developer.dynatrace.com/plan/appshell/,references/platform-architecture.md,full,,76c4001726f01104,2026-12-28
+https://developer.dynatrace.com/plan/tech-radar/,,excluded,Interactive visual; the page export contains only an introduction sentence,5f9085c04a2a8060,2026-12-28
+https://developer.dynatrace.com/quickstart/,references/app-toolkit.md,full,Index page; steps covered by the setup sections,b7a8ca84c3a9c5f2,2026-12-28
+https://developer.dynatrace.com/quickstart/app-development-with-ai/,references/ai-assisted-development.md,partial,Setup and tools covered; the long sample prompts for older models left out,89288aeea22ed8a5,2026-12-28
+https://developer.dynatrace.com/quickstart/first-app-in-5-minutes/,references/app-toolkit.md,full,,d081d5ae8c64d004,2026-12-28
+https://developer.dynatrace.com/quickstart/learn-react/,,excluded,General React basics; assumed knowledge of the reader,02cf872666f8fae1,2026-12-28
+https://developer.dynatrace.com/quickstart/learn-typescript/,,excluded,General TypeScript basics; assumed knowledge of the reader,58093c9a81c8552b,2026-12-28
+https://developer.dynatrace.com/quickstart/tutorial/,references/app-toolkit.md,partial,Tutorial index; content mapped to topic references,64798e2fce6b25e2,2026-12-28
+https://developer.dynatrace.com/quickstart/tutorial/access-dynatrace-data/,references/dql-in-apps.md,partial,Concept covered; the step-by-step tutorial app is not reproduced,33576f7e9d59498a,2026-12-28
+https://developer.dynatrace.com/quickstart/tutorial/access-external-data/,references/external-integrations.md,partial,Concept covered; the step-by-step tutorial app is not reproduced,411e70895a36eb0c,2026-12-28
+https://developer.dynatrace.com/quickstart/tutorial/create-new-dynatrace-app/,references/app-toolkit.md,full,,65200c529464ef5b,2026-12-28
+https://developer.dynatrace.com/quickstart/tutorial/drill-down-in-another-app/,references/intents.md,partial,Concept covered; the step-by-step tutorial app is not reproduced,1122cfe84bb3e84f,2026-12-28
+https://developer.dynatrace.com/quickstart/tutorial/improve-visualizations/,references/charts.md,partial,Concept covered; the step-by-step tutorial app is not reproduced,c08b93f1a3d4f83f,2026-12-28
+https://developer.dynatrace.com/quickstart/tutorial/next-steps/,,excluded,Link list only,ca59651b591dd8c1,2026-12-28

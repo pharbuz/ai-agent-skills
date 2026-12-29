@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.dynatrace.com/docs-assets/schema_strict_apps.json",
+  "dynatrace": "1",
+  "schemaId": "service-connection",
+  "version": "1.0.0",
+  "displayName": "Status service connection",
+  "description": "Endpoint and API token of the external status service",
+  "multiObject": false,
+  "maxObjects": 1,
+  "ordered": false,
+  "maturity": "GENERAL_AVAILABILITY",
+  "ownerBasedAccessControl": false,
+  "properties": {
+    "url": {
+      "displayName": "Base URL",
+      "description": "HTTPS base URL without a trailing slash. The host must also be on the External requests allowlist.",
+      "type": "text",
+      "default": "",
+      "nullable": false,
+      "forceSecretResubmission": true,
+      "constraints": [
+        {
+          "type": "PATTERN",
+          "pattern": "^https://.*[^/]$",
+          "customMessage": "Use https:// and no trailing slash"
+        }
+      ]
+    },
+    "token": {
+      "displayName": "API token",
+      "description": "Sent as a bearer token. Readable in clear text only inside app functions.",
+      "type": "secret",
+      "default": "",
+      "nullable": false
+    }
+  },
+  "constraints": [
+    {
+      "type": "SECRET_RESUBMISSION",
+      "checkAllProperties": false,
+      "customMessage": "Re-enter the token after changing the URL"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "./.dt-app/app.config.schema.json",
+  "environmentUrl": "https://abc12345.apps.dynatrace.com/",
+  "app": {
+    "id": "my.error.explorer",
+    "name": "Error Explorer",
+    "version": "1.0.0",
+    "description": "Explore error logs and check the status of an external service",
+    "scopes": [
+      { "name": "storage:logs:read", "comment": "Query error logs on the Overview and Logs pages" },
+      { "name": "storage:buckets:read", "comment": "Required to read any Grail bucket" },
+      { "name": "app-settings:objects:read", "comment": "Read the service connection in the service-status function" },
+      { "name": "platform-management:effective-permissions:resolve", "comment": "Check the user's permissions to explain missing ones" }
+    ]
+  }
+}
